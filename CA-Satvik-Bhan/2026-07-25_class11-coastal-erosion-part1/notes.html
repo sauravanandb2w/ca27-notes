@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 11: Coastal Erosion Part 1</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 11 — Cryosphere Revision &amp; Coastal Erosion (Disaster Management, Part 1) (Satvik Bhan · 25-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "11 Coastal Erosion + EQ Part 1 (25-07-2026)", ~2h53m, Hindi–English mix</span> &middot;
+    <span>Pre-lunch half; steps and way forward in Class 12</span> &middot;
+    <span>Track: UPSC GS-1 / GS-3 Disaster Management (Geography)</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>A quick revision of the <strong>cryosphere</strong> topic (how UPSC asks it; Arctic vs Antarctic; Himalayas; India's Arctic policy), then the first topic of <strong>disaster management: coastal erosion</strong> — where it fits (coastal hazards), PYQ pattern, answer structure, definition, mechanisms (four processes), <strong>vulnerability data and place names</strong> (NCCR), causes (natural and human), the <strong>littoral-drift</strong> logic behind hard structures (groynes, sea walls, breakwaters) versus geo-textile tubes and the <strong>hybrid approach</strong>, and a long list of <strong>impacts</strong> (environmental, economic, social, political). <em>Steps taken and way forward are in Class 12.</em></p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#cryo">Cryosphere revision</a></li>
+    <li><a href="#frame">Disaster-management frame and PYQ pattern</a></li>
+    <li><a href="#define">Definition and mechanisms</a></li>
+    <li><a href="#vuln">Vulnerability and place names</a></li>
+    <li><a href="#causes">Causes — natural and human</a></li>
+    <li><a href="#drift">Littoral drift, hard structures and soft solutions</a></li>
+    <li><a href="#impact">Impacts — environmental, economic, social, political</a></li>
+    <li><a href="#recap">Recap and what comes next</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Cryosphere (revision):</strong> UPSC's question is simple — <em>how does the cryosphere affect global climate?</em> "Ice" is a broad phrase; list components (permafrost, glaciers, ice shelves). India: glaciers matter more than permafrost; permafrost is prominent in the Russian Far East, tundra regions and northern North America; Antarctica is a huge continent with a permanent ice shelf. Fresh water from melt distorts ocean circulation (AMOC); polar-vortex logic; sea-level rise is a separate topic (climate change); permafrost carries preserved microbes and releases organic carbon. Himalayas: ICIMOD report; 12 rivers from the Hindu Kush Himalaya; the Indus depends on glaciers far more than the Brahmaputra or Ganga. Arctic: India is an <strong>observer</strong> in the Arctic Council; permanent research station (2024) and a winter station; <strong>six pillars</strong> of the Arctic policy; China calls itself a "near-Arctic state". Antarctica: <strong>Thwaites</strong> ("doomsday") glacier; India has three stations; effect is long-term (freshwater to the ocean, no direct atmospheric link).</li>
+    <li><strong>Placement:</strong> coastal erosion belongs to the larger head <strong>coastal hazards</strong>: tsunami, tropical cyclones, <strong>sea-water intrusion</strong>, <strong>sand mining</strong>, coastal erosion, plus earthquakes (next). One PYQ (2022): <strong>causes and remedies</strong> of coastal erosion; 25–30 disaster-management questions in 12–13 years, all straight.</li>
+    <li><strong>Answer structure:</strong> definition → causes (natural, anthropogenic) → impacts / effects / implications (environmental, economic, social, political) → steps taken → way forward (10-point common template). Method: PYQ keywords → read standard texts (NCERT, IGNOU, LLMs as helpers) → build your own structure → add content; one topic takes 10–12 hours.</li>
+    <li><strong>Definition:</strong> coastal erosion = <strong>retreat, removal and loss of the shoreline/beach by natural and anthropogenic factors, causing a disaster for human settlements, livelihoods, infrastructure and ecosystems</strong>. <strong>Hazard + vulnerability = disaster</strong> (a hazard becomes a disaster only when people are exposed).</li>
+    <li><strong>Mechanisms (four):</strong> <strong>abrasion</strong> (heavy pebbles scrape the floor), <strong>attrition</strong> (lighter particles collide and break), <strong>hydraulic action</strong> (water and air forced into cracks exert pressure), <strong>solution</strong> (chemical dissolution of limestone/dolomite, CaCO<sub>3</sub>, MgCO<sub>3</sub>).</li>
+    <li><strong>Vulnerability (NCCR, Ministry of Earth Sciences):</strong> ~<strong>34%</strong> of India's coast (of ~7,516 km) is vulnerable; <strong>West Bengal 63%</strong>, <strong>Puducherry 57%</strong>, <strong>Kerala 45%</strong>, <strong>Tamil Nadu 41%</strong>; southern Karnataka (<strong>Dakshina Kannada, Udupi</strong>); urban coasts: <strong>Chennai, Mumbai, Kolkata</strong>; Andhra comparatively safer. About <strong>100 km²</strong> land lost 1990–2016 (near Sundarbans). <strong>Places:</strong> <strong>Ghoramara</strong> (Sundarbans, West Bengal), <strong>Satabhaya</strong> (Kendrapara, Odisha; displaced to <strong>Bagapatia</strong>), <strong>Podampeta</strong> (south of Puri), <strong>Cuddalore</strong> and <strong>Puducherry</strong> (Tamil Nadu), <strong>Chellanam</strong> (Kerala).</li>
+    <li><strong>Causes:</strong> <strong>natural</strong> — waves, tides, near-shore currents, storm surges (cyclones); <strong>anthropogenic</strong> — sea-level rise from man-induced global warming and ice melt; hard coastal-defence structures (groynes, sea walls, breakwaters = "grey solutions"); ports; prawn hatcheries and aquaculture; desalination plants and tourism infrastructure; mangrove destruction; wetland loss; <strong>beach-sand mining</strong>. Rule: <em>any human interference near the coast disrupts the natural erosion–deposition cycle.</em></li>
+    <li><strong>Littoral drift:</strong> waves and wind move sand along the beach and redeposit it, keeping an equilibrium. A groyne stops waves but causes <strong>deposition on one side and erosion on the other</strong> (the adjacent villages down-drift). Concrete also gets damaged by water. Better: <strong>geo-textile tubes</strong> (permeable sand-filled bags that dissipate wave energy); lecturer's closing view: a <strong>hybrid (hard + soft) approach</strong>.</li>
+    <li><strong>Impacts:</strong> <strong>environmental</strong> — loss of natural barriers (mangroves of Sundarbans, coral reefs of Gulf of Mannar through sediment clogging, wetlands Kuttanad/Pichavaram/Chilika), land loss, soil salinisation, disruption of <strong>Olive Ridley</strong> mass nesting (arribada); <strong>economic</strong> — farming, fisheries (incl. fish spawning), salt pans, coastal tourism (Kapil Muni temple, Sagar Island), urban infrastructure (bridges, ports, pipelines, nuclear plants such as Kudankulam), fiscal burden on states and dependence on the Centre (NDRF, Finance Commission); <strong>social</strong> — forced migration/climate refugees, livelihood loss (fishing, crab and honey collection), drinking-water security, cultural and emotional insecurity, loss of identity, gendered impact, health (NCD/CD, sanitation — Chellanam), children (learning loss, malnutrition, child marriage, trafficking); <strong>political</strong> — unrest and protest, governance failure over land pattas and compensation (Satabhaya), loss of public trust.</li>
+  </ul></div>
+</section>
+
+<section id="cryo">
+  <h2>Cryosphere revision <span class="timestamp">0:12 – 9:31</span></h2>
+  <ul>
+    <li><strong>How UPSC asked it:</strong> <em>how does the cryosphere — ice all over the globe — affect global climate?</em> "Ice" is a very broad phrase; "cryo" itself is broad. Components studied: <strong>permafrost</strong>, <strong>glaciers</strong>, ice shelves. In India's north (J&amp;K/Ladakh) permafrost is less prominent; it is prominent in the Russian Far East, tundra regions and northern North America. Glaciers are far more relevant to India than to the Arctic as a policy matter. Antarctica is a huge continent with a permanent ice shelf.</li>
+    <li><strong>Topic-opening rule:</strong> any geography topic splits into <strong>physical</strong> and <strong>human</strong> geography; biodiversity can be a third head or sit under human geography.</li>
+    <li><strong>Physical geography:</strong> melting ice adds <strong>fresh water</strong> (cold water is dense and sinks; freshwater addition distorts global circulation — example <strong>AMOC</strong>). For ocean currents revise NCERT (not part of the course). <strong>Polar vortex:</strong> surface warmth causes an updraft; air spreads at ~8 km height; cold means stability, i.e. high pressure (why cold = high pressure, hot = low — NCERT). <strong>Sea-level rise</strong> is a separate topic under climate change (cause, effect, India, society).</li>
+    <li><strong>Human effects:</strong> bacteria, micro-organisms and fungi preserved in permafrost get released (not so in Antarctica); release of organic carbon; effects on pipelines and infrastructure; displacement.</li>
+    <li><strong>Himalayas:</strong> report by <strong>ICIMOD</strong> — numbers living near glacier lakes; <strong>12 important rivers</strong> originate in the Hindu Kush Himalaya; the <strong>Indus is completely dependent on glaciers</strong> compared with the Brahmaputra and Ganga.</li>
+    <li><strong>Arctic as a region:</strong> India has taken the lead with its <strong>Arctic Policy</strong>; India is an <strong>observer in the Arctic Council</strong>; has a <strong>permanent research station (2024)</strong> and has begun a <strong>winter station</strong>. Conceptual flaw: unlike China, which calls itself a <strong>"near-Arctic state"</strong>, India perceives the Arctic from science and technology. The <strong>six pillars</strong> speak of connectivity and access to resources but are not as aggressive as China's approach.</li>
+    <li><strong>Challenges (IR, to be taken next year):</strong> the platform (Arctic Council) itself has internal discord; India balances Russia with seven NATO states; trans-Atlantic cooperation is declining; the US demands access to <strong>Greenland</strong>. For now, get one point.</li>
+    <li><strong>A tough PYQ</strong> asked you to <strong>differentiate Arctic and Antarctic melting</strong>: the phenomenon depends on the cryosphere components in each region. Permafrost has a direct effect in the atmosphere; in Antarctica the lecturer says there is no permafrost because there is no vegetation (see verify). Melting of Antarctic glaciers (<strong>Thwaites</strong>, "doomsday glacier"; the map also shows a high peak, Mount Vinson, three Indian stations, Southern Ocean, Weddell Sea) has a <strong>long-term</strong> effect: it releases water into the ocean — no direct correlation with the atmosphere.</li>
+    <li><strong>Atmosphere and ocean are one system</strong> (refer NCERT): any surface or sub-surface change in the oceans affects what happens above the surface.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">CRYOSPHERE -&gt; GLOBAL CLIMATE (PYQ)</text><rect x="4" y="60" width="166" height="92" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="87.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">COMPONENTS</text><text x="87.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">permafrost - glaciers</text><text x="87.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">ice shelves</text><line x1="350" y1="40" x2="87" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="60" width="166" height="92" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="261.0" y="90.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">PHYSICAL</text><text x="261.0" y="103.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">fresh water -&gt; AMOC</text><text x="261.0" y="115.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">polar vortex</text><text x="261.0" y="128.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">sea-level rise</text><line x1="350" y1="40" x2="261" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="166" height="92" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="435.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">HUMAN</text><text x="435.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">released microbes, carbon</text><text x="435.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">pipelines, displacement</text><line x1="350" y1="40" x2="435" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="60" width="166" height="92" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="609.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">HIMALAYA</text><text x="609.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ICIMOD: 12 rivers</text><text x="609.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Indus most glacier-fed</text><line x1="350" y1="40" x2="609" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="176" width="330" height="76" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="173.0" y="198.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">ARCTIC</text><text x="173.0" y="211.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">India: observer, Arctic Council</text><text x="173.0" y="223.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">station 2024, six pillars</text><text x="173.0" y="236.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">China: near-Arctic state</text><rect x="362" y="176" width="330" height="76" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="198.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">ANTARCTIC</text><text x="527.0" y="211.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Thwaites (doomsday) glacier</text><text x="527.0" y="223.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">long-term effect via ocean water</text><text x="527.0" y="236.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">3 Indian stations</text><text x="350" y="282" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Arctic vs Antarctic melting: differs by cryosphere component</text></svg><figcaption>Fig. 1 - Cryosphere revision map</figcaption></figure>
+</section>
+
+<section id="frame">
+  <h2>Disaster-management frame and PYQ pattern <span class="timestamp">9:31 – 29:41</span></h2>
+  <ul>
+    <li><strong>Start with coastal erosion:</strong> one question in 2022, but it can be asked again. Give the heading <strong>"Coastal erosion"</strong> and place it inside the larger head <strong>"coastal hazards"</strong>.</li>
+    <li><strong>Why place it?</strong> Every disaster needs examples. For earthquakes, learn the big earthquakes of the last 200 years; for coastal hazards, <strong>learn the names of small villages in Odisha, Bengal, Kerala, Tamil Nadu</strong> and reuse them as examples in every coastal hazard — tsunami susceptibility, tropical cyclones (give the coastal areas where cyclones might strike), erosion. "Same map, same examples."</li>
+    <li><strong>Coastal hazards list:</strong> <strong>tsunami</strong> (probably asked last year; taught on Wednesday); <strong>sea-water intrusion</strong> (a small tip, written separately); <strong>tropical cyclones</strong> (UPSC asks tropical; the tropical–temperate difference is core geography and not asked in Paper 1); <strong>earthquakes</strong> (next); <strong>sand mining</strong> (very important); and <strong>coastal erosion</strong> — "four–five hazards in the broad head".</li>
+    <li><strong>PYQ:</strong> very simple, like internal security: <em>causes and what remedies are available for coastal erosion.</em> Questions will come straight; every future PYQ will be answerable from these notes.</li>
+    <li><strong>Method for topics I don't teach (optionals):</strong> take down keywords from the PYQ → refer to market material; use ChatGPT/Claude as much as possible; read standard government texts (NCERTs, IGNOU PDFs) → collate → make your own notes for every topic. For one topic it takes him 10–12 hours; he organises after the structure and then adds layers.</li>
+    <li><strong>Framework still to come:</strong> definitions of hazard, vulnerability, disaster etc. (5–6 questions asked on definitions); how to prepare disasters; the common <strong>10-point way forward</strong> for any disaster; a full disaster-management framework in October. 25–30 straight questions have come in the last 12–13 years (hence Paper 3 marks are lower: easily attemptable content, unlike Paper 2).</li>
+    <li><strong>Structure drawn on the board:</strong> (1) <strong>what is coastal erosion</strong> (definition) → (2) <strong>causes</strong> (natural; anthropogenic) → (3) <strong>impacts</strong> (also called effects or implications): <em>environmental, economic, social, political</em> (physical vs human geography lens; "impact of disasters is argued from a human perspective") → (4) <strong>steps</strong> → (5) <strong>way forward</strong> (or your suggestions — reverse the problems if not recalled). <strong>Sources:</strong> <em>Down To Earth</em> is an excellent source for environment and disaster (for your knowledge, not to read cover to cover); The Hindu/Express carry only 3–4 such articles a year (a coastal expert study from NCCR, a university, a Nature piece).</li>
+    <li><strong>Why the structure also fits other disasters:</strong> cyclone, tsunami, floods, landslides, cloudbursts, GLOFs, droughts — same format; only the examples change.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="120" y="6" width="460" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">COASTAL HAZARDS (broad head)</text><rect x="4" y="60" width="110" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="59.0" y="91.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">TSUNAMI</text><line x1="350" y1="40" x2="59" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="120" y="60" width="110" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="175.0" y="85.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">SEA-WATER</text><text x="175.0" y="97.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">INTRUSION</text><line x1="350" y1="40" x2="175" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="236" y="60" width="110" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="291.0" y="85.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">TROPICAL</text><text x="291.0" y="97.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">CYCLONES</text><line x1="350" y1="40" x2="291" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="110" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="407.0" y="85.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">EARTHQUAKE</text><text x="407.0" y="97.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">(next)</text><line x1="350" y1="40" x2="407" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="468" y="60" width="110" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="523.0" y="91.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">SAND MINING</text><line x1="350" y1="40" x2="523" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="584" y="60" width="110" height="56" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="639.0" y="85.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">COASTAL</text><text x="639.0" y="97.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">EROSION</text><line x1="350" y1="40" x2="639" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="160" width="130" height="76" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="73.0" y="201.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">1 DEFINITION</text><line x1="138" y1="198" x2="147" y2="198" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="147" y="160" width="130" height="76" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="212.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2 CAUSES</text><text x="212.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">natural, human</text><line x1="277" y1="198" x2="286" y2="198" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="286" y="160" width="130" height="76" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="351.0" y="188.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 IMPACTS</text><text x="351.0" y="201.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">env, eco, social,</text><text x="351.0" y="213.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">political</text><line x1="416" y1="198" x2="425" y2="198" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="425" y="160" width="130" height="76" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="490.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4 STEPS</text><text x="490.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">taken</text><line x1="555" y1="198" x2="564" y2="198" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="564" y="160" width="130" height="76" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="629.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">5 WAY</text><text x="629.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">FORWARD</text><text x="350" y="268" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Same template for cyclone, tsunami, flood, landslide, GLOF, drought</text><text x="350" y="294" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Only the examples change: learn coastal village names once</text><text x="350" y="318" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">PYQ 2022: causes and remedies of coastal erosion</text></svg><figcaption>Fig. 2 - Where coastal erosion fits; answer template</figcaption></figure>
+</section>
+
+<section id="define">
+  <h2>Definition and mechanisms <span class="timestamp">29:41 – 54:09</span></h2>
+  <h3>Definition <span class="timestamp">29:41 – 36:46</span></h3>
+  <ul>
+    <li>Do not memorise textbook definitions in Mains; write it in your own simplified terms. <strong>Coast + erosion:</strong> coast is always along the sea; erosion = <strong>removal</strong> (soil erosion is not explained; revise "weathering and deposition" in physical geography — agents: wind, water, glaciers, here sea water).</li>
+    <li><strong>Write:</strong> <em>Coastal erosion implies retreat, removal and loss of the coastline/shoreline/beach by natural and anthropogenic factors, leading to a disaster for human settlements, livelihoods and infrastructure — along with the ecosystem.</em></li>
+    <li><strong>Why add the ecosystem?</strong> Erosion affects not only humans. The species most certainly affected: <strong>Olive Ridley turtles</strong> and their <strong>mass nesting</strong>, called <strong>arribada</strong> (caption: "Aribada").</li>
+  </ul>
+  <h3>Natural factors — a quick table <span class="timestamp">36:46 – 44:00</span></h3>
+  <ul>
+    <li>Look at a beach and ocean front: <strong>waves</strong> (most common), <strong>tides</strong> (rare high tides — once in some years), <strong>currents</strong> (warm and cold ocean currents — static geography, asked in Prelims and Mains) and <strong>storm surges</strong>.</li>
+    <li><strong>Storm surge</strong> = a <strong>secondary hazard</strong> caused by a primary hazard. (Tsunami is a secondary hazard of an earthquake.) When a tropical cyclone moves over warm ocean it carries moisture; at the coast it drops this moisture as heavy rainfall and a rapidly rising sea level — the <strong>storm surge</strong>: <em>tropical-cyclone-induced intense rainfall plus rise of sea at lightning speed</em>.</li>
+    <li>"Waves, tides, currents and surges" go in the natural column; <strong>anthropogenic factors</strong> are added later: one example now — <strong>construction of ports</strong> — and <strong>prawn hatcheries</strong>: aquaculture is growing in the light of the scope of food processing / marine processed exports (shrimp growth of 10–11% annually in Andhra; see the aside on MSP).</li>
+    <li><strong>Aside — aquaculture and prawns:</strong> Ashok Gulati repeatedly argues in the Indian Express "From Farm to Plate" column — don't give MSP, it distorts cropping patterns and creates excess rice/wheat; focus on crops in demand. The world loves "prawns made in India"; one needs hatcheries (where small seeds/chicks/kids are kept) in Andhra, Tamil Nadu, Kerala — prawn hatcheries are a source of coastal erosion (why: explained later).</li>
+  </ul>
+  <h3>Four mechanisms — the diagram <span class="timestamp">43:27 – 54:09</span></h3>
+  <ul>
+    <li>Draw a simple <strong>water | beach</strong> section with shading (coloured pencils are not allowed in the exam; use hatching for land and shading for water). A wave rises and hits the beach, eroding the shore. Only the names of mechanisms are needed (static geography; read from a standard text).</li>
+    <li><strong>1. Abrasion (corrasion):</strong> water carries <strong>heavy pebbles</strong> that scrape and abrade the surface/beach; they are too heavy to remain suspended, slide along the floor and keep scraping.</li>
+    <li><strong>2. Attrition:</strong> smaller, lighter particles are picked up from the coast, collide with each other and wear down; repeated hits by waves break and carry them (captions say "aeration/ashan"; attrition is the standard term — verify). Sand-like particles are reduced in size; the beach shrinks.</li>
+    <li><strong>3. Hydraulic action:</strong> sea water enters cracks, traps air, and exerts pressure (like air in a glass cracked and pressed); repeated compression and expansion forces the rock apart — a <em>physical</em> process.</li>
+    <li><strong>4. Solution:</strong> water chemically reacts with rock constituents; if the rock is CaCO<sub>3</sub> (limestone) or MgCO<sub>3</sub> (dolomite) it dissolves — the beautiful limestone and dolomite caves on several beaches. <em>Hydraulic action is physical; solution is chemical.</em></li>
+    <li>For a mechanism question in Paper 1 or 3: just draw the diagram with these four processes.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">FOUR PROCESSES OF MARINE EROSION</text><rect x="4" y="60" width="166" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="87.0" y="95.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">ABRASION</text><text x="87.0" y="108.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">heavy pebbles</text><text x="87.0" y="121.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">scrape the shore</text><line x1="350" y1="40" x2="87" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="60" width="166" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="261.0" y="95.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">ATTRITION</text><text x="261.0" y="108.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">particles collide,</text><text x="261.0" y="121.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">wear each other</text><line x1="350" y1="40" x2="261" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="166" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="435.0" y="95.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">HYDRAULIC ACTION</text><text x="435.0" y="108.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">water + air in cracks</text><text x="435.0" y="121.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">exert pressure</text><line x1="350" y1="40" x2="435" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="60" width="166" height="90" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="609.0" y="95.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">SOLUTION</text><text x="609.0" y="108.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">chemical dissolution</text><text x="609.0" y="121.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">CaCO3, MgCO3</text><line x1="350" y1="40" x2="609" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="188" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Hydraulic action = physical; solution = chemical</text><text x="350" y="214" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Limestone and dolomite caves on beaches come from solution</text><text x="350" y="240" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Draw water | beach section with wave; hatch land, shade water</text><text x="350" y="266" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Static geography: learn names only, read a standard text</text></svg><figcaption>Fig. 3 - Four erosion processes</figcaption></figure>
+</section>
+
+<section id="vuln">
+  <h2>Vulnerability and place names <span class="timestamp">54:09 – 1:17:50</span></h2>
+  <ul>
+    <li><strong>Hazard vs disaster:</strong> the strong force of waves, tides and currents is a <strong>hazard</strong>; it becomes a <strong>disaster</strong> only when people are there. <strong>Hazard + vulnerability = disaster.</strong> Analogy: four ACs bursting in an empty classroom is a hazard; in a full classroom it is a man-made disaster. Full definitions will come in the framework lecture (UPSC has asked 5–6 questions on them). Hence for coastal erosion we discuss <strong>vulnerability</strong>.</li>
+    <li><strong>Data source:</strong> cite the institution — <strong>NCCR, National Centre for Coastal Research</strong>, under the <strong>Ministry of Earth Sciences</strong> (also handles Samudrayaan, Antarctic/Arctic/polar research, tsunami research). A Prelims question on a ministry's departments appears once in two years.</li>
+    <li><strong>All-India:</strong> <strong>~34% of India's coastline</strong> is vulnerable to erosion (old data; 7,516 km coastline; the newer figure is ~11,000 km). The data source is a <strong>reply to Parliament in 2025</strong> (2024-25 data), based on the NCCR report.</li>
+    <li><strong>State-wise:</strong> <strong>West Bengal 63%</strong> (despite delta formation; recall via Sundarbans; "one-third doubled"); <strong>Puducherry 57%</strong>; <strong>Kerala 45%</strong>; <strong>Tamil Nadu 41%</strong>. Say "Tamil Nadu, Kerala and Puducherry have ~40–50% susceptible". Also southern <strong>Karnataka — Udupi and Dakshina Kannada</strong>. Andhra is not openly given; comparatively safer. <strong>Odisha</strong> has several villages in the news for political assertion by their people because the sea swallowed their land; they were relocated.</li>
+    <li><strong>1990–2016:</strong> India lost ~<strong>100 km²</strong> of land (example: near the <strong>Sundarbans</strong>).</li>
+    <li><strong>Urban coasts</strong> are vulnerable: <strong>Chennai, Mumbai, Kolkata</strong>.</li>
+    <li><strong>Beach-level vulnerability</strong> is also available, but beach names need not be memorised. <strong>Andaman</strong> is not among the highlighted UTs although many beaches are vulnerable; show only the highly vulnerable areas.</li>
+  </ul>
+  <h3>Map of southern India (draw with pencil) <span class="timestamp">1:05:07 – 1:17:50</span></h3>
+  <ul>
+    <li>Draw south India, box it "Coastal erosion — vulnerable areas (as per NCCR)". The places are those named by the government in its 2025 parliamentary reply; do not shade exact state areas — just mark places.</li>
+    <li><strong>Tamil Nadu — east coast:</strong> <strong>Pulicat Lake</strong> → <strong>Chennai</strong> → <strong>Puducherry</strong> (≈140–150 km from Chennai) → <strong>Cuddalore</strong>. This stretch is the <strong>East Coast Road (ECR)</strong> (an expressway is being built; the lecturer recommends the EV bus on the left side for beach views; avoid weekends). Other things along it: <strong>Mahabalipuram</strong> (Pallava capital, not in the syllabus; ~40 km from Chennai per the lecturer); <strong>Kalpakkam</strong> nuclear centre; <strong>Pichavaram mangroves</strong> between Puducherry and Cuddalore; <strong>salt pans</strong>. <strong>Cuddalore</strong>: in the 2004 tsunami the district magistrate had a narrow escape (lecturer's recollection) — a famous administrator; Cuddalore is slightly south of Puducherry, which is slightly south of Chennai.</li>
+    <li><strong>Odisha:</strong> two ends — <strong>Balasore</strong> (north, borders West Bengal); below it <strong>Wheeler Island</strong> (now <strong>APJ Abdul Kalam Island</strong>; missile testing). <strong>Satabhaya</strong> — west of Wheeler Island, slightly south of Balasore — a very popular village in coastal-erosion research: <strong>400–500 people displaced</strong>. At the centre: <strong>Puri</strong> (Jagannath); just below Puri near <strong>Chilika Lake</strong> (the Odisha tourism circuit is at the coast) is <strong>Podampeta</strong> (a village; "Podam-Peta").</li>
+    <li><strong>Kerala:</strong> <strong>Thiruvananthapuram</strong> (deep south-west); <strong>Vembanad Lake</strong> (most popular lake of Kerala; connects Kochi and Ernakulam; also <strong>Kuttanad</strong> — an example of <em>wise use of wetlands</em>); the small place <strong>Chellanam</strong>. The Karnataka stretch: <strong>Dakshina Kannada</strong> and <strong>Udupi</strong> (Mangaluru is in Dakshina Kannada).</li>
+    <li><strong>Mumbai</strong> and <strong>Kolkata</strong> are shaded as urban coasts. <strong>Village names to remember:</strong> <strong>Ghoramara</strong> (island/village in the Sundarbans, West Bengal; the lecturer links the name to Gorumara, a tiger reserve — a different place), <strong>Satabhaya</strong> (Odisha), <strong>Podampeta</strong> (Odisha), plus Cuddalore, Puducherry, Chellanam, Dakshina Kannada and Udupi.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">VULNERABILITY (NCCR, MoES): ~34% of Indian coast</text><rect x="4" y="56" width="166" height="56" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="87.0" y="80.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">WEST BENGAL</text><text x="87.0" y="94.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">63%</text><line x1="350" y1="40" x2="87" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="56" width="166" height="56" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="261.0" y="80.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">PUDUCHERRY</text><text x="261.0" y="94.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">57%</text><line x1="350" y1="40" x2="261" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="56" width="166" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="435.0" y="80.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">KERALA</text><text x="435.0" y="94.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">45%</text><line x1="350" y1="40" x2="435" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="56" width="166" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="609.0" y="80.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">TAMIL NADU</text><text x="609.0" y="94.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">41%</text><line x1="350" y1="40" x2="609" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="136" width="330" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="173.0" y="162.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">PLACES TO NAME</text><text x="173.0" y="175.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Ghoramara (Sundarbans, WB)</text><text x="173.0" y="187.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Satabhaya (Kendrapara, Odisha)</text><text x="173.0" y="200.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Podampeta (south of Puri)</text><rect x="362" y="136" width="330" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="162.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">PLACES TO NAME</text><text x="527.0" y="175.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Cuddalore, Puducherry (TN, ECR)</text><text x="527.0" y="187.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Chellanam (Kerala)</text><text x="527.0" y="200.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Dakshina Kannada, Udupi (Karnataka)</text><rect x="8" y="240" width="330" height="50" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="268.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Urban coasts: Chennai, Mumbai, Kolkata</text><rect x="362" y="240" width="330" height="50" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="268.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">~100 sq km land lost, 1990-2016</text><text x="350" y="318" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Cite NCCR + reply to Parliament (2025); Andhra comparatively safer</text></svg><figcaption>Fig. 4 - Vulnerability data and place names</figcaption></figure>
+</section>
+
+<section id="causes">
+  <h2>Causes — natural and human <span class="timestamp">1:17:50 – 1:48:00</span></h2>
+  <h3>Natural</h3>
+  <ul>
+    <li><strong>Waves, tides, near-shore currents</strong> and <strong>storm surges</strong> (tropical-cyclone-induced). Natural erosion and deposition are in balance; the problem starts when something disturbs that balance.</li>
+    <li>Lecturer's rule: <em>any human interference near the coast disrupts the natural erosion–deposition cycle</em> — remember this single line and generate the human causes from it.</li>
+  </ul>
+  <h3>Anthropogenic</h3>
+  <ul>
+    <li><strong>Sea-level rise</strong> from man-induced global warming and melting of the cryosphere (link back to the revision section — the same ice that was discussed at the start).</li>
+    <li><strong>Hard coastal-defence structures</strong> ("grey solutions"): <strong>groynes, sea walls, breakwaters</strong> — built to protect one place, they push erosion to the next (see littoral drift).</li>
+    <li><strong>Ports and harbours</strong>, <strong>prawn hatcheries / aquaculture</strong> (growing with processed-food and marine exports), <strong>desalination plants</strong>, <strong>tourism infrastructure</strong> (hotels, resorts on the beach).</li>
+    <li><strong>Destruction of natural barriers:</strong> <strong>mangroves</strong> (cleared for aquaculture and settlement), <strong>wetlands</strong>, dune vegetation, coral reefs.</li>
+    <li><strong>Beach-sand mining</strong> (also treated as a separate coastal hazard): removes the sediment budget that replenishes the beach.</li>
+    <li><strong>Upstream dams:</strong> reduce sediment reaching the delta and the coast (link to Sundarbans/Ghoramara) — <em>verify whether the lecturer stated this explicitly.</em></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">CAUSES OF COASTAL EROSION</text><rect x="8" y="56" width="200" height="120" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="108.0" y="93.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">NATURAL</text><text x="108.0" y="106.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">waves</text><text x="108.0" y="119.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">tides</text><text x="108.0" y="132.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">near-shore currents</text><text x="108.0" y="145.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">storm surges</text><rect x="232" y="56" width="460" height="120" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="462.0" y="94.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ANTHROPOGENIC</text><text x="462.0" y="106.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">sea-level rise (warming, ice melt)</text><text x="462.0" y="119.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">hard structures: groynes, sea walls, breakwaters</text><text x="462.0" y="131.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ports, prawn hatcheries, desalination, tourism</text><text x="462.0" y="144.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">mangrove + wetland loss; beach-sand mining</text><line x1="350" y1="40" x2="108" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><line x1="350" y1="40" x2="462" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="212" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Rule: any human interference near the coast disrupts the erosion-deposition cycle</text><text x="350" y="240" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Storm surge = secondary hazard of a tropical cyclone</text><text x="350" y="266" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Tsunami = secondary hazard of an earthquake</text><text x="350" y="292" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Add examples: ports, hatcheries in AP, TN, Kerala</text></svg><figcaption>Fig. 5 - Natural and human causes</figcaption></figure>
+</section>
+
+<section id="drift">
+  <h2>Littoral drift, hard structures and soft solutions <span class="timestamp">1:48:00 – 2:20:00</span></h2>
+  <ul>
+    <li><strong>Littoral drift:</strong> waves approach the coast at an angle and wind helps; sand is picked from one stretch, carried <strong>along the shore</strong> and deposited further down. Over time this keeps the beach in <strong>equilibrium</strong> — erosion up-drift is balanced by deposition down-drift.</li>
+    <li><strong>Groyne</strong> (a wall built perpendicular to the shore to trap sand): it stops waves and traps sand on the <strong>up-drift side</strong> (deposition), but the <strong>down-drift side is starved</strong> and erodes — the neighbouring villages lose their beach. The "solution" for one village becomes the cause of erosion for the next.</li>
+    <li><strong>Sea walls and breakwaters:</strong> concrete is expensive, gets damaged by seawater and storm surges, reflects wave energy onto the sea-bed in front of it (scouring) and needs repeated repair. Hard structures also block access of fishermen to the beach.</li>
+    <li><strong>Soft solutions:</strong> <strong>geo-textile tubes (geo-tubes)</strong> — long permeable fabric tubes filled with sand that <strong>dissipate wave energy</strong> but let water and sediment move; <strong>beach nourishment</strong> (adding sand), <strong>mangrove and shelterbelt plantation</strong>, dune restoration, set-back lines (CRZ).</li>
+    <li><strong>Lecturer's closing view:</strong> neither pure hard nor pure soft; a <strong>hybrid approach</strong> (hard + soft) chosen stretch by stretch, informed by NCCR shoreline-change maps. <em>Detailed steps taken and way forward are in Class 12.</em></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="30" width="330" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="55.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">WITHOUT STRUCTURE</text><text x="173.0" y="68.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">waves + wind move sand along shore</text><text x="173.0" y="81.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">erosion = deposition: EQUILIBRIUM</text><rect x="362" y="30" width="330" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="55.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">WITH A GROYNE</text><text x="527.0" y="68.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">up-drift side: DEPOSITION</text><text x="527.0" y="81.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">down-drift side: starved, EROSION</text><rect x="8" y="128" width="330" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="152.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">HARD (grey)</text><text x="173.0" y="165.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">groyne, sea wall, breakwater</text><text x="173.0" y="177.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">costly, damaged by sea water,</text><text x="173.0" y="190.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">shifts erosion to neighbours</text><rect x="362" y="128" width="330" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="527.0" y="152.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">SOFT (green)</text><text x="527.0" y="165.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">geo-textile tubes: permeable,</text><text x="527.0" y="177.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">dissipate wave energy</text><text x="527.0" y="190.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">mangroves, dunes, nourishment</text><rect x="150" y="236" width="400" height="50" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="264.675" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">LECTURER: HYBRID = hard + soft, stretch by stretch</text><line x1="338" y1="65" x2="362" y2="65" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="308" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Solution for one village becomes the cause for the next</text></svg><figcaption>Fig. 6 - Littoral drift, hard and soft solutions</figcaption></figure>
+</section>
+
+<section id="impact">
+  <h2>Impacts — environmental, economic, social, political <span class="timestamp">2:20:00 – 2:53:00</span></h2>
+  <p><em>Impacts are also called effects or implications. Write them as four heads; the heads are fixed, the examples change.</em></p>
+  <h3>1. Environmental</h3>
+  <ul>
+    <li><strong>Loss of natural barriers</strong> that protect the coast: <strong>mangroves</strong> (Sundarbans), <strong>coral reefs</strong> (Gulf of Mannar — sediment clogs and smothers them), <strong>wetlands</strong> (<strong>Kuttanad</strong> in Kerala, <strong>Pichavaram</strong> in Tamil Nadu, <strong>Chilika</strong> in Odisha).</li>
+    <li><strong>Land loss</strong> (~100 km² in 1990–2016) and <strong>soil salinisation</strong> / sea-water intrusion into aquifers.</li>
+    <li><strong>Biodiversity:</strong> disruption of <strong>Olive Ridley</strong> mass nesting (<strong>arribada</strong>) on Odisha beaches; fish spawning grounds; shorebirds.</li>
+  </ul>
+  <h3>2. Economic</h3>
+  <ul>
+    <li><strong>Agriculture and aquaculture</strong> (farmland lost or salinised), <strong>fisheries</strong> (landing centres, fish spawning), <strong>salt pans</strong>.</li>
+    <li><strong>Coastal tourism and heritage:</strong> <strong>Kapil Muni temple, Sagar Island</strong> (West Bengal), Odisha tourism circuit near Puri and Chilika.</li>
+    <li><strong>Infrastructure:</strong> roads, bridges, ports, pipelines and <strong>nuclear plants</strong> — <strong>Kudankulam</strong> and <strong>Kalpakkam</strong> (Tamil Nadu) are on the coast; erosion is a risk to strategic assets.</li>
+    <li><strong>Fiscal burden:</strong> states spend on sea walls and relief and depend on the Centre (<strong>NDRF</strong>, <strong>Finance Commission</strong> allocations).</li>
+  </ul>
+  <h3>3. Social</h3>
+  <ul>
+    <li><strong>Forced migration / climate refugees</strong> (Ghoramara, Satabhaya) and loss of livelihood: fishing, <strong>crab and honey collection</strong> in the Sundarbans.</li>
+    <li><strong>Drinking-water security</strong>; <strong>health</strong> — communicable and non-communicable disease, poor sanitation (<strong>Chellanam</strong>, Kerala, where sea water enters homes).</li>
+    <li><strong>Cultural and emotional insecurity</strong>, loss of identity and community bonds, <strong>gendered impact</strong> (women bear water and care burdens), <strong>children</strong> (learning loss, malnutrition, <strong>child marriage, trafficking</strong>).</li>
+  </ul>
+  <h3>4. Political and governance</h3>
+  <ul>
+    <li><strong>Unrest and protest</strong> by affected villages; <strong>governance failure</strong> on land <strong>pattas</strong> and compensation — <strong>Satabhaya</strong> (Kendrapara, Odisha) villagers were moved to <strong>Bagapatia</strong> but had land-title and livelihood issues.</li>
+    <li><strong>Loss of public trust</strong> in the state when relocation and relief are slow; political assertion of coastal communities.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">IMPACTS OF COASTAL EROSION</text><rect x="4" y="60" width="340" height="114" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="174.0" y="94.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">ENVIRONMENTAL</text><text x="174.0" y="107.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">lost mangroves, reefs,</text><text x="174.0" y="120.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">wetlands; land loss;</text><text x="174.0" y="133.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">salinisation; Olive Ridley</text><text x="174.0" y="146.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">arribada</text><line x1="350" y1="40" x2="174" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="340" height="114" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="522.0" y="94.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">ECONOMIC</text><text x="522.0" y="107.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">farming, fisheries, salt pans</text><text x="522.0" y="120.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">tourism (Kapil Muni, Sagar)</text><text x="522.0" y="133.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">ports, Kudankulam, Kalpakkam</text><text x="522.0" y="146.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">state fiscal burden</text><line x1="350" y1="40" x2="522" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="184" width="340" height="114" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="174.0" y="218.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">SOCIAL</text><text x="174.0" y="231.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">forced migration, livelihood</text><text x="174.0" y="244.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">loss, water, health</text><text x="174.0" y="257.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">women, children</text><text x="174.0" y="270.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">identity loss</text><line x1="350" y1="40" x2="174" y2="184" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="184" width="340" height="114" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="522.0" y="218.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">POLITICAL</text><text x="522.0" y="231.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">unrest, protests</text><text x="522.0" y="244.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">patta + compensation</text><text x="522.0" y="257.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">failures (Satabhaya)</text><text x="522.0" y="270.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">loss of trust</text><line x1="350" y1="40" x2="522" y2="184" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="322" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Impacts = effects = implications; four heads fixed, examples change</text><text x="350" y="348" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Argue impacts from a human perspective</text><text x="350" y="370" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Steps taken + way forward: Class 12</text></svg><figcaption>Fig. 7 - Four heads of impact</figcaption></figure>
+</section>
+
+<section id="recap">
+  <h2>Recap and what comes next <span class="timestamp">2:50 – 2:53</span></h2>
+  <ul>
+    <li><strong>Template:</strong> definition → causes (natural, anthropogenic) → impacts (environmental, economic, social, political) → steps taken → way forward. Same template for every disaster.</li>
+    <li><strong>Data to carry:</strong> NCCR; 34% of coast vulnerable; WB 63%, Puducherry 57%, Kerala 45%, TN 41%; ~100 km² lost 1990–2016; places Ghoramara, Satabhaya, Podampeta, Cuddalore, Chellanam.</li>
+    <li><strong>After lunch (Class 12):</strong> steps taken and way forward (<a href="../2026-07-25_class12-coastal-erosion-part2/notes.html">Class 12</a>); earthquakes were announced but are not in the Class 12 video — check later classes.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which of the following is NOT a process of coastal erosion by sea water as taught?</div>
+    <div class="options"><div class="option">A. Abrasion</div><div class="option">B. Hydraulic action</div><div class="option correct">C. Exfoliation</div><div class="option">D. Solution</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Exfoliation is a weathering process (heating and cooling of rock). The four marine processes: abrasion, attrition, hydraulic action, solution.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Which state has the highest share of its coastline vulnerable to erosion, according to the NCCR figures quoted?</div>
+    <div class="options"><div class="option correct">A. West Bengal (about 63%)</div><div class="option">B. Puducherry (about 57%)</div><div class="option">C. Kerala (about 45%)</div><div class="option">D. Tamil Nadu (about 41%)</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> West Bengal 63% &gt; Puducherry 57% &gt; Kerala 45% &gt; Tamil Nadu 41%. All-India ~34%.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">A groyne built to protect a beach commonly results in:</div>
+    <div class="options"><div class="option">A. Erosion on both sides</div><div class="option correct">B. Deposition on the up-drift side and erosion on the down-drift side</div><div class="option">C. Deposition on both sides</div><div class="option">D. No change in sediment movement</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> It interrupts littoral drift; the starved down-drift side erodes.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which statement about a "storm surge" is correct?</div>
+    <div class="options"><div class="option">A. It is a primary hazard caused by a tsunami</div><div class="option correct">B. It is a secondary hazard caused by a tropical cyclone: rapid sea-level rise with heavy rainfall at the coast</div><div class="option">C. It occurs only in temperate cyclones</div><div class="option">D. It is caused by spring tides alone</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Storm surge is a secondary hazard of a tropical cyclone (as taught); tsunami is a secondary hazard of an earthquake.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">The mass nesting of Olive Ridley turtles, which coastal erosion can disrupt, is called:</div>
+    <div class="options"><div class="option">A. Brumation</div><div class="option correct">B. Arribada</div><div class="option">C. Hibernation</div><div class="option">D. Torpor</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Arribada (Gahirmatha, Rushikulya, Devi in Odisha).</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Coastal erosion</dt><dd>Retreat, removal and loss of shoreline/beach by natural and human factors.</dd></div>
+    <div class="glossary-term"><dt>Hazard / vulnerability / disaster</dt><dd>Hazard + vulnerability = disaster; a hazard becomes a disaster when people and assets are exposed.</dd></div>
+    <div class="glossary-term"><dt>NCCR</dt><dd>National Centre for Coastal Research, under the Ministry of Earth Sciences; shoreline-change data.</dd></div>
+    <div class="glossary-term"><dt>Abrasion</dt><dd>Heavy pebbles carried by waves scrape the shore and sea floor.</dd></div>
+    <div class="glossary-term"><dt>Attrition</dt><dd>Particles collide and wear each other down into smaller pieces.</dd></div>
+    <div class="glossary-term"><dt>Hydraulic action</dt><dd>Water and trapped air in cracks exert pressure and break rock (physical).</dd></div>
+    <div class="glossary-term"><dt>Solution</dt><dd>Chemical dissolution of rock such as limestone or dolomite.</dd></div>
+    <div class="glossary-term"><dt>Storm surge</dt><dd>Rapid coastal sea-level rise with heavy rain, caused by a tropical cyclone (secondary hazard).</dd></div>
+    <div class="glossary-term"><dt>Littoral drift</dt><dd>Along-shore movement of sand by waves and wind.</dd></div>
+    <div class="glossary-term"><dt>Groyne</dt><dd>Hard structure perpendicular to the shore that traps sand.</dd></div>
+    <div class="glossary-term"><dt>Geo-textile tube</dt><dd>Permeable sand-filled fabric tube that dissipates wave energy (soft solution).</dd></div>
+    <div class="glossary-term"><dt>Grey vs green solutions</dt><dd>Grey = concrete structures; green/soft = mangroves, dunes, nourishment.</dd></div>
+    <div class="glossary-term"><dt>Arribada</dt><dd>Mass nesting of Olive Ridley turtles.</dd></div>
+    <div class="glossary-term"><dt>ICIMOD</dt><dd>International Centre for Integrated Mountain Development; Hindu Kush Himalaya reports.</dd></div>
+    <div class="glossary-term"><dt>AMOC</dt><dd>Atlantic Meridional Overturning Circulation; disturbed by freshwater from melting ice.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Use one fixed disaster template (definition, causes, impacts, steps, way forward); only examples change. Learn village names once and reuse them across coastal hazards.</li>
+    <li>Collect a topic's PYQ keywords, read NCERT/IGNOU, use AI tools as helpers, then build your own structure and add layers — about 10–12 hours per topic.</li>
+    <li>Read <em>Down To Earth</em> for knowledge on environment and disasters; newspapers carry only a few such articles a year.</li>
+    <li>Draw your own maps and diagrams (no colour pencils in the exam — use hatching and shading).</li>
+    <li>Revise the cryosphere, AMOC and polar-vortex logic from NCERT; sea-level rise is a separate climate-change topic.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Section timestamps after 1:17:50 are approximate (grouped by topic); open the video to confirm exact positions.</li>
+      <li>NCCR percentages (34%; WB 63, Puducherry 57, Kerala 45, TN 41) and the "100 km² lost 1990–2016" figure; coastline length 7,516 km vs ~11,000 km; the Parliament reply (2025) as the source.</li>
+      <li>"Antarctica has no permafrost because there is no vegetation" — permafrost is permanently frozen ground, not dependent on vegetation, and does exist in ice-free parts of Antarctica; treat the lecturer's reason with caution.</li>
+      <li>India's Arctic research station "permanent (2024)" and a "winter station"; "six pillars" of the Arctic policy (2022); China as "near-Arctic state"; India as Arctic Council observer.</li>
+      <li>Thwaites glacier map details (Mount Vinson, three Indian stations — Dakshin Gangotri, Maitri, Bharati; two are operational).</li>
+      <li>Ghoramara vs Gorumara (caption garbled; Gorumara is a different place in north Bengal); Podampeta / "Podam-Peta"; Satabhaya to "Bagapatia" (Baghapatia) relocation.</li>
+      <li>Distances along the ECR (Chennai–Puducherry ~150 km; Mahabalipuram ~40–60 km); the Cuddalore district magistrate anecdote (2004 tsunami).</li>
+      <li>"Attrition" captioned as "aeration/ashan"; the four-process list is standard but confirm against a text.</li>
+      <li>Shrimp growth "10–11% annually in Andhra" and the Ashok Gulati MSP remark are asides, not exam facts.</li>
+      <li>Impact items for Kudankulam/Kalpakkam, Kapil Muni temple, Gulf of Mannar corals and child marriage/trafficking are partly reconstructed from garbled captions.</li>
+      <li>Hindi–English ASR errors throughout; stretches without audio before lunch.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-18_class08-nanotechnology-part3/notes.html">Class 8</a>. Static: <a href="../static/coastal-erosion-static.html">Coastal erosion</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

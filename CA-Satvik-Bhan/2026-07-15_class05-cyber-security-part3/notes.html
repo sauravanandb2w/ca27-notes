@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 5: Cyber Security Part 3 — Gaps, Steps Taken, Way Forward &amp; AI</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 5 — Cyber Security Part 3: Gaps in the 2013 Policy, Steps Taken, Way Forward &amp; AI Challenges (Satvik Bhan · 15-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "05. Cyber Security Part 03 (15-07-2026)", ~3h08m, Hindi–English mix</span> &middot;
+    <span>Continues <a href="../2026-07-09_class04-cyber-security-part2/notes.html">Class 4 (Impact &amp; Challenges)</a></span> &middot;
+    <span>Track: UPSC GS-3 Internal Security — Current Affairs</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>Opens with a timed exercise — <em>"gaps in the National Cyber Security Policy 2013"</em> — then builds the full answer. Then completes the topic skeleton: <strong>steps taken by India</strong> (legal, institutional, mission/scheme, diplomacy, awareness, technology), the <strong>way forward</strong> (the "suggest steps" answer) and the first part of the <strong>AI and cyber security</strong> box. Many side-lessons on how to read policies, which sources to use for Prelims, data centres, quantum cryptography and cyber diplomacy. The video ends at the lunch break (3:07): the AI-challenges list is <em>unfinished</em> ("four–five more") and the Nano-technology topic follows next.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#exercise">Opening exercise and the answer-writing rules</a></li>
+    <li><a href="#gaps-intro">Gaps in the 2013 policy — how to introduce</a></li>
+    <li><a href="#gaps">The gaps, one by one</a></li>
+    <li><a href="#gaps-other">Other gaps and the supply-chain list</a></li>
+    <li><a href="#recap">Where the topic stands (recap)</a></li>
+    <li><a href="#steps-intro">Steps taken — how to introduce</a></li>
+    <li><a href="#legal">Legal response</a></li>
+    <li><a href="#inst">Institutional response</a></li>
+    <li><a href="#mission">Missions, schemes, diplomacy and awareness</a></li>
+    <li><a href="#tech">Technology: quantum cryptography and forensics</a></li>
+    <li><a href="#wayfwd">Way forward — "suggest steps"</a></li>
+    <li><a href="#escal">Unified command-and-control, deterrence, escalation</a></li>
+    <li><a href="#ai">AI and cyber security (first half)</a></li>
+    <li><a href="#side">Side-lessons: data centres, sources, PYQs</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>2013 policy — verdict in one line:</strong> a <em>first-generation framework</em> that identified threats, wanted a secure cyberspace, envisaged NCIIPC and sectoral CERTs, stressed awareness, PPP and investigation capacity — but is now <strong>outdated</strong> and <strong>under-operationalised</strong>. Always open with the merits so the answer is not one-sided.</li>
+    <li><strong>Gaps (priority order):</strong> outdated threat assumptions (AI, Mythos-type models, deepfakes, crypto-linked crime, quantum, 5G, DPI, IoT/supply chain) · no implementation roadmap, advisory not enforceable · voluntary adoption → <strong>compliance problem</strong> · uneven sectoral CERTs · weak integration with critical-infrastructure security (OT, cyber-physical, manual fallback, emerging infra such as data centres) · weak privacy/data-protection integration (post-<em>Puttaswamy</em> 2017; DPDP Act 2023). Then: state-and-business-centric rather than citizen-centric (UPI fraud, mule accounts, scam hubs, digital arrest, loan fraud, sextortion; MSMEs ignored), limited cyber diplomacy, no independent incident reporting/review, inadequate budget, limited PPP (no trust-based intelligence sharing), no federal model, weak supply-chain focus, ambitious targets but poor training pipeline (5 lakh professionals in 5 years).</li>
+    <li><strong>Steps taken — structure:</strong> shift from purely reactive to <em>proactive, regulated, audit-based</em>. <strong>Legal:</strong> IT Act 2000, IT Rules (safe-harbour, AI content takedown, synthetic information), CERT-In 2022 directions (report incidents in <strong>6 hours</strong>), DPDP Act 2023, Online Gaming Act 2025, Telecom Cyber Security Rules 2024, DoT Financial Fraud Risk Indicator. <strong>Institutional:</strong> CERT-In (s.70B) with Cyber Swachhta Kendra, Security Assurance Framework, NCCC, CSIRTs and the Cyber Crisis Management Plan; NCIIPC (s.70A); I4C with helpline 1930, NCRP, Volunteer programme, Suspect Registry, CyTrain; Cyber Commandos; Sanchar Saathi; Chakshu; Citizen Financial Cyber Fraud Reporting and Management System. <strong>Mission/scheme:</strong> National Mission on Cyber-Physical Systems; scheme against cyber crime on women and children. <strong>Diplomacy, awareness, technology:</strong> BIMSTEC, ASEAN, Quad, BRICS, IBSA, Israel; Cyber Dost; quantum cryptography, forensic labs, AI.</li>
+    <li><strong>Way forward (12 steps):</strong> updated cyber strategy · <strong>National Cyber Security Board</strong> (government, private sector, technical experts, civil society) · <strong>unified cyber command-and-control</strong> · cyber deterrence with <strong>attribution doctrine, counter-measures, sanctions, diplomatic signalling</strong> · mandatory resilience standards and sector-specific CERTs for critical infrastructure · supply-chain security · separate maritime cyber strategy · citizen hygiene, district cyber-policing, victim counselling, free legal aid, quick account-freezing, privacy by design · cyber diplomacy (Quad, G20, UN; capacity building for Global South) · cyber skilling mission · R&amp;D to 1% of GDP · PPP with data sharing · counter-narratives against non-state actors.</li>
+    <li><strong>AI and cyber security:</strong> AI is a <strong>dual-use / double-edged</strong> technology with <strong>speed, scale and low entry barriers</strong>. Four broad problems — <strong>authenticity, scale, attribution, trust</strong>. Challenges listed so far: deepfake voice/video fraud · hyper-personalised attacks · AI-driven social engineering and financial fraud (list unfinished).</li>
+    <li><strong>Answer-writing rules:</strong> box only the main points, underline sub-points, a <strong>maximum of six–seven boxes</strong>; sense of priority matters; never open a gap answer with only criticism; use keywords that stay in memory; the "whole-of-government, whole-of-society" phrase goes in only <em>one</em> answer.</li>
+  </ul></div>
+</section>
+
+<section id="exercise">
+  <h2>Opening exercise and the answer-writing rules <span class="timestamp">0:06 – 4:45 &middot; 7:00 – 13:20</span></h2>
+  <ul>
+    <li><strong>Setup:</strong> "Write one point: <em>gaps in cyber security policy 2013</em>." The lecturer notes the probability of the exact question is low (it is a PYQ-type angle) but the framework matters. The policy came in 2013; it is now 2026, so the question will test whether you can say what was missing <em>without having read the policy</em>.</li>
+    <li><strong>Exercise:</strong> two minutes of silent writing of "issues in cyber security" from last class's notes. The class goes blank; the lecturer's point: <em>"this is how your brain responds to a question in the hall."</em></li>
+    <li><strong>Where answers come from:</strong> the gap points are the same as the challenges from Class 4. A policy that fails to address today's challenges is the same list: new threats, critical infrastructure, state focus, coordination, federal cooperation. If the question is not from your notes, the answer <em>still</em> comes from your notes, presented as a structure.</li>
+    <li><strong>Mains reminder:</strong> a straight question in a familiar area is what "easy" means in Civil Services Mains. Predict the area and the question will come straight.</li>
+    <li><strong>Box rule:</strong> box the main point, underline sub-points. <strong>Maximum six to seven boxes</strong> in any answer. If you have a lot to say, box the broad ones and underline the rest. "Sense of priority" is mandatory — otherwise the examiner is confused about what you are emphasising.</li>
+  </ul>
+</section>
+
+<section id="gaps-intro">
+  <h2>Gaps in the 2013 policy — how to introduce <span class="timestamp">7:58 – 12:18</span></h2>
+  <ul>
+    <li>Do <strong>not</strong> open only with criticism: <em>"I can't always be harsh; I need to give some merits too."</em></li>
+    <li><strong>Intro to write:</strong> <em>Cyber security policy is a necessary policy but represents the first-generation framework. It successfully (1) identified upcoming cyber threats, (2) saw the need for a secure cyberspace, (3) envisaged a National Critical Information Infrastructure Protection Centre (NCIIPC), (4) envisaged sectoral Computer Emergency Response Teams (CERTs), (5) laid emphasis on cyber awareness, (6) on public–private partnership and (7) on cyber-crime investigation capacity. But it is (a) outdated and (b) under-operationalised, and has the following issues and gaps.</em></li>
+    <li>This is presented as an introduction to <em>any</em> question that asks you to weigh the positives and negatives of the National Cyber Security Policy.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="125" y="8" width="450" height="36" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="30.375" text-anchor="middle" font-size="12.5" fill="#ffffff" font-weight="bold">Q: Gaps / issues in the National Cyber Security Policy 2013</text><rect x="10" y="70" width="330" height="90" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="175.0" y="98.425" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="normal">INTRO = MERITS (first-generation framework)</text><text x="175.0" y="111.925" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="normal">identified upcoming threats - secure cyberspace</text><text x="175.0" y="125.425" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="normal">NCIIPC - sectoral CERTs - awareness</text><text x="175.0" y="138.925" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="normal">PPP - crime-investigation capacity</text><rect x="360" y="70" width="330" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="525.0" y="111.775" text-anchor="middle" font-size="11.5" fill="#6b2a2a" font-weight="bold">BUT: (a) OUTDATED  (b) UNDER-OPERATIONALISED</text><text x="525.0" y="126.275" text-anchor="middle" font-size="11.5" fill="#6b2a2a" font-weight="bold">&quot;and has the following gaps&quot;</text><line x1="350" y1="44" x2="175" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="44" x2="525" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="10" y="185" width="215" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="117.5" y="216.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">BOXES (max 6-7)</text><text x="117.5" y="230.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">main gaps, in priority order</text><rect x="242" y="185" width="215" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="349.5" y="216.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">UNDERLINE</text><text x="349.5" y="230.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">sub-points and examples</text><rect x="475" y="185" width="215" height="70" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="582.5" y="216.85" text-anchor="middle" font-size="11" fill="#1f2328" font-weight="bold">OTHER GAPS</text><text x="582.5" y="230.85" text-anchor="middle" font-size="11" fill="#1f2328" font-weight="bold">list or diagram if time</text><text x="350" y="285" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Even if you do not know the policy: gaps in the strategy = the Class 4 challenges</text></svg><figcaption>Fig. 1 - Structure of the 2013-policy answer</figcaption></figure>
+</section>
+
+<section id="gaps">
+  <h2>The gaps, one by one <span class="timestamp">13:19 – 39:00</span></h2>
+  <h3>1. Outdated threat assumption <span class="timestamp">13:19 – 18:35</span></h3>
+  <ul>
+    <li>Threats have <strong>transformed in the era of AI</strong>. Others to name: <strong>quantum risk</strong>, <strong>5G vulnerability</strong>, and a "new concern" — <strong>DPI</strong> (digital public infrastructure).</li>
+    <li><strong>Old threats the policy planned for:</strong> cloud computing, mobile computing, social media, encrypted services (encryption strategy since the internet began). These are the baseline.</li>
+    <li><strong>New threats (examples):</strong> <strong>AI-enabled cyber attacks</strong>; <strong>Mythos-type frontier AI models</strong> ("show the examiner Mythos"); <strong>deepfakes</strong>; <strong>crypto-linked cyber crime</strong>; <strong>zero-day exploitation</strong> (the vulnerability always existed, the ability to exploit it has increased because of Mythos); <strong>critical infrastructure has expanded</strong>.</li>
+    <li><strong>Supply-chain security:</strong> cloud, hardware and connected services are all in use. In 2013 the network was not so interconnected; the best example is <strong>IoT</strong> — "there was nothing called IoT in 2013". AC, fans — everything runs connected software.</li>
+    <li>Priority tip: the lecturer stresses learning which <em>keyword</em> belongs in the box — in the example, "frontier AI models" and "supply chain security".</li>
+  </ul>
+  <h3>2. No clear implementation roadmap <span class="timestamp">18:35 – 22:53</span></h3>
+  <ul>
+    <li>The policy was <strong>advisory rather than transformative</strong>. It <strong>did not provide targets</strong> for responsible agencies, an <strong>annual review mechanism</strong>, or a <strong>separate budgetary linkage</strong>. It remained a <strong>vision document, not an enforceable national strategy</strong>.</li>
+    <li><strong>How to spot this in any policy:</strong> compare with the <em>National Co-operation Policy</em> (last year; discussed in September) which has clear targets — how much will be spent, GDP contribution, one co-operative village in every village. Compare the <em>National Sports Policy</em> (last year): engages all dimensions, but <strong>no separate budgetary allocation for women and transgender persons</strong> — "that is its best fault".</li>
+    <li><strong>Technique:</strong> read policies in the newspaper the day they appear and <em>scribble the broad targets</em>; "you have to insert it into your head then and there, or you will not remember it at the end."</li>
+  </ul>
+  <h3>3. Voluntary adoption → compliance problem <span class="timestamp">21:03 – 23:48</span></h3>
+  <ul>
+    <li>The policy was <strong>focused on voluntary adoption</strong>, "encouraging rather than mandating". Encouragement alone does not work — "if I keep encouraging you to work hard, none of you will. I need to take a test."</li>
+    <li>It therefore <strong>created a compliance issue</strong>: detailed targets were not there; cyber security was left to individual companies.</li>
+  </ul>
+  <h3>4. Sectoral CERTs — uneven coverage <span class="timestamp">23:48 – 26:30</span></h3>
+  <ul>
+    <li>Sectoral CERTs <em>were mentioned in the policy but coverage is uneven</em>; <strong>stronger sector-specific CERTs</strong> are required for <strong>ports, health, telecom, BFSI, railways, smart cities, DPI and space assets</strong> (satellites in space can also be attacked).</li>
+    <li>Between 2013 and 2026 each of these sectors has changed enormously; if any bank, telecom or space asset is attacked there must be a <strong>fixed response</strong> — missing in the policy.</li>
+  </ul>
+  <h3>5. Weak integration with critical-infrastructure security <span class="timestamp">26:30 – 34:00</span></h3>
+  <ul>
+    <li>The policy <strong>does not fully address</strong>: (1) <strong>continuous monitoring</strong>, (2) <strong>operational technology (OT) security</strong>, (3) <strong>cyber-physical systems</strong>, (4) <strong>manual fall-back systems</strong>, (5) <strong>emerging critical infrastructure</strong>.</li>
+    <li><strong>Emerging critical infrastructure — the question to ask:</strong> what is the latest critical infrastructure that India is emerging as a hub in? Students suggest grid failure, nuclear, wind power, start-ups, semiconductors, UPI (already covered). The answer discussed: <strong>data centres</strong> (see side-lesson below).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="220" y="6" width="260" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.375" text-anchor="middle" font-size="12.5" fill="#ffffff" font-weight="bold">GAPS IN THE 2013 POLICY</text><rect x="8" y="60" width="164" height="78" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="90.0" y="83.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">1 OUTDATED THREATS</text><text x="90.0" y="96.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">AI - Mythos-type models</text><text x="90.0" y="108.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">deepfakes - crypto crime</text><text x="90.0" y="121.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">quantum - 5G - DPI - IoT</text><line x1="350" y1="40" x2="90" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="180" y="60" width="164" height="78" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="262.0" y="83.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">2 NO ROADMAP</text><text x="262.0" y="96.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">advisory, vision doc</text><text x="262.0" y="108.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">no targets, review</text><text x="262.0" y="121.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">or budget link</text><line x1="350" y1="40" x2="262" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="352" y="60" width="164" height="78" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="434.0" y="89.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">3 VOLUNTARY</text><text x="434.0" y="102.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">encouraged, not mandated</text><text x="434.0" y="114.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">-&gt; compliance issue</text><line x1="350" y1="40" x2="434" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="524" y="60" width="164" height="78" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="606.0" y="83.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">4 SECTORAL CERTs</text><text x="606.0" y="96.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">mentioned, uneven</text><text x="606.0" y="108.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">ports - health - telecom</text><text x="606.0" y="121.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">BFSI - rail - space</text><line x1="350" y1="40" x2="606" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="168" width="164" height="78" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="90.0" y="191.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">5 CRITICAL INFRA</text><text x="90.0" y="204.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">monitoring - OT -</text><text x="90.0" y="216.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">cyber-physical - manual</text><text x="90.0" y="229.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">fallback - data centres</text><line x1="350" y1="138" x2="90" y2="168" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="168" width="164" height="78" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="262.0" y="197.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">6 PRIVACY</text><text x="262.0" y="210.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">post-Puttaswamy 2017</text><text x="262.0" y="222.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">DPDP Act 2023</text><line x1="350" y1="138" x2="262" y2="168" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="168" width="164" height="78" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="434.0" y="191.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">OTHER</text><text x="434.0" y="204.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">citizen/MSME focus - cyber</text><text x="434.0" y="216.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">diplomacy - independent</text><text x="434.0" y="229.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">reporting - budget - PPP trust</text><line x1="350" y1="138" x2="434" y2="168" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="168" width="164" height="78" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="606.0" y="191.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">SUPPLY CHAIN</text><text x="606.0" y="204.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">telecom equipment - chips</text><text x="606.0" y="216.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">foreign cloud - firmware</text><text x="606.0" y="229.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">hardware - open source</text><line x1="350" y1="138" x2="606" y2="168" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="100" y="270" width="500" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="293.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">TARGETS WITHOUT A PIPELINE: 5 lakh cyber professionals in 5 years - no clear pipeline</text><text x="350.0" y="306.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">LACKS: independent incident review - federal model - strong budget</text></svg><figcaption>Fig. 2 - Map of gaps (boxes first, others underlined)</figcaption></figure>
+  <h3>6. Weak privacy and data-protection integration <span class="timestamp">34:47 – 39:00</span></h3>
+  <ul>
+    <li>2013 had <strong>no concept of privacy</strong> in policy; the 2013 policy reflects the 2006–08 threat world (Orkut — you could see who viewed your profile; Facebook — later). Governments are not immediate.</li>
+    <li>Today: <strong>citizen privacy and data</strong> are the most important concern. The DPDP Act 2023 is criticised because the government can use citizen data in the name of national security — "the government is the biggest perpetrator of data privacy not being ensured" (the lecturer's view).</li>
+    <li><strong>Write:</strong> <em>Weak privacy and data-protection integration — the <strong>post-Puttaswamy policy framework (2017)</strong>, where the <strong>right to privacy is a fundamental right</strong> and <strong>digital data protection is a statutory right under the DPDP Act 2023</strong>.</em></li>
+    <li>Apple's recent camera advertisement (a woman pointing a phone at an individual; the blast-off) and privacy screens in the Metro are used as cultural examples that privacy is now mainstream.</li>
+  </ul>
+  <div class="gap-box"><h4>Count so far</h4><p>Six boxed gaps. Lecturer: "I said seven to eight — now write <em>other gaps and issues</em>."</p></div>
+</section>
+
+<section id="gaps-other">
+  <h2>Other gaps and the supply-chain list <span class="timestamp">39:01 – 57:26</span></h2>
+  <ul>
+    <li><strong>(a) State- and infrastructure-focused rather than citizen-centric and business-centric</strong> <span class="timestamp">39:23 – 42:15</span> — in the light of recent <strong>UPI frauds, mule accounts</strong>, emerging cyber crimes (<strong>scam hubs, digital arrest, financial loan fraud, sextortion</strong>). "Thirteen years back" the government had not thought beyond banks, government infrastructure and big companies; <strong>MSMEs</strong> are also data-dependent — <em>MSME focus was missing</em>.</li>
+    <li><strong>(b) Limited focus on cyber diplomacy</strong> <span class="timestamp">42:15 – 43:53</span> — <em>"the most important thing"</em>: if a country wants to be cyber secure it must have access to <strong>frontier AI models</strong>; that needs better relations with the countries that own them, otherwise the country cannot address threats exposed by a large language model. Policy should focus on maintaining better relations.</li>
+    <li><strong>(c) Lack of independent cyber-incident reporting and review mechanism</strong> <span class="timestamp">43:53 – 45:07</span> — India has a reporting mechanism but not an <em>independent</em> one, and there is no follow-up; add <strong>lack of a cyber security review mechanism</strong>.</li>
+    <li><strong>(d) Inadequate budgetary allocation</strong> <span class="timestamp">45:07 – 46:22</span> — no strong <strong>public-finance mechanism</strong> for cyber security and capacity building.</li>
+    <li><strong>(e) Limited public–private partnership</strong> <span class="timestamp">46:22 – 49:23</span> — despite emphasising such collaboration, <strong>a trust-based intelligence-sharing mechanism was missing</strong>. Reason: private companies that suffer a cyber attack avoid telling the government about the incident on their software, hardware and the entire supply chain; so government loses intelligence on <em>modus operandi</em>, perpetrators and how it can threaten other governments, infrastructure or companies. "Coordination was spoken of but the inherent trust deficit was not addressed."</li>
+    <li><strong>(f) Lack of a federal cyber security model</strong> <span class="timestamp">49:23 – 50:13</span> — <em>providing for strong Centre–State coordination.</em></li>
+    <li><strong>(g) Less focus on supply-chain security</strong> <span class="timestamp">50:13 – 55:15</span> — crucial for critical infrastructure; list the threats:
+      <ol>
+        <li><strong>Telecom-equipment risk</strong> — the US has banned entry of 5G equipment from China (Huawei). In 2013 even the US lacked the ability to analyse 5G-linked equipment risk. India's answer: <em>last year's Prelims</em> — India became the <strong>fifth nation</strong> in the world to develop its own <strong>independent 4G stack</strong> (other countries named, with the lecturer unsure: Norway, Sweden, China, South Korea, Denmark — "just verify those four"). Tower, equipment and software are all India-made — a strong diplomatic/geopolitical tool for African digital transformation. The PM announced it prominently (PIB; Hindu front page).</li>
+        <li><strong>Chip-level vulnerabilities</strong></li>
+        <li><strong>Foreign cloud dependence</strong></li>
+        <li><strong>Malicious firmware</strong> (firmware ≈ low-level software)</li>
+        <li><strong>Compromised hardware</strong></li>
+        <li><strong>Open-source libraries</strong> (a further keyword)</li>
+      </ol>
+    </li>
+    <li><strong>(h) Ambitious targets but poor training</strong> <span class="timestamp">56:07 – 57:26</span> — e.g. the policy envisioned creating <strong>5 lakh cyber security professionals within five years</strong> but did not provide a <strong>clear pipeline</strong>.</li>
+    <li><strong>If time:</strong> write each of the first five or six points in a box and make a diagram; if not, box the first five and put "others" on a diagram, keeping the word limit in mind.</li>
+  </ul>
+</section>
+
+<section id="recap">
+  <h2>Where the topic stands (recap) <span class="timestamp">57:26 – 1:00:04</span></h2>
+  <ul>
+    <li>Question types seen so far: <strong>eight–nine broad types</strong>. Structure completed so far: <em>what is cyber security → seven–eight varieties of attacks → cyber attack vs cyber crime overlap → impact → challenges (including gaps in policy 2013)</em>.</li>
+    <li><strong>Cyber attack</strong> = technical concept (network, computer, software under threat — ransomware, DDoS, phishing, spear phishing/vishing), also in the light of frontier-model <strong>Mythos-led capabilities to exploit software vulnerabilities</strong>. <strong>Cyber crime</strong> may not use cyber attacks (digital arrest, scam hubs, fake UPI transfers). The <strong>impact</strong> answer is the same for both, except that psychological impact is higher for crime.</li>
+    <li><strong>Even if you do not know the answer</strong>, the gaps in India's cyber security strategy will be, "100%", the gaps in the 2013 policy.</li>
+    <li>Still pending: <strong>AI-related challenges</strong> (separate box at the end), then <strong>steps taken</strong>. Overall structure now four parts: intro → impact → challenges → steps taken, plus AI box.</li>
+  </ul>
+</section>
+
+<section id="steps-intro">
+  <h2>Steps taken — how to introduce <span class="timestamp">59:51 – 1:02:37</span></h2>
+  <ul>
+    <li>Structure of any full cyber answer is now: <strong>intro → impact → challenges → steps taken</strong>. The question may be phrased "steps taken <em>to address the upcoming challenges</em>", "internal security" or "<em>what are the ingredients of India's cyber security strategy</em>" — all the same content.</li>
+    <li><strong>Introduce with a shift:</strong> <em>There has been a shift from a purely reactive approach to a more proactive, regulated and audit-based framework.</em> Audit-based = if an incident happened, audit the cyber security mechanism (like CAG audits government accounts) of any company, institution or government organisation.</li>
+    <li><strong>First response of India is legal / statutory</strong> (the lecturer's order: legal → institutional → mission/scheme → diplomacy → awareness → technology).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="130" y="6" width="440" height="36" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="28.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">STEPS TAKEN: reactive -&gt; proactive, regulated, audit-based</text><rect x="4" y="70" width="134" height="28" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="71.0" y="87.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">LEGAL</text><rect x="4" y="102" width="134" height="130" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="71.0" y="141.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">IT Act 2000</text><text x="71.0" y="152.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">IT Rules, safe harbour, SGI</text><text x="71.0" y="164.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">CERT-In 2022 (6 hrs)</text><text x="71.0" y="175.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">DPDP 2023 - Gaming Act 2025</text><text x="71.0" y="187.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Telecom Cyber Sec.</text><text x="71.0" y="198.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Rules 2024</text><line x1="350" y1="42" x2="71" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="70" width="134" height="28" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="87.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">INSTITUTIONAL</text><rect x="142" y="102" width="134" height="130" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="209.0" y="146.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">CERT-In (70B) + CSK, SAF,</text><text x="209.0" y="158.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">NCCC, CSIRT, CCMP</text><text x="209.0" y="169.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">NCIIPC (70A)</text><text x="209.0" y="181.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">I4C + 1930 + NCRP</text><text x="209.0" y="192.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Sanchar Saathi, Chakshu</text><line x1="350" y1="42" x2="209" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="70" width="134" height="28" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="347.0" y="87.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MISSION / SCHEME</text><rect x="280" y="102" width="134" height="130" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.0" y="146.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">National Mission on</text><text x="347.0" y="158.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Cyber-Physical Systems</text><text x="347.0" y="169.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Cybercrime prevention</text><text x="347.0" y="181.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">against women</text><text x="347.0" y="192.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">and children (MHA)</text><line x1="350" y1="42" x2="347" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="70" width="134" height="28" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="485.0" y="87.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">DIPLOMACY</text><rect x="418" y="102" width="134" height="130" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="485.0" y="146.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">BIMSTEC - ASEAN - Quad</text><text x="485.0" y="158.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">BRICS - IBSA - Israel</text><text x="485.0" y="169.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Indo-Myanmar, Bangladesh</text><text x="485.0" y="181.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">cyber crime vs</text><text x="485.0" y="192.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">cyber security forums</text><line x1="350" y1="42" x2="485" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="70" width="134" height="28" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="623.0" y="87.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">AWARENESS + TECH</text><rect x="556" y="102" width="134" height="130" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="623.0" y="146.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Cyber Dost (I4C)</text><text x="623.0" y="158.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">citizen outreach</text><text x="623.0" y="169.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">quantum crypto,</text><text x="623.0" y="181.475" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">forensic labs, AI</text><text x="623.0" y="192.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">whole-of-govt approach</text><line x1="350" y1="42" x2="623" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="262" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold" font-style="normal">Order used in class: legal -&gt; institutional -&gt; mission/scheme -&gt; diplomacy -&gt; awareness -&gt; technology</text><text x="350" y="288" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Sources of steps: PM speeches, Motion of Thanks, parliamentary replies, ministry annual reports</text><text x="350" y="312" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="normal" font-style="normal">Underline the agency, write the programme beneath it</text></svg><figcaption>Fig. 3 - Steps taken: the six-box structure</figcaption></figure>
+</section>
+
+<section id="legal">
+  <h2>Legal response <span class="timestamp">1:02:37 – 1:17:34</span></h2>
+  <ul>
+    <li><strong>IT Act, 2000</strong> — the main legal framework. Addresses <strong>identity theft, impersonation, cheating through computer resources</strong> (sections as covered in Class 3).</li>
+    <li><strong>IT Rules</strong> (the lecturer's year is garbled; read as the 2021 Rules, as amended) — always in the news for government action against social-media intermediaries, with the usual criticism that they violate fundamental rights. They ensure <strong>accountability of social-media intermediaries, digital platforms and online marketplaces</strong>, and they address <strong>AI-related content and its take-down</strong>.
+      <ul>
+        <li><strong>Safe-harbour clause:</strong> an intermediary (e.g. Telegram) must follow the Centre's directions to remove content and explain questions asked; if it does not, it can lose protection — it does not become a criminal but becomes <em>liable</em> for all the content spread by others on the platform.</li>
+        <li><strong>Synthetically generated information (SGI):</strong> the Rules were amended in <strong>February–March</strong> to address deepfakes. Earlier take-down of synthetic video/voice took about <strong>72 hours</strong>; the timeline has been cut to <strong>three hours, ~one-and-a-half hours and one hour</strong> (captions garbled). Companies say it is too short; the counter-concern is that such content "spreads like wildfire". Platforms such as YouTube now ask whether content is AI-generated on upload.</li>
+      </ul>
+    </li>
+    <li><strong>CERT-In Directions, 2022</strong> — service providers, intermediaries, <strong>data centres</strong>, corporates and government organisations must <strong>report cyber incidents within 6 hours</strong>. "Data centre" appears here though the 2013 policy had no such concept (see PYQ note).</li>
+    <li><strong>DPDP Act, 2023</strong> — provides the legal framework for <strong>citizen data protection and security</strong>.</li>
+    <li><strong>Online Gaming Act, 2025</strong> — to regulate <strong>online gaming fraud</strong> (and the fraud through such apps). Large online-gaming companies have filed petitions in the Supreme Court arguing it violates their <strong>right to profession</strong>; the lecturer's view of the "answer": <em>regulate, do not ban, as in the West</em>. (The lecturer's hint: "connected with IPL — Dream11 and others got locked.")</li>
+    <li><strong>Telecom Cyber Security Rules, 2024</strong> — a <strong>sectoral</strong> cyber security response (telecom). <strong>DoT's Financial Fraud Risk Indicator</strong> — flags fraud-prone numbers (the lecturer calls it "what it indicates"; read as a risk tag on suspect mobile numbers).</li>
+    <li><strong>Where the government's replies appear</strong> (so you can collect steps): (1) PM's speeches (e.g. <strong>Mission Sudarshan Chakra</strong> on 15 August — there was a straight question; the lecturer admits he missed it as "all public places" was a trap); (2) <strong>Motion of Thanks</strong> debate — the President addresses the first sitting of both Houses at the start of the first session of the year (31 January); (3) PIB/parliamentary replies, speeches of the PM or ministers at conclaves. <strong>Annual reports of every ministry</strong> (e.g. MHA Annual Report 2025–26, released a few days ago) are the best source of steps — no need to read in full.</li>
+    <li><strong>Border-management aside</strong> <span class="timestamp">1:09:36 – 1:12:11</span> (to be taught in the last internal-security class): the Home Minister recently chaired a first-of-its-kind meeting of <strong>superintendents of the 119 border districts</strong> in Delhi — a <strong>bottom-up</strong> approach, not top-down. Also mentioned: plans to release crocodiles/reptiles at the Bangladesh border, a state government giving land to the BSF (the BSF holds land up to 5 km from the border) after the change of government in West Bengal, and <strong>smart fencing</strong>. Treat as "recent proactive steps" for border management, claims to verify.</li>
+  </ul>
+</section>
+
+<section id="inst">
+  <h2>Institutional response <span class="timestamp">1:17:34 – 1:45:17</span></h2>
+  <ul>
+    <li>Write "Institutional response" as the second box, listing agencies <em>and the programme under each</em>. The lecturer knowingly teaches section numbers "to help in interviews and technical questions"; in the exam, "if you don't remember, don't panic".</li>
+  </ul>
+  <h3>1. CERT-In — Section 70B, IT Act 2000 <span class="timestamp">1:18:07 – 1:28:44</span></h3>
+  <ul>
+    <li><strong>National agency for cyber incident response</strong> (CERT-In = Computer Emergency Response Team – India). It runs several programmes:</li>
+    <li><strong>Cyber Swachhta Kendra (CSK)</strong> — link with <em>Swachh Bharat</em>, but it is <strong>not</strong> a Ministry of Urban Development scheme (a Prelims trap). Objective: promote <strong>cyber hygiene</strong>; it is a <strong>botnet-cleaning and malware-analysis centre</strong> and part of CERT-In. Optional detail: covers <strong>~98% of India's digital population</strong> (verify), sending <strong>large-scale notifications</strong> on botnet and malware infections and providing <strong>free botnet-removal tools</strong>.</li>
+    <li><strong>Security Assurance Framework</strong> — <strong>certified IT security audit organisations</strong> conduct regular <strong>audits, vulnerability assessment and penetration testing</strong> to ensure a company's cyber framework is sound.</li>
+    <li><strong>National Cyber Coordination Centre (NCCC)</strong> — <strong>monitors cyberspace at metadata level</strong> (large-scale) to detect potential cyber security threats, for <strong>situational awareness</strong>.</li>
+    <li><strong>Computer Security Incident Response Teams (CSIRTs)</strong> — operate under CERT-In, assist and support sectors such as <strong>finance, power, telecom</strong> and act as <strong>sectoral incident-response teams</strong>.</li>
+    <li><strong>Cyber Crisis Management Plan (CCMP)</strong> — developed by CERT-In for government bodies to give <strong>structured guidance during cyber attacks and cyber-terrorism incidents</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="240" y="6" width="220" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">IT ACT 2000 - Section 70B</text><rect x="250" y="56" width="200" height="34" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="77.2" text-anchor="middle" font-size="12" fill="#0c447c" font-weight="bold">CERT-In (MeitY)</text><line x1="350" y1="40" x2="350" y2="56" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="4" y="130" width="134" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="71.0" y="152.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Cyber Swachhta</text><text x="71.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Kendra</text><text x="71.0" y="176.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">botnet cleaning +</text><text x="71.0" y="188.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">malware analysis</text><line x1="350" y1="90" x2="71" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="130" width="134" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="158.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Security Assurance</text><text x="209.0" y="170.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Framework</text><text x="209.0" y="182.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">audits, VA, pen-test</text><line x1="350" y1="90" x2="209" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="130" width="134" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="347.0" y="152.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">NCCC</text><text x="347.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">metadata-level</text><text x="347.0" y="176.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">monitoring</text><text x="347.0" y="188.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">situational awareness</text><line x1="350" y1="90" x2="347" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="130" width="134" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="485.0" y="152.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">CSIRTs</text><text x="485.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">sectoral response</text><text x="485.0" y="176.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">finance - power -</text><text x="485.0" y="188.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">telecom</text><line x1="350" y1="90" x2="485" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="130" width="134" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="623.0" y="152.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">CCMP</text><text x="623.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Cyber Crisis</text><text x="623.0" y="176.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">Management Plan</text><text x="623.0" y="188.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">for govt bodies</text><line x1="350" y1="90" x2="623" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="236" width="330" height="64" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="258.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">NCIIPC - Section 70A</text><text x="173.0" y="271.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">nodal agency for protection of critical</text><text x="173.0" y="285.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">information infrastructure</text><rect x="362" y="236" width="330" height="64" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="258.175" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">2022 DIRECTIONS: service providers, intermediaries,</text><text x="527.0" y="271.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">data centres, corporates, govt bodies</text><text x="527.0" y="285.175" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">report incidents within 6 HOURS</text></svg><figcaption>Fig. 4 - CERT-In ecosystem, NCIIPC and the 6-hour rule</figcaption></figure>
+  <h3>2. NCIIPC — Section 70A, IT Act 2000 <span class="timestamp">1:29:06 – 1:34:34</span></h3>
+  <ul>
+    <li><strong>National Critical Information Infrastructure Protection Centre</strong> — the <strong>nodal agency for protection of critical information infrastructure</strong>. Memory hook: <strong>70A = NCIIPC, 70B = CERT-In</strong>.</li>
+    <li><strong>Prelims note (lecturer):</strong> a 2025 Prelims question gave <strong>three agencies, their ministries and an objective</strong> (NCIIPC; CERT-In; the National Cyber Coordination Centre). One cannot prepare it unless one knows the legal architecture — "bit by bit, like skeet shooting".</li>
+  </ul>
+  <h3>3. I4C — Indian Cyber Crime Coordination Centre (MHA) <span class="timestamp">1:34:34 – 1:39:30</span></h3>
+  <ul>
+    <li>Under the <strong>Ministry of Home Affairs</strong>. It creates a <strong>coordinated framework for law-enforcement agencies (LEAs)</strong> for cyber attack/cyber crime — the stress is on <strong>cyber crime</strong>. It is the <strong>nodal point for reducing cyber crime</strong>, and linked to <strong>helpline 1930</strong>.</li>
+    <li>Programmes: <strong>National Cyber Crime Reporting Portal</strong> (the portal where complaints are filed) · <strong>Cyber Crime Volunteer Programme</strong> (training for passionate citizens) · <strong>Suspect Registry</strong> (e.g. for a scam in Delhi/Gurugram, suspects usually trace to Nuh or around Chandigarh) · <strong>CyTrain</strong> — a <strong>training portal</strong> where police officers are trained in cyber crime.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="230" y="6" width="240" height="38" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="22.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">I4C - Ministry of Home Affairs</text><text x="350.0" y="35.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">Indian Cyber Crime Coordination Centre</text><rect x="4" y="76" width="134" height="82" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="71.0" y="101.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">Coordinated framework</text><text x="71.0" y="114.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">for law-enforcement</text><text x="71.0" y="126.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">agencies</text><text x="71.0" y="139.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">(mainly cyber CRIME)</text><line x1="350" y1="44" x2="71" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="76" width="134" height="82" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="101.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">Helpline 1930</text><text x="209.0" y="114.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">+ National Cyber</text><text x="209.0" y="126.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">Crime Reporting</text><text x="209.0" y="139.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">Portal</text><line x1="350" y1="44" x2="209" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="76" width="134" height="82" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="347.0" y="107.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">Cyber Crime</text><text x="347.0" y="120.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">Volunteer</text><text x="347.0" y="132.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">Programme</text><line x1="350" y1="44" x2="347" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="76" width="134" height="82" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="485.0" y="114.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">Suspect</text><text x="485.0" y="126.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">Registry</text><line x1="350" y1="44" x2="485" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="76" width="134" height="82" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="623.0" y="107.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">CyTrain</text><text x="623.0" y="120.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">training portal</text><text x="623.0" y="132.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">for police</text><line x1="350" y1="44" x2="623" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="190" width="220" height="62" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="118.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">DoT: Sanchar Saathi</text><text x="118.0" y="224.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">report fraud comms - block stolen phone</text><text x="118.0" y="236.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">check connections - spoofed calls</text><rect x="240" y="190" width="220" height="62" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">Chakshu (DoT)</text><text x="350.0" y="224.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">proactive reporting of suspicious</text><text x="350.0" y="236.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">calls, SMS, WhatsApp</text><rect x="472" y="190" width="220" height="62" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="582.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">Cyber Commandos</text><text x="582.0" y="224.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">State Police + CPOs</text><text x="582.0" y="236.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">(CISF, BSF, SSB, ITBP)</text><text x="350" y="282" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Trap: Sanchar Saathi is DoT (not MeitY); Cyber Swachhta Kendra is CERT-In (not urban affairs)</text></svg><figcaption>Fig. 5 - I4C and the citizen-facing platforms</figcaption></figure>
+  <h3>4. Other portals and institutional responses <span class="timestamp">1:39:21 – 1:45:17</span></h3>
+  <ul>
+    <li><strong>Cyber Commandos</strong> — mentioned by the PM; police officials trained in cyber crime in <strong>State Police</strong> and <strong>CPOs (Central Police Organisations)</strong> — CAPFs such as CISF, BSF, SSB, ITBP.</li>
+    <li><strong>Sanchar Saathi</strong> — a popular app of the <strong>Department of Telecommunications</strong> (not MeitY — "you got trapped"). A citizen app to <strong>report fraud communication</strong>, <strong>block stolen mobile phones</strong>, <strong>check mobile connections issued in your name</strong> (a terrorist plans an attack using a SIM taken on someone else's identity) and <strong>report spoofed international calls</strong> (the WhatsApp video calls from foreign numbers). <em>Controversy:</em> the government told manufacturers to <strong>pre-install</strong> the app; operators cannot be dictated to; the notification was withdrawn the next day, though downloads were already large.</li>
+    <li><strong>Chakshu</strong> ("eyes") — <strong>proactive reporting of suspicious calls, SMS and WhatsApp messages</strong> relating to cyber crime and financial fraud.</li>
+    <li><strong>Citizen Financial Cyber Fraud Reporting and Management System</strong> — another portal under the same umbrella.</li>
+  </ul>
+</section>
+
+<section id="mission">
+  <h2>Missions, schemes, diplomacy and awareness <span class="timestamp">1:45:17 – 2:02:12</span></h2>
+  <ul>
+    <li><strong>Third broad step — missions:</strong> <strong>National Mission on Interdisciplinary Cyber-Physical Systems</strong> (captured as "National Mission on Cyber-Physical Systems") — <em>plays an important role in combating cyber fraud through research and innovation in cyber security, artificial intelligence, etc.</em>, and <strong>promotes collaboration between academic institutions, industry and government</strong>.</li>
+    <li><strong>Scheme — Cyber Crime Prevention against Women and Children</strong> (MHA) — <strong>specifically targets cyber frauds against women and children</strong>.</li>
+    <li><strong>Cyber diplomacy</strong> <span class="timestamp">1:49:29 – 1:58:52</span> — <em>because of the evolving, borderless, transnational nature of cyber crime, India has integrated cyber security in cooperation <strong>bilaterally and multilaterally</strong>.</em> Apply your brain to <em>which</em> forum for <em>which</em> purpose; naming a multilateral body takes you to International Relations ("IR changes every second; these answers stay the same").
+      <ul>
+        <li><strong>Weapons vs cyber crime:</strong> BIMSTEC nations will not discuss weapons (probability almost nil), but forums like the <strong>Quad</strong> and interactions with developed nations (Japan, US, <strong>South Korea</strong>) will. South Korea's relevance — <strong>ports and shipbuilding</strong>, India's maritime vision, container manufacturing (India has an acute container shortage; a recent <em>Indian Express</em> article) — and it is connected to the Indo-Pacific/Quad policy. CISF has been notified as the port-guarding force; Customs/Excise officers coordinate with CISF, the port chairman and the district SP.</li>
+        <li><strong>Cyber security → Israel</strong> ("cyber security: Israel; cyber crime: BIMSTEC and ASEAN"). The India–Israel–UAE corridor is described as "almost dead" (the lecturer's remark; Jebel Ali port reportedly hit by drones — see claims).</li>
+        <li><strong>Cyber crime → BIMSTEC and ASEAN</strong>. ASEAN is upset with Myanmar but follows <strong>non-interference</strong>. <strong>Indo-Myanmar</strong> and <strong>Indo-Bangladesh</strong> cooperation: Myanmar's (self-styled) President said no crime affecting India's interest will be committed from Myanmar territory — the border incursion (Chin, Sagaing, Rakhine adjoin India) and <strong>scam hubs along the Myanmar–China and Myanmar–Thailand border</strong>, one being <strong>Myawaddy</strong>. "Whatever you have memorised, keep re-visiting it".</li>
+        <li><strong>BRICS</strong> "is turning into an all-encompassing platform" — and China is the biggest cyber attacker on India. <strong>IBSA</strong> (met last year after a long time). The lecturer will teach the Germany–India Chancellor (Merz) agreement question later.</li>
+      </ul>
+    </li>
+    <li><strong>Cyber awareness</strong> <span class="timestamp">1:58:52 – 2:02:12</span> (one of the most important): in elite schools, cyber safety talks are routine. Write <strong>cyber awareness and cyber hygiene</strong>:
+      <ol>
+        <li><strong>Citizen outreach</strong> through social media, newspapers and radio.</li>
+        <li><strong>Cyber safety and security awareness</strong> through <strong>specific government accounts</strong> — name them. <strong>Cyber Dost</strong> is the government's account on X (run under <strong>I4C</strong>, with a Facebook page, Instagram account and Telegram link). A student also suggests RBI's WhatsApp outreach. <strong>PIB Fact Check</strong> is a different thing — for fake news, not cyber crime.</li>
+      </ol>
+    </li>
+  </ul>
+</section>
+
+<section id="tech">
+  <h2>Technology: quantum cryptography and forensics <span class="timestamp">2:02:12 – 2:10:57</span></h2>
+  <ul>
+    <li><strong>Box:</strong> <em>commitment to technological innovation</em> — "the most important": without it cyber security cannot be done. <strong>Mythos says it is impossible.</strong> Keywords: (1) <strong>access to frontier AI models</strong> like Mythos, and focus on cyber security so that the country remains secure (example: <strong>Qihoo 360</strong>, a Chinese company); (2) <strong>quantum technology</strong> — <strong>quantum cryptography</strong>; (3) <strong>establishment of cyber forensic laboratories</strong>.</li>
+    <li><strong>Quantum cryptography explained for a layperson:</strong> <em>cryptography</em> = hiding messages (WhatsApp's end-to-end encryption). It is a mathematical application based on <strong>prime-number factorisation</strong> (5 × 7 = 35 is easy; factorising a huge number is not). A classical computer, even a supercomputer, moves <strong>step by step</strong> (like checking each door of a room one at a time); a <strong>quantum computer</strong> checks many "doors" <strong>simultaneously (in parallel)</strong>. So a quantum computer is both an <strong>opportunity and a challenge</strong>: it can break today's cryptography — and can also be used to build cryptography so strong that a classical-computer attack cannot break it.</li>
+    <li><strong>Why promote it:</strong> to be safe from attacks even by a quantum-enabled opponent. In India, serious teaching/research in quantum is limited — the lecturer names IIT Delhi, IIT Madras, IISc Bengaluru (and one more) — "the rest are Centres of Excellence set up by the government". If research is not done, cyber security becomes dependent on Mythos-type models.</li>
+    <li><strong>Homework:</strong> watch the free <strong>Quantum lecture</strong> (about 5 hours, in the app; "National Quantum Mission" was a question last year), and the <strong>semiconductor</strong> and <strong>critical minerals</strong> lectures (semiconductor question in 2025 Mains; the lecturer expects the <strong>India Semiconductor Mission 2.0</strong> to pass within five–six months or to be allocated in next year's Budget).</li>
+    <li><strong>Final keyword to add:</strong> <strong>whole-of-government and whole-of-society approach</strong> — the government's stated line; use it in <em>one</em> question, with some other keyword in the rest.</li>
+  </ul>
+</section>
+
+<section id="wayfwd">
+  <h2>Way forward — "suggest steps" <span class="timestamp">2:10:57 – 2:46:35</span></h2>
+  <ul>
+    <li><strong>Question forms:</strong> "what <em>else</em>?", "way forward", "suggest some steps", "suggest your strategy" — <em>all one answer</em>. Keep <strong>priority</strong>: if main points drift to the end, space runs out and you will write in the examiner's marks area.</li>
+    <li><strong>Hook:</strong> the AI-led Mythos threat requires statutory amendments; the most important step first — update the archaic 2013 policy.</li>
+  </ul>
+  <ol>
+    <li><strong>Updated cyber security strategy</strong> — to address <em>upcoming AI-enabled threats; 5G/6G security; maritime and space cyber risk; cyber deterrence; supply-chain security</em>.</li>
+    <li><strong>Establish a National Cyber Security Board</strong> — members from <strong>government, private sector, technical experts and civil society</strong> — <em>for a unified approach to cyber security</em> (the idea appeared in an <em>Indian Express</em> article within the last 7–8 months).</li>
+    <li><strong>Build a unified cyber command-and-control architecture</strong> (see below).</li>
+    <li><strong>Strengthen cyber deterrence</strong> — clear <strong>cyber doctrines on cyber attribution</strong>; <strong>counter-measures</strong>; <strong>sanctions and diplomatic signalling</strong>.</li>
+    <li><strong>For critical infrastructure:</strong> <strong>mandatory resilient design standards</strong>; <strong>built-in cyber resilience</strong> — offline backups, manual fall-back systems, secure remote access; <strong>incident-response drills</strong>; <strong>sector-specific CERTs</strong> — power, health, transport, maritime, BFSI, space, telecom.</li>
+    <li><strong>Establish supply-chain security.</strong></li>
+    <li><strong>Separate maritime cyber security strategy.</strong></li>
+    <li><strong>Citizen-related steps:</strong> <strong>cyber hygiene</strong> (focus on OTP fraud — the RBI/celebrity advertisement campaigns, fake KYC, mule accounts, QR code sharing); <strong>cyber policing strengthened at district level</strong> (no name-and-fame in cyber, unlike law-and-order policing, but essential); <strong>victim counselling</strong> (women and children; cyber bullying raises suicidal tendencies — the <em>Adolescence</em> series is cited); <strong>free legal aid</strong>; <strong>simplified complaint system</strong> (jurisdiction excuses); <strong>quick account freezing</strong> (freezing after the money is gone is useless; a large foreign transaction from a bank gets an immediate call, so it is possible); <strong>privacy by design</strong> in DPI.</li>
+    <li><strong>Cyber diplomacy:</strong> India should use the <strong>Quad, G20 and the UN</strong> to promote <strong>norms on critical-infrastructure protection, cyber-crime cooperation and supply-chain security</strong>; and <strong>capacity building in Global South countries</strong> ("you take help; you must also help someone").</li>
+    <li><strong>Capacity building:</strong> a separate <strong>Cyber Skilling Mission</strong> for cyber security professionals, forensic analysts, malware researchers, cyber lawyers and OT-security engineers (it goes beyond skill development — you need forensic experts and cyber lawyers, as competition law grew after globalisation); promote <strong>indigenous R&amp;D</strong> by increasing R&amp;D expenditure to <strong>1% of GDP</strong>, focusing on <strong>cryptography, secure (semiconductor) chips, cloud security, AI-enabled defence tools, quantum-safe encryption</strong> ("quantum-safe" = if the opponent gets a quantum computer, he cannot launch an attack on my system).</li>
+    <li><strong>Public–private cooperation:</strong> private entities (<strong>MSMEs, corporates, banks, cyber security companies</strong>) <strong>share data or intelligence</strong> with government bodies — <strong>CERT-In (s.70B), NCIIPC (s.70A), RBI</strong> (bank-related fraud), <strong>SEBI</strong> (fintech/mutual-fund apps are susceptible), <strong>IRDAI, Department of Telecom</strong> and <strong>NPCI</strong> (the UPI implementer; a PYQ asked which function NPCI performs, ~8–9 years ago). "Broad knowledge works in the Civil Services."</li>
+    <li><strong>Geopolitical steps:</strong> India must <strong>negotiate at international platforms</strong> for <strong>unification of cyber-crime protocols and intelligence sharing</strong>, and develop <strong>counter-narratives against narratives built by non-state actors</strong>.</li>
+  </ol>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">WAY FORWARD - 12 steps (priority order)</text><rect x="8" y="62" width="164" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="90.0" y="97.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">1 Update strategy</text><text x="90.0" y="110.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">AI - 5G/6G - maritime</text><text x="90.0" y="122.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">- space - supply chain</text><line x1="350" y1="40" x2="90" y2="62" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="62" width="164" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="262.0" y="91.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">2 National Cyber</text><text x="262.0" y="104.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Security Board</text><text x="262.0" y="116.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">govt - private -</text><text x="262.0" y="129.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">experts - civil society</text><line x1="350" y1="40" x2="262" y2="62" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="62" width="164" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="434.0" y="104.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">3 Unified cyber</text><text x="434.0" y="116.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">command and control</text><line x1="350" y1="40" x2="434" y2="62" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="62" width="164" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="606.0" y="91.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4 Cyber deterrence</text><text x="606.0" y="104.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">attribution doctrine</text><text x="606.0" y="116.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">counter-measures,</text><text x="606.0" y="129.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">sanctions, signalling</text><line x1="350" y1="40" x2="606" y2="62" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="166" width="164" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="90.0" y="195.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">5 Critical infra</text><text x="90.0" y="208.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">resilient standards,</text><text x="90.0" y="220.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">backups, drills,</text><text x="90.0" y="233.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">sector CERTs</text><line x1="350" y1="40" x2="90" y2="166" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="166" width="164" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="262.0" y="208.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">6 Supply-chain</text><text x="262.0" y="220.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">security</text><line x1="350" y1="40" x2="262" y2="166" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="166" width="164" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="434.0" y="208.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">7 Maritime cyber</text><text x="434.0" y="220.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">strategy</text><line x1="350" y1="40" x2="434" y2="166" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="166" width="164" height="90" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="606.0" y="195.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">8 Citizen steps</text><text x="606.0" y="208.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">hygiene - district police</text><text x="606.0" y="220.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">counselling - legal aid</text><text x="606.0" y="233.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">fast freezing - privacy</text><line x1="350" y1="40" x2="606" y2="166" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="270" width="164" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="90.0" y="305.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">9 Cyber diplomacy</text><text x="90.0" y="318.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">Quad - G20 - UN</text><text x="90.0" y="330.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">norms, Global South</text><line x1="350" y1="40" x2="90" y2="270" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="270" width="164" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="262.0" y="299.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">10 Capacity</text><text x="262.0" y="312.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">skilling mission</text><text x="262.0" y="324.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">R&amp;D to 1% GDP</text><text x="262.0" y="337.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">quantum-safe</text><line x1="350" y1="40" x2="262" y2="270" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="270" width="164" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="434.0" y="299.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">11 PPP</text><text x="434.0" y="312.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">data/intel sharing</text><text x="434.0" y="324.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">CERT-In, NCIIPC, RBI,</text><text x="434.0" y="337.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">SEBI, IRDAI, DoT, NPCI</text><line x1="350" y1="40" x2="434" y2="270" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="270" width="164" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="606.0" y="305.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">12 Counter-narratives</text><text x="606.0" y="318.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">against non-state</text><text x="606.0" y="330.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">actors</text><line x1="350" y1="40" x2="606" y2="270" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="372" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Red = war-footing core, blue = infrastructure, green = citizen, amber = people, partners and diplomacy</text></svg><figcaption>Fig. 6 - Way-forward map</figcaption></figure>
+  <div class="gap-box"><h4>Recap by the lecturer's own words (2:46:48 – 2:51:08)</h4>
+    <p>Structured around <em>three–four heads</em>: (1) updated <strong>policy</strong>; (2) treating <strong>cyber attacks and cyber crimes on a war footing</strong> — a unified board, command-and-control, cyber deterrence, plus data and policy; (3) <strong>citizen security</strong> — hygiene, district-level policing, counselling (women and children are most susceptible), <strong>privacy as an inbuilt concept</strong> in every field ("what we said about climate change 15 years ago and disaster management 10 years ago, we now say about privacy"); (4) <strong>workforce and R&amp;D</strong> — Israel spends ~4–6% of GDP on R&amp;D (figure for India garbled, see claims); India cannot depend on foreign technology, the best example being its <strong>own 4G stack</strong> — "if 5G stops, if China stops exporting, we can run on 4G equipment"; and (5) <strong>cyber diplomacy</strong> — India needs to promote a <strong>cyber-crime prevention treaty</strong> and counter-balance non-state actors' control of narratives. A student also suggests a cyber tribunal; the lecturer: "that's OK, there is no limit; write the prioritised points".</p>
+  </div>
+</section>
+
+<section id="escal">
+  <h2>Unified command-and-control, deterrence, escalation <span class="timestamp">2:18:37 – 2:27:56</span></h2>
+  <ul>
+    <li><strong>What "unified cyber command-and-control architecture" means:</strong> in a war (e.g. <em>Operation Sindoor</em>) the three forces — Army, Navy, Air Force — had a <strong>command-and-control centre</strong>: top officials watching many screens, junior officers at consoles, and <strong>unified data from all fronts</strong> coming into one war room, which one team analyses, commands automatically and uses to anticipate escalation.</li>
+    <li><strong>Today in cyber it is segregated:</strong> <strong>I4C</strong> for cyber crime, <strong>CERT-In (s.70B)</strong> for cyber attacks, <strong>NCIIPC (s.70A)</strong> for critical infrastructure — three bodies in their own domains. Scenario: ten years from now the adversary does <em>not</em> use the already-tested front; instead drones target an NPCIL plant or the Bhabha Atomic Research Centre; the power-grid centre is attacked; supply is cut; while missiles, drones, high-level digital scams and Chinese ransomware hit together. "You can't do anything."</li>
+    <li><strong>Write:</strong> a unified cyber command-and-control architecture <em>will ensure a unified response among different agencies</em> and <em>better preparation for a national cyber crisis</em> (underline <strong>National Cyber Crisis</strong>), and <em>ensure a clearer cyber-escalation protocol</em>.</li>
+    <li><strong>Escalation protocol:</strong> after the Pahalgam attack India escalated and set a <strong>new normal</strong>. What if the same is done to India's cyber infrastructure — destroying critical infrastructure and government databases? <em>Do you kill the enemy, send the Air Force, use land forces or use your own cyber capabilities?</em> There is no protocol yet. Like the US's five commands — <strong>land, water, air, space and cyber</strong> — India needs to see <strong>cyber as the fifth command</strong>. A non-state actor (LeT, JeM-type groups) launching a cyber attack raises the question of response; India has said it will attack the country that supports proxy warfare.</li>
+    <li><strong>Strengthen cyber deterrence</strong> (like nuclear deterrence): <strong>clear cyber doctrines on attribution</strong> (<em>who</em> launched the attack? — proof is nearly impossible if the adversary uses cyber means rather than a land attack); <strong>counter-measures</strong>; <strong>sanctions and diplomatic signalling</strong>. The first task is attribution: who fired the bullet, who attacked.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="10" y="8" width="680" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="28.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">TODAY: segregated domains. WAR SCENARIO: drones + missiles + scams + ransomware + grid / nuclear plant attack together</text><rect x="10" y="66" width="215" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="117.5" y="90.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">CRIME</text><text x="117.5" y="104.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">I4C (MHA)</text><rect x="242" y="66" width="215" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="349.5" y="90.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">ATTACKS</text><text x="349.5" y="104.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">CERT-In, s.70B</text><rect x="475" y="66" width="215" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="582.5" y="90.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">CRITICAL INFRA</text><text x="582.5" y="104.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">NCIIPC, s.70A</text><line x1="117" y1="122" x2="350" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="349" y1="122" x2="350" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="582" y1="122" x2="350" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="200" y="160" width="300" height="50" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="181.925" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">UNIFIED CYBER COMMAND AND CONTROL</text><text x="350.0" y="195.425" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">one war room, unified data, one decision team</text><rect x="10" y="236" width="215" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="117.5" y="267.925" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">UNIFIED RESPONSE</text><text x="117.5" y="281.425" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">among agencies</text><rect x="242" y="236" width="215" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="349.5" y="267.925" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">BETTER PREPARATION</text><text x="349.5" y="281.425" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">for a national cyber crisis</text><rect x="475" y="236" width="215" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.5" y="261.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">CLEAR CYBER</text><text x="582.5" y="274.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">ESCALATION PROTOCOL</text><text x="582.5" y="288.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">cyber = 5th command</text><line x1="350" y1="210" x2="117" y2="236" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="210" x2="349" y2="236" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="210" x2="582" y2="236" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="322" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Deterrence needs attribution doctrine, counter-measures, sanctions, diplomatic signalling</text></svg><figcaption>Fig. 7 - Unified command and control and the escalation question</figcaption></figure>
+</section>
+
+<section id="ai">
+  <h2>AI and cyber security (first half) <span class="timestamp">2:50:57 – 3:07:23</span></h2>
+  <ul>
+    <li><strong>Subheading:</strong> write <em>AI and cyber security</em> as a separate box in every cyber answer, because a question like "AI-enabled cyber security — how is AI a dual-edged weapon?" can be asked on its own.</li>
+    <li><strong>How to begin:</strong> <strong>speed and scale</strong>; AI is a <strong>dual-edged weapon / dual-use technology</strong> — the enemy can use it for attack, India can use it for <em>prevention</em> of cyber attacks; and the biggest problem — it has <strong>low entry barriers</strong> (anyone who can use a chatbot can become a "cyber professional").</li>
+    <li><strong>Illustrations given:</strong> (1) an interview-based account of a militant group in Nigeria using an AI chatbot to design a ramp/bike approach to cross a trench dug around a school (told as an anecdote — unverified); (2) a Class-10 dropout in <strong>Jamtara, Jharkhand</strong> who used a large language model to build a fraud toolkit; guard-rails, safe and ethical AI are the company's responsibility, "India cannot do anything".</li>
+    <li><strong>Write:</strong> <em>AI has led to a challenge for Indian LEAs because of <strong>machine speed</strong> and <strong>low-entry barriers</strong>, and has broadly created the following problems:</em>
+      <ol>
+        <li><strong>Authenticity</strong> — video, voice notes, images are threatened; <strong>digital evidence</strong> — real or synthetic? Judges are writing judgments and quoting cases that never existed (a 2025 case cited by the lecturer: a High Court judge's "blunder"). You cannot even be sure the lecturer is not a clone.</li>
+        <li><strong>Scale</strong> — at mass scale, AI can generate <strong>personalised fraud messages, malware variants and impersonation content</strong>: 100 students, 100 different social-engineering scripts, each targeting a personality.</li>
+        <li><strong>Attribution</strong> — AI tools enable <strong>anonymised accounts and spoofed identities</strong>, so <strong>offender identification has become tougher</strong>.</li>
+        <li><strong>Trust</strong> — the biggest AI problem: a police awareness video can be doctored; even real police may be seen as scammers; <strong>doctored videos of enforcement officials</strong> <em>weaken public order</em>.</li>
+      </ol>
+    </li>
+    <li><strong>AI-related challenges (list begins at 3:02:57):</strong>
+      <ol>
+        <li><strong>Deepfake voice and video fraud</strong> — an <strong>enforcement challenge for LEAs</strong>.</li>
+        <li><strong>Hyper-personalised attacks</strong> — AI-generated deepfakes and <strong>synthetic profiles</strong> attack individuals; <strong>differentiation between genuine and fraud becomes tough</strong>.</li>
+        <li><strong>AI-driven social engineering and financial fraud</strong> — <strong>AI-driven phishing</strong> thanks to <strong>context-aware and convincing messaging</strong>. Traditional safeguards against phishing/vishing worked; AI <em>breaks the psychological barrier</em> that lets an individual defend himself, because the message is context-specific.</li>
+        <li><em>Four–five more were promised after the lunch break</em> (3:07). They are <strong>not in this video</strong>.</li>
+      </ol>
+    </li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">AI AND CYBER SECURITY - dual-edged weapon</text><rect x="10" y="58" width="330" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="175.0" y="81.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">ATTACKER: speed, scale, low entry barriers</text><rect x="360" y="58" width="330" height="40" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="525.0" y="81.85" text-anchor="middle" font-size="11" fill="#1f4d37" font-weight="bold">DEFENDER: AI for prevention, detection (India)</text><rect x="8" y="124" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="90.0" y="148.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">AUTHENTICITY</text><text x="90.0" y="161.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">video, voice, image</text><text x="90.0" y="173.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">digital evidence real</text><text x="90.0" y="186.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">or synthetic?</text><line x1="350" y1="98" x2="90" y2="124" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="124" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="262.0" y="148.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">SCALE</text><text x="262.0" y="161.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">personalised fraud,</text><text x="262.0" y="173.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">malware variants,</text><text x="262.0" y="186.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">impersonation at mass level</text><line x1="350" y1="98" x2="262" y2="124" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="124" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="434.0" y="148.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">ATTRIBUTION</text><text x="434.0" y="161.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">anonymised accounts,</text><text x="434.0" y="173.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">spoofed identities,</text><text x="434.0" y="186.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">offender hard to find</text><line x1="350" y1="98" x2="434" y2="124" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="124" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="606.0" y="148.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">TRUST</text><text x="606.0" y="161.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">doctored videos of police;</text><text x="606.0" y="173.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">nobody can verify;</text><text x="606.0" y="186.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">public order weakens</text><line x1="350" y1="98" x2="606" y2="124" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="8" y="230" width="224" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="120.0" y="257.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">1 Deepfake voice and</text><text x="120.0" y="270.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">video fraud: LEA challenge</text><rect x="238" y="230" width="224" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="257.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">2 Hyper-personalised attacks,</text><text x="350.0" y="270.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">synthetic profiles: genuine vs fraud</text><rect x="468" y="230" width="224" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="580.0" y="257.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">3 AI-driven social engineering</text><text x="580.0" y="270.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">and financial fraud (context-aware)</text><text x="350" y="312" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Class list stops at 3 (lunch break); 4-5 more promised in the next video</text></svg><figcaption>Fig. 8 - AI and cyber security: four problems and challenges so far</figcaption></figure>
+</section>
+
+<section id="side">
+  <h2>Side-lessons: data centres, sources, PYQs <span class="timestamp">28:03 – 34:10 &middot; 1:30:23 – 1:34:34</span></h2>
+  <ul>
+    <li><strong>Data centres (emerging critical infrastructure):</strong> a data centre keeps many servers in one place; when you query Claude or ChatGPT, data is fetched from servers. Companies rent space like hard-disk space. Data-centre capacity is measured in <strong>gigawatts</strong> (power consumed): the lecturer quotes an indicative contrast — India ~2–4 GW; the US far more — captions are garbled. AI raised data consumption three–six times; a ChatGPT query uses more power than a search; Google is said to be exploring <strong>AI data centres in space</strong> for continuous power and cooling.</li>
+    <li><strong>Why remote:</strong> data centres should be far from crowds, away from electromagnetic disturbance and internet fluctuation — hence new hubs near big cities, e.g. <strong>Noida, Dadri, Jewar</strong> (NCR), and Bengaluru; state governments can earn by leasing land.</li>
+    <li><strong>Sovereign data centres / data-centre diplomacy:</strong> India is reportedly signing an agreement with the <strong>UAE</strong> to store Indian government/citizen data there; Estonia and Armenia have similar arrangements in Europe (claims). Census data of ~150 crore people will be stored in India but would be wrecked by a cyber attack. Also memorise <strong>Global Capability Centres (GCCs)</strong> — "a heavy topic for both Prelims and Mains".</li>
+    <li><strong>How to read a policy:</strong> note targets, spending and compliance in the newspaper the day it appears (see gap 2).</li>
+    <li><strong>Prelims sources:</strong> <strong>India Year Book</strong> (Feb–March; read it before the exam; the state/UT profiles at the end — "three unique lines for each state"); the <strong>scheme documents</strong> list before Prelims (Atal Innovation Mission is under NITI Aayog); <strong>Economic Survey</strong> chapter on social development (this year's <em>Gram Swaraj</em> question came from it). Recent "match the following" items: Tripura pineapple; where tea grows (a past trap); Andaman &amp; Nicobar facts (7–8 lines in the book) — and a 2025 question gave three agencies, ministries and objectives.</li>
+    <li><strong>PYQ pointers from the class:</strong> (1) 2015–16 Prelims — reasons for India to locate data centres in India (the lecturer: "check it"); (2) <strong>2025 Prelims</strong> — NCIIPC / CERT-In / NCCC with ministries; (3) 8–9 years ago — a function performed by <strong>NPCI</strong>; (4) <strong>Mission Sudarshan Chakra</strong> (15 August, PM speech) — straight question; (5) Prelims 2026 — which agreement could have been signed with <strong>Chancellor Friedrich Merz</strong> (to be taught); (6) 2025 Mains — semiconductors; India–Africa digital partnership (Class 4).</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Under the IT Act 2000, the nodal agency for the protection of critical information infrastructure is established under:</div>
+    <div class="options"><div class="option correct">A. Section 70A</div><div class="option">B. Section 70B</div><div class="option">C. Section 66F</div><div class="option">D. Section 69</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> NCIIPC = 70A; CERT-In = 70B.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Under CERT-In's 2022 directions, specified entities must report cyber incidents within:</div>
+    <div class="options"><div class="option">A. 24 hours</div><div class="option">B. 12 hours</div><div class="option correct">C. 6 hours</div><div class="option">D. 72 hours</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> 72 hours is the old take-down timeline for synthetic content, not the incident-reporting window.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">The Cyber Swachhta Kendra is best described as:</div>
+    <div class="options"><div class="option">A. An urban sanitation scheme of the Ministry of Housing and Urban Affairs</div><div class="option correct">B. A botnet-cleaning and malware-analysis centre linked with CERT-In</div><div class="option">C. A helpline for cyber-crime complaints</div><div class="option">D. A training portal for police officers</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The "Swachh" name is a trap; CyTrain is the training portal and 1930 the helpline.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which of the following is correctly matched?</div>
+    <div class="options"><div class="option">A. Chakshu – blocks stolen mobile phones</div><div class="option correct">B. Chakshu – proactive reporting of suspicious calls, SMS and WhatsApp messages</div><div class="option">C. CyTrain – national helpline 1930</div><div class="option">D. Suspect Registry – a CERT-In programme</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Blocking stolen phones is a Sanchar Saathi feature; the Suspect Registry sits with I4C.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">"Safe harbour" for a social-media intermediary generally means that it:</div>
+    <div class="options"><div class="option">A. Can never be prosecuted</div><div class="option correct">B. Is protected from liability for third-party content provided it complies with legal due-diligence and government directions</div><div class="option">C. Is exempt from the IT Rules</div><div class="option">D. May store data only outside India</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Non-compliance exposes the platform to liability for content spread by others.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Under-operationalised</dt><dd>A policy that exists on paper without targets, budget or review.</dd></div>
+    <div class="glossary-term"><dt>Safe harbour</dt><dd>IT Act clause shielding intermediaries from liability if they follow the law and government directions.</dd></div>
+    <div class="glossary-term"><dt>SGI</dt><dd>Synthetically generated information — AI-made video, voice or images; target of faster take-down rules.</dd></div>
+    <div class="glossary-term"><dt>Botnet</dt><dd>A network of infected devices controlled remotely.</dd></div>
+    <div class="glossary-term"><dt>CSIRT</dt><dd>Computer Security Incident Response Team — sectoral incident-response units working under CERT-In.</dd></div>
+    <div class="glossary-term"><dt>NCCC</dt><dd>National Cyber Coordination Centre — monitors cyberspace at metadata level for situational awareness.</dd></div>
+    <div class="glossary-term"><dt>CCMP</dt><dd>Cyber Crisis Management Plan prepared by CERT-In for government bodies.</dd></div>
+    <div class="glossary-term"><dt>CyTrain</dt><dd>I4C's online training portal for police officers.</dd></div>
+    <div class="glossary-term"><dt>OT</dt><dd>Operational technology — control systems of plants, grids and ports.</dd></div>
+    <div class="glossary-term"><dt>Cyber attribution</dt><dd>Establishing who is behind a cyber attack.</dd></div>
+    <div class="glossary-term"><dt>Cyber escalation protocol</dt><dd>Pre-agreed ladder of responses to a major cyber attack.</dd></div>
+    <div class="glossary-term"><dt>Quantum-safe encryption</dt><dd>Encryption that stays secure even against a quantum computer.</dd></div>
+    <div class="glossary-term"><dt>Sovereign data centre</dt><dd>Data storage arranged under a state's own legal control, possibly hosted abroad by agreement.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li><strong>Acquire first, then write:</strong> "we have to first acquire the content, know what has to be written, understand and learn the keywords by heart, and present them according to the question". Learn keywords <em>immediately after class</em> or they will not click in answers.</li>
+    <li>Keep the same content resurfacing: "same content is getting repeated" — that is the plan. Limited knowledge, but even gathering it takes effort.</li>
+    <li>Watch the free <strong>Quantum</strong>, <strong>semiconductor</strong> and <strong>critical minerals</strong> lectures and make notes; expect a quantum question in Prelims or Mains.</li>
+    <li>Read newspapers with the cyber map in mind; any cyber article "will not be outside this" — one extra point added to a puzzle you have already built. Integrate each new article into the answer.</li>
+    <li>Make the board diagram for each answer if time permits; spend effort on <strong>sense of priority</strong>.</li>
+    <li>Class plan: Nano-technology after the lunch break (2:25 pm); "the drone-warfare class on Saturday or Sunday"; main-course intensity from about a month in.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>IT Rules year (read as 2021) and the amendment date; the three/1.5/1-hour SGI take-down timelines replacing 72 hours.</li>
+      <li>CERT-In 2022 directions: 6-hour incident reporting; list of entities covered.</li>
+      <li>Cyber Swachhta Kendra "98%" coverage figure.</li>
+      <li>"Fifth nation" with an independent 4G stack, and the four earlier nations (Norway, Sweden, China, South Korea, Denmark — the lecturer was unsure).</li>
+      <li>Parent ministries: the lecturer once named telecom for CERT-In; CERT-In and NCCC are under MeitY, NCIIPC under NTRO (not stated in the class).</li>
+      <li>Names/details: National Mission on Interdisciplinary Cyber-Physical Systems; the women-and-children cyber-crime prevention scheme; Citizen Financial Cyber Fraud Reporting and Management System; DoT Financial Fraud Risk Indicator.</li>
+      <li>Sanchar Saathi pre-installation order and its withdrawal the next day.</li>
+      <li>Border-management items: 119 border districts, reptiles at the Bangladesh border, land to BSF in West Bengal, BSF 5-km land, smart fencing.</li>
+      <li>India–UAE sovereign data-centre agreement; data-centre GW figures; Google AI data centres in space; Estonia/Armenia arrangements.</li>
+      <li>India–Israel–UAE corridor "almost dead"; Jebel Ali port attacked; Myanmar leader's statement and Myawaddy; Israel's R&amp;D 4–6% of GDP; India's R&amp;D figure (captions garbled).</li>
+      <li>Quantum centres list (IIT Delhi, IIT Madras, IISc, one more); 5-hour quantum lecture; ISM 2.0 timing.</li>
+      <li>The 2025 High Court judge citing a non-existent case; the Nigeria and Jamtara anecdotes.</li>
+      <li>Hindi–English ASR errors throughout; the AI-challenges list is incomplete at the end of the video.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-09_class04-cyber-security-part2/notes.html">Class 4</a>. Static: <a href="../static/cyber-steps-static.html">Steps Taken &amp; Legal Framework</a> · <a href="../static/cyber-institutions-static.html">Institutions &amp; Facts</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

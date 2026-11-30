@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steps Taken &amp; Legal Framework — Static Reference</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf9f6; color: #1f2328; margin: 0; padding: 30px 20px 80px; line-height: 1.55; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { border-bottom: 3px solid #2f2f6b; padding-bottom: 14px; margin-bottom: 22px; }
+  header h1 { font-size: 1.6em; margin: 0 0 4px; color: #2f2f6b; }
+  header .meta { color: #57606a; font-size: 0.9em; font-family: Arial, sans-serif; }
+  h2 { font-size: 1.2em; color: #2f2f6b; border-left: 4px solid #2f2f6b; padding-left: 10px; margin: 30px 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.93em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef0fb; font-family: Arial, sans-serif; font-size: 0.85em; }
+  ul { padding-left: 22px; } li { margin-bottom: 4px; }
+  .note { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 10px 14px; font-size: 0.9em; margin: 10px 0; }
+  .toc { background: #fff; border: 1px solid #e2ddd4; border-radius: 8px; padding: 12px 18px; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .toc a { color: #2f2f6b; text-decoration: none; margin-right: 14px; display: inline-block; }
+  footer { margin-top: 40px; border-top: 1px solid #e2ddd4; padding-top: 12px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  @media print { body { padding: 8px; font-size: 10pt; } h2 { break-after: avoid; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Steps Taken &amp; Legal Framework — Static Reference</h1>
+  <div class="meta">Static layer for GS-3 Internal Security. Pair with Class 5 (gaps, steps taken, way forward, AI). Facts marked ★ are from memory / the lecture — verify before use. <a href="../index.html" style="color:#2f2f6b;">← Series index</a></div>
+</header>
+
+<div class="toc"><a href="#law">Laws &amp; rules</a><a href="#certin">CERT-In ecosystem</a><a href="#i4c">I4C &amp; platforms</a><a href="#dip">Diplomacy matrix</a><a href="#gapcheck">Policy-gap checklist</a><a href="#wf">Way-forward keywords</a><a href="#ai">AI problems</a><a href="#tech">Quantum, data centres</a><a href="#lea">AI &amp; LEA systems</a><a href="#pyq">PYQ pointers</a></div>
+
+<h2 id="law">1. Laws, rules and directions</h2>
+<table>
+<tr><th>Instrument</th><th>What it does</th><th>Link in answer</th></tr>
+<tr><td>IT Act, 2000</td><td>Main legal framework: identity theft, impersonation, cheating through computer resources; s.70A (NCIIPC), s.70B (CERT-In)</td><td>Legal response — first box</td></tr>
+<tr><td>IT Rules (read as 2021, amended) ★</td><td>Accountability of social-media intermediaries, digital platforms, online marketplaces; AI-content take-down; <strong>safe harbour</strong>; synthetic-information (SGI) amendment — faster take-down (72 hrs earlier)</td><td>Deepfakes; criticism: fundamental rights</td></tr>
+<tr><td>CERT-In Directions, 2022</td><td>Service providers, intermediaries, data centres, corporates, government bodies must report cyber incidents <strong>within 6 hours</strong></td><td>Reporting; data centres</td></tr>
+<tr><td>DPDP Act, 2023</td><td>Statutory framework for digital personal-data protection; criticised for government exemptions in the name of national security</td><td>Privacy gap; post-Puttaswamy (2017)</td></tr>
+<tr><td>Online Gaming Act, 2025 ★</td><td>Regulates online-gaming fraud; companies have challenged it in the Supreme Court (right to profession); lecturer: regulate, don't ban</td><td>Cyber fraud; Art. 19(1)(g)</td></tr>
+<tr><td>Telecom Cyber Security Rules, 2024 ★</td><td>Sectoral cyber security response for telecom</td><td>Sectoral CERTs</td></tr>
+<tr><td>DoT Financial Fraud Risk Indicator ★</td><td>Risk tag for suspect mobile numbers used in financial fraud</td><td>Fraud prevention</td></tr>
+<tr><td>National Cyber Security Policy, 2013</td><td>First-generation policy: threats, NCIIPC, sectoral CERTs, awareness, PPP, investigation capacity; target of 5 lakh professionals in 5 years</td><td>"Gaps in 2013 policy"</td></tr>
+</table>
+
+<h2 id="certin">2. CERT-In (s.70B) and NCIIPC (s.70A)</h2>
+<table>
+<tr><th>Unit</th><th>Function</th></tr>
+<tr><td>CERT-In</td><td>National agency for cyber incident response (MeitY)</td></tr>
+<tr><td>Cyber Swachhta Kendra</td><td>Botnet cleaning and malware analysis; cyber hygiene; free botnet-removal tools; notifications on infections (coverage ~98% ★)</td></tr>
+<tr><td>Security Assurance Framework</td><td>Certified IT security audit organisations: audits, vulnerability assessment, penetration testing</td></tr>
+<tr><td>NCCC — National Cyber Coordination Centre</td><td>Metadata-level monitoring for threats; situational awareness</td></tr>
+<tr><td>CSIRTs</td><td>Sectoral incident-response teams (finance, power, telecom) supported by CERT-In</td></tr>
+<tr><td>Cyber Crisis Management Plan (CCMP)</td><td>Structured guidance for government bodies during cyber attacks and cyber terrorism</td></tr>
+<tr><td>NCIIPC</td><td>Nodal agency for protection of critical information infrastructure (parent NTRO ★)</td></tr>
+</table>
+
+<h2 id="i4c">3. I4C and citizen-facing platforms</h2>
+<table>
+<tr><th>Name</th><th>Owner</th><th>Point</th></tr>
+<tr><td>I4C — Indian Cyber Crime Coordination Centre</td><td>MHA</td><td>Coordinated framework for law-enforcement agencies; nodal point to reduce cyber crime</td></tr>
+<tr><td>Helpline 1930 + National Cyber Crime Reporting Portal</td><td>I4C</td><td>Citizen reporting of cyber fraud</td></tr>
+<tr><td>Cyber Crime Volunteer Programme</td><td>I4C</td><td>Citizens trained to help fight cyber crime</td></tr>
+<tr><td>Suspect Registry</td><td>I4C</td><td>Database of cyber-crime suspects; traces hotspot geography</td></tr>
+<tr><td>CyTrain</td><td>I4C</td><td>Online training portal for police officers</td></tr>
+<tr><td>Cyber Dost</td><td>I4C</td><td>Government awareness handle (X, Facebook, Instagram, Telegram)</td></tr>
+<tr><td>Citizen Financial Cyber Fraud Reporting and Management System ★</td><td>I4C/MHA</td><td>Financial-fraud reporting and freezing</td></tr>
+<tr><td>Sanchar Saathi</td><td>DoT</td><td>Report fraud communication; block stolen phones; check SIMs in your name; report spoofed international calls</td></tr>
+<tr><td>Chakshu</td><td>DoT</td><td>Proactive reporting of suspicious calls, SMS, WhatsApp</td></tr>
+<tr><td>Cyber Commandos</td><td>State Police, CPOs</td><td>Police trained in cyber crime (CISF, BSF, SSB, ITBP also)</td></tr>
+<tr><td>National Mission on (Interdisciplinary) Cyber-Physical Systems ★</td><td>—</td><td>R&amp;D; academia–industry–government</td></tr>
+<tr><td>Cyber Crime Prevention against Women and Children ★</td><td>MHA</td><td>Targets cyber frauds against women and children</td></tr>
+</table>
+
+<h2 id="dip">4. Diplomacy matrix</h2>
+<table>
+<tr><th>Forum / partner</th><th>Use in answer</th></tr>
+<tr><td>BIMSTEC, ASEAN</td><td>Cyber-crime cooperation (scam hubs); weapons are not discussed</td></tr>
+<tr><td>Quad, Japan, US, South Korea</td><td>Cyber security norms, supply chain, ports and shipbuilding (South Korea)</td></tr>
+<tr><td>Israel</td><td>Cyber security cooperation</td></tr>
+<tr><td>Myanmar, Thailand, Laos</td><td>Scam compounds (Myawaddy); border states Chin, Sagaing, Rakhine</td></tr>
+<tr><td>BRICS, IBSA</td><td>Platform for engagement; China is a major cyber-attack source</td></tr>
+<tr><td>G20, UN</td><td>Norms on critical-infrastructure protection, cyber-crime treaty</td></tr>
+<tr><td>Global South</td><td>Capacity building; independent 4G stack as a diplomatic tool</td></tr>
+</table>
+
+<h2 id="gapcheck">5. Reusable checklist — "gaps in policy X"</h2>
+<ul>
+<li>Merits first, then: <strong>outdated?</strong> · <strong>targets, review, budget?</strong> · <strong>mandatory or voluntary?</strong> · <strong>coverage uneven by sector?</strong> · <strong>integration with critical infra and privacy law?</strong> · <strong>citizen/MSME angle?</strong> · <strong>federal angle?</strong> · <strong>PPP trust?</strong> · <strong>capacity and training pipeline?</strong></li>
+<li>Benchmark with a policy that has targets (National Co-operation Policy) and one that missed a group (National Sports Policy: no separate budget for women and transgender persons).</li>
+</ul>
+
+<h2 id="wf">6. Way-forward keywords</h2>
+<ul>
+<li>National Cyber Security Board · unified cyber command-and-control · cyber escalation protocol · cyber as fifth command · attribution doctrine · counter-measures · sanctions · diplomatic signalling · resilient design standards · offline backups · manual fallback · incident-response drills · sector-specific CERTs · supply-chain security · maritime cyber strategy · privacy by design · quick account freezing · victim counselling · Cyber Skilling Mission · R&amp;D to 1% of GDP · quantum-safe encryption · PPP intelligence sharing · counter-narratives.</li>
+</ul>
+
+<h2 id="ai">7. AI problems and challenges</h2>
+<table>
+<tr><th>Problem</th><th>Meaning</th></tr>
+<tr><td>Authenticity</td><td>Video, voice, images, digital evidence — real or synthetic?</td></tr>
+<tr><td>Scale</td><td>Mass personalised fraud, malware variants, impersonation content</td></tr>
+<tr><td>Attribution</td><td>Anonymised accounts, spoofed identities; offender harder to identify</td></tr>
+<tr><td>Trust</td><td>Doctored videos of enforcement officials; weakens public order</td></tr>
+</table>
+<p>Challenges listed so far: deepfake voice/video fraud · hyper-personalised attacks · AI-driven social engineering and financial fraud. More in the next class.</p>
+
+<h2 id="tech">8. Quantum, data centres, supply chain</h2>
+<ul>
+<li><strong>Quantum cryptography:</strong> classical computers factorise step by step; quantum computers work in parallel — a threat to today's encryption and a route to quantum-safe encryption.</li>
+<li><strong>Data centres:</strong> emerging critical infrastructure; capacity measured in GW; remote, low-interference sites; sovereign data centres and data-centre diplomacy ★; Global Capability Centres (GCCs).</li>
+<li><strong>Supply chain:</strong> telecom equipment (Huawei ban in the US ★), chips, foreign cloud, malicious firmware, compromised hardware, open-source libraries; India's independent 4G stack (fifth nation ★).</li>
+</ul>
+
+<h2 id="pyq">9. PYQ pointers</h2>
+<ul>
+<li>2025 Prelims: NCIIPC / CERT-In / NCCC with ministries and objective.</li>
+<li>2015–16 Prelims: data centres in India (reasons) — check.</li>
+<li>Older: functions of NPCI.</li>
+<li>Mission Sudarshan Chakra (PM speech, 15 August) — straight question.</li>
+<li>2025 Mains: semiconductors.</li>
+</ul>
+<h2 id="lea">10. AI and law-enforcement systems (Class 6)</h2>
+<table>
+<tr><th>System / item</th><th>Point</th></tr>
+<tr><td>NCRB</td><td>National Crime Records Bureau (MHA): source of crime data</td></tr>
+<tr><td>NATGRID</td><td>Intelligence platform with offender data</td></tr>
+<tr><td>CCTNS</td><td>Crime and Criminal Tracking Network &amp; Systems: connects all police stations; underpins Zero FIR under BNSS</td></tr>
+<tr><td>National Cyber Forensic Laboratory (Investigation), New Delhi ★</td><td>Main forensic assistance (e.g. deepfake checks); overloaded</td></tr>
+<tr><td>India AI Cyber Guard AI Hackathon ★</td><td>I4C + IndiaAI (MeitY): AI classification of cyber-crime reports</td></tr>
+<tr><td>AI attack modes</td><td>Prompt injection, model manipulation, training-data poisoning, model theft</td></tr>
+<tr><td>Accountability risks</td><td>False positives, surveillance misuse, discriminatory profiling</td></tr>
+</table>
+<div class="note">★ items come from memory/the lecture, not verified sources; confirm in PIB / MHA / MeitY before using.</div>
+
+<footer>Static reference compiled alongside Class 5. Verify ★ items before relying on them.</footer>
+</div>
+</body>
+</html>

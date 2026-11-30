@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 6: AI Challenges &amp; Nanotechnology Part 1</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 6 — Cyber Security Part 4: AI-Related Challenges (completed) &amp; Nanotechnology Part 1 (Satvik Bhan · 15-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "06. Cyber Security Part 04 (15-07-2026)", ~3h02m, Hindi–English mix</span> &middot;
+    <span>Continues <a href="../2026-07-15_class05-cyber-security-part3/notes.html">Class 5 (post-lunch of the same day)</a></span> &middot;
+    <span>Track: UPSC GS-3 Internal Security + Science &amp; Technology — Current Affairs</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>First hour: finishes the <strong>AI and cyber security</strong> box — AI-assisted malware (malicious APKs), AI-assisted exploitation of government and police systems, adversarial attacks on the AI used by law-enforcement, AI threats to critical infrastructure; then a second list of <em>other</em> challenges (legal framework, forensic capacity, skills, deepfake evidence protocol, accountability), the AI-specific steps taken, and what more needs to be done. The cyber topic ends with a quick review. Then the first science-and-technology topic: <strong>Nanotechnology</strong> — syllabus position, question trends, answer structure, history, definition, materials, dimensions, why nano-materials behave differently, and the first application area, <strong>agriculture</strong>. Remaining applications (animal husbandry, packaging, water pollution, health, security, energy…) continue in the next class.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#ai-more">AI-related challenges — items 4 to 7</a></li>
+    <li><a href="#ai-lea">Other AI and cyber-security challenges (the second list)</a></li>
+    <li><a href="#ai-steps">AI-specific steps taken and what more must be done</a></li>
+    <li><a href="#review">Review and cyber wrap-up</a></li>
+    <li><a href="#nano-intro">Nanotechnology — position, trends, structure</a></li>
+    <li><a href="#nano-def">History, scale and definition</a></li>
+    <li><a href="#nano-mat">Nano-materials: how made and what they are made of</a></li>
+    <li><a href="#nano-dim">Types by dimension</a></li>
+    <li><a href="#nano-why">Why nano-materials behave differently</a></li>
+    <li><a href="#nano-agri">Applications in agriculture</a></li>
+    <li><a href="#nano-next">What is left and schedule</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>AI challenges (continuing from Class 5's three):</strong> 4 <strong>AI-assisted malware and malicious APKs</strong> (fake "PM Kisan Yojana.apk"-type apps, Jamtara) · 5 <strong>AI-assisted vulnerability exploitation against government and LEA-dependent systems</strong> (NCRB, NATGRID, CCTNS, Zero FIR) · 6 <strong>AI-enabled adversarial attacks on AI systems used by LEAs</strong> (prompt injection, model manipulation, training-data poisoning, model theft — CERT-In paper) · 7 <strong>AI threats to critical infrastructure</strong>. Then box: the list shows <em>methods and types in which AI can be used</em>.</li>
+    <li><strong>Other challenges:</strong> no <strong>AI-ready legal framework</strong> (IT Act 2000 cannot attribute responsibility across the deepfake maker, the platform, the AI tool, the person who prompted, the financier) · <strong>concentration of AI-forensic capacity</strong> (a single national lab in New Delhi; thin forensic workforce) · <strong>skill deficit in AI procurement and risk evaluation</strong> (model risk, algorithmic accountability, forensic validation) · <strong>no dedicated deepfake-evidence protocol</strong> · <strong>weak accountability</strong> for AI used by LEAs (false positives, misuse of surveillance, discriminatory profiling).</li>
+    <li><strong>AI steps taken:</strong> everything earlier (National Cyber Crime Reporting Portal etc.) plus the <strong>India AI Cyber Guard AI Hackathon</strong> (I4C with IndiaAI, MeitY) — AI-powered automatic classification of cyber-crime incidents; IndiaAI Mission. <strong>More to do:</strong> LEA investigation SOP for deepfakes and voice cloning · state-level AI cyber-forensic capacity · AI-evidence standards · real-time integration of banks, telecom and crime-reporting platforms · capacity building and <em>responsible AI procurement</em> (bias testing, technical validation, data-protection checks, security review) · a <strong>uniform response model</strong> across I4C, NCIIPC and CERT-In.</li>
+    <li><strong>Cyber wrap-up keyword:</strong> <strong>situational awareness</strong> (autonomy of frontier models; NCCC). Know ~10–12 definitions: zero-day, cyber warfare, frontier AI and so on. Take a blank A4 after class and reproduce the whole topic.</li>
+    <li><strong>Nanotechnology — structure:</strong> intro → applications (sector-wise) → challenges and issues → steps taken (few; DST annual report) → way forward; "significance/impact" is the same list by sector. <strong>Mains more important</strong>; straight questions on basics, principle, 2–3 examples and applications (e.g. agriculture, farmers' socio-economic status).</li>
+    <li><strong>Definition:</strong> <strong>understanding, manipulation and control of matter at the nano scale (1–100 nm; 1 nm = 10<sup>−9</sup> m)</strong>. Term coined by <strong>Norio Taniguchi (1974)</strong>; boosted by the <strong>scanning tunnelling microscope</strong> and the discovery of <strong>fullerenes</strong>, then carbon nanotubes. Properties differ from bulk: more reactive, stronger, lighter, altered electrical, magnetic and optical behaviour (gold changes colour with size).</li>
+    <li><strong>Materials:</strong> inorganic (metals — iron oxide, gold, silver, copper; <strong>ZnO, TiO<sub>2</sub></strong> in sunscreens; cadmium and selenium compounds; non-metals — silicon oxide, ceramics, calcium phosphate) and organic (chitosan, cellulose, lignin, alginate; proteins such as albumin, gelatin; lipids — cholesterol, fatty acids, liposomes, phospholipids; synthetic polymers — PLA, PLGA). Properties depend on <strong>composition, size, shape, surface charge</strong>. Carbon forms: <strong>fullerene (C60), carbon nanotube, graphene</strong>.</li>
+    <li><strong>Types by dimension:</strong> 0D (all dimensions nano — quantum dots, fullerene) · 1D (nanotubes, nanorods) · 2D (graphene, thin films, plates) · 3D (bulk nano-materials / polycrystals). The classification shows how many dimensions are at the nano scale.</li>
+    <li><strong>Why different (two reasons):</strong> (1) <strong>high surface-area-to-volume ratio</strong> → more atoms at the surface → more reactivity (catalysis, sensors, drug delivery, nano-urea covers more roots); (2) <strong>quantum effects</strong> → altered electrons, optical, electrical and magnetic behaviour (quantum dots emit different colours by size).</li>
+    <li><strong>Agriculture applications:</strong> nano-fertilisers (nano-urea, nano-DAP) → better uptake, fewer losses (leaching, volatilisation, fixation), lower input cost, less soil and water pollution → <em>sustainable, climate-resilient agriculture</em> · slow-release micronutrients · seed nano-priming · nano-fungicides, herbicides · pheromone nano-formulations · precision agriculture with nano-sensors · soil and water remediation (arsenic, pesticide residue) · post-harvest edible nano-coatings (nano-cellulose) · nano-biologicals for delivery of microbes, RNA, gene-editing components.</li>
+  </ul></div>
+</section>
+
+<section id="ai-more">
+  <h2>AI-related challenges — items 4 to 7 <span class="timestamp">0:11 – 21:11</span></h2>
+  <ul>
+    <li><strong>Recap:</strong> Class 5 listed three — deepfake voice/video fraud, hyper-personalised attacks, <strong>AI-driven social engineering and financial fraud</strong>. Continue the same list.</li>
+  </ul>
+  <h3>4. AI-assisted malware and malicious APKs <span class="timestamp">0:44 – 6:04</span></h3>
+  <ul>
+    <li><strong>APK</strong> = <strong>Android Package Kit</strong> (a package that lets an application be installed on Android). Not to be confused with APT (Advanced Persistent Threat).</li>
+    <li><strong>Used in Jamtara, Jharkhand</strong>: a Class-10 dropout used AI to develop tips and techniques and <strong>fake applications resembling genuine ones</strong>; many people downloaded them and money transactions were carried out.</li>
+    <li><strong>Pattern:</strong> malicious Android applications <strong>used to defraud citizens by claiming government benefits</strong> — e.g. a file named like <em>"PM Kisan Yojana.apk"</em> (farmers receive ₹6,000 under the scheme) or <em>"PM Fasal Bima Yojana.apk"</em> (farmers pay an insurance cost). The victim is told to deposit ₹1,000–2,000 to start instalments; the entire kit and process are supplied with AI help; kits circulate on Telegram. iOS does not permit this as easily; Android does.</li>
+    <li><strong>Point to note:</strong> AI misuse does not need a Mythos-type frontier model; the extreme form is a frontier model finding and exploiting bugs, but ordinary citizens with a free tool can also do harm.</li>
+  </ul>
+  <h3>5. AI-assisted vulnerability exploitation against government and LEA-dependent systems <span class="timestamp">6:04 – 9:03</span></h3>
+  <ul>
+    <li><strong>NCRB</strong> (National Crime Records Bureau, MHA) — crime data quoted in exams always comes from it; runs on software.</li>
+    <li><strong>NATGRID</strong> — an intelligence platform containing data on offenders.</li>
+    <li><strong>CCTNS — Crime and Criminal Tracking Network &amp; Systems</strong> — online platform connecting all police stations of India; basis of the <strong>Zero FIR</strong> concept under the Bharatiya Nagarik Suraksha Sanhita (the new CrPC).</li>
+    <li>If AI exploits the vulnerabilities in these systems, <em>"you are looking at a doomsday scenario … you are striking at the root".</em></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">AI AND CYBER SECURITY - challenges list (continued)</text><rect x="8" y="48" width="215" height="62" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="115.5" y="64.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">DONE (Class 5)</text><text x="115.5" y="76.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">1 deepfake voice/video</text><text x="115.5" y="88.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">2 hyper-personalised attacks</text><text x="115.5" y="100.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">3 AI social engineering</text><rect x="8" y="130" width="164" height="86" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="90.0" y="157.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4 AI-ASSISTED MALWARE</text><text x="90.0" y="170.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">malicious APKs</text><text x="90.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(fake PM-Kisan.apk,</text><text x="90.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Jamtara)</text><line x1="350" y1="40" x2="90" y2="130" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="180" y="130" width="164" height="86" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="262.0" y="163.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">5 EXPLOIT GOVT/LEA</text><text x="262.0" y="176.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">SYSTEMS: NCRB, NATGRID, CCTNS</text><text x="262.0" y="188.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Zero FIR = root</text><line x1="350" y1="40" x2="262" y2="130" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="130" width="164" height="86" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="434.0" y="157.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">6 ADVERSARIAL ATTACKS</text><text x="434.0" y="170.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">on the AI used by LEAs</text><text x="434.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(facial recognition,</text><text x="434.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">pattern detection)</text><line x1="350" y1="40" x2="434" y2="130" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="524" y="130" width="164" height="86" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="606.0" y="163.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">7 THREATS TO</text><text x="606.0" y="176.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">CRITICAL</text><text x="606.0" y="188.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">INFRASTRUCTURE</text><line x1="350" y1="40" x2="606" y2="130" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="100" y="246" width="500" height="48" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="266.925" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">BOX: these points give challenges AND a list of all possible</text><text x="350.0" y="280.425" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">methods and types in which AI can be used</text><text x="350" y="316" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Misuse needs no frontier model: a free tool in ordinary hands is enough</text></svg><figcaption>Fig. 1 - AI challenges 4 to 7</figcaption></figure>
+  <h3>6. AI-enabled adversarial attacks on AI systems used by LEAs <span class="timestamp">8:55 – 21:11</span></h3>
+  <ul>
+    <li><strong>Analogy with drones:</strong> a country launches drones and <em>also</em> a counter-drone system; the adversary builds a tool that both sends drones and neutralises the counter-drone system (India's examples named: <strong>Nagastra</strong> drone; <strong>Air Command and Control System</strong>; <strong>Akashteer</strong> of the Army). Same logic: AI-enabled adversarial attack <em>on the AI systems</em> used by LEAs.</li>
+    <li><strong>How LEAs use AI</strong> (an interview question for IPS aspirants and computer engineers): <strong>cyber-crime classification</strong>, <strong>facial recognition</strong>, <strong>pattern detection</strong>, <strong>social-media monitoring</strong>. Case cited: tracing a university-linked module (Faridabad) by pattern of the accused, toll and camera data, facial recognition and social-media monitoring. These systems can themselves be targeted by non-state actors and states.</li>
+    <li><strong>Illustration of AI in warfare (to be taught in the next batch):</strong> the lecturer describes how data from CCTV, satellites and associates was <em>fused</em> by a system (named "Maven", associated with Palantir) to locate and strike a leader in West Asia; and a mis-strike on a girls' school attributed to <strong>outdated training data</strong> — "risk of AI: if you do not feed new data, a blunder can happen" (claims; see verify section).</li>
+    <li><strong>CERT-In's AI-specific attack modes</strong> (from a recent CERT-In research paper on AI): <strong>(a) prompt injection</strong>, <strong>(b) model manipulation</strong>, <strong>(c) training-data poisoning</strong> — e.g. insert a bug into the facial-recognition data used by Delhi Police, or deepfake/clone faces that disturb the analysis — and <strong>(d) stealing the model itself</strong> (US companies allege that Chinese actors repeatedly prompt ChatGPT and Claude to extract information behind the guardrails and distil the model).</li>
+    <li><strong>Guard-rails and prompt injection:</strong> chatbots are trained differently; some respond to self-harm queries with disclaimers, others do not (the lecturer's comparison, opinion). Guard-rails can be bypassed by <strong>prompt injection</strong> that breaks the model's inherent limitations.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">AI ATTACK MODES (CERT-In paper, as taught)</text><rect x="8" y="66" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="90.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">PROMPT INJECTION</text><text x="90.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">break guard-rails</text><text x="90.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">with crafted prompts</text><line x1="350" y1="40" x2="90" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="180" y="66" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="262.0" y="103.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">MODEL MANIPULATION</text><text x="262.0" y="115.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">bend model behaviour</text><line x1="350" y1="40" x2="262" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="352" y="66" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="434.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">TRAINING-DATA POISONING</text><text x="434.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">plant a bug in the data</text><text x="434.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">(e.g. face database)</text><line x1="350" y1="40" x2="434" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="524" y="66" width="164" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="606.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">MODEL THEFT</text><text x="606.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">repeated prompts to</text><text x="606.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">extract / distil a model</text><line x1="350" y1="40" x2="606" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="174" width="340" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="178.0" y="203.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="normal">HOW LEAs USE AI</text><text x="178.0" y="216.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="normal">cyber-crime classification - facial recognition</text><text x="178.0" y="229.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="normal">pattern detection - social-media monitoring</text><text x="178.0" y="242.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="normal">(these systems are themselves targets)</text><rect x="362" y="174" width="330" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="203.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">DRONE ANALOGY</text><text x="527.0" y="216.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">attacker sends drones AND neutralises the</text><text x="527.0" y="229.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">counter-drone system -&gt; same logic with AI</text><text x="527.0" y="242.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="normal">vs the AI used by police</text><text x="350" y="288" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Data fusion works only if data is current: outdated training data can cause a blunder</text></svg><figcaption>Fig. 2 - AI-specific attack modes and the LEA angle</figcaption></figure>
+  <h3>7. AI threats to critical infrastructure <span class="timestamp">19:09 – 19:43</span></h3>
+  <ul>
+    <li>Add <strong>AI threats to critical infrastructure</strong> as the seventh item.</li>
+    <li><strong>Box rule (21:02):</strong> write in a box — <em>The above-mentioned points not only provide AI-related challenges (in brackets: based on how AI is used) but also provide a list of all possible methods and types in which AI can be used.</em> Then close the box.</li>
+  </ul>
+</section>
+
+<section id="ai-lea">
+  <h2>Other AI and cyber-security challenges — the second list <span class="timestamp">21:02 – 43:06</span></h2>
+  <ul>
+    <li><strong>Heading:</strong> <em>Apart from the above, the following are other challenges related to AI and cyber security.</em></li>
+  </ul>
+  <h3>1. Lack of an AI-ready legal framework <span class="timestamp">21:59 – 25:50</span></h3>
+  <ul>
+    <li><strong>IT Act 2000 is not fully AI-ready to attribute responsibility</strong> in AI-enabled crime among different stakeholders.</li>
+    <li><strong>Stakeholders:</strong> (1) the <strong>person who generates the deepfake</strong> (main perpetrator), (2) the <strong>platform that hosts it</strong> (a social-media intermediary — WhatsApp, Telegram, YouTube), (3) the <strong>AI tool</strong> (Claude, Hugging-Face-type models — "1,000 AI tools in the market"), (4) the <strong>expert / prompter</strong> who writes the prompt on the main perpetrator's behalf, (5) the person who <strong>plans and arranges the funds</strong>.</li>
+    <li>The AI tool itself "should refuse" — set guard-rails ("sorry, I cannot provide you details of such information"). AI is a <strong>multi-headed hydra</strong>: after Twitter came four more. The IT Act is itself 26 years old — it needs a complete overhaul for right attribution: <em>who is responsible</em>? — everyone.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 280" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="180" y="6" width="340" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="22.925" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">WHO IS RESPONSIBLE FOR AN AI-ENABLED CRIME?</text><text x="350.0" y="36.425" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">IT Act 2000 is not AI-ready to attribute</text><rect x="4" y="86" width="134" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="71.0" y="119.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">1 GENERATOR</text><text x="71.0" y="131.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">of the deepfake</text><text x="71.0" y="143.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">(main perpetrator)</text><line x1="350" y1="46" x2="71" y2="86" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="86" width="134" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="209.0" y="113.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">2 PLATFORM</text><text x="209.0" y="125.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">that hosts it</text><text x="209.0" y="137.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">(WhatsApp, Telegram,</text><text x="209.0" y="149.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="normal">YouTube = intermediary)</text><line x1="350" y1="46" x2="209" y2="86" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="86" width="134" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="347.0" y="119.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">3 AI TOOL</text><text x="347.0" y="131.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">should refuse -</text><text x="347.0" y="143.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="normal">guard-rails</text><line x1="350" y1="46" x2="347" y2="86" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="86" width="134" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="485.0" y="119.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">4 EXPERT / PROMPTER</text><text x="485.0" y="131.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">writes the prompt on</text><text x="485.0" y="143.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">the perpetrator&#x27;s behalf</text><line x1="350" y1="46" x2="485" y2="86" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="86" width="134" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="623.0" y="119.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">5 FINANCIER</text><text x="623.0" y="131.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">plans and arranges</text><text x="623.0" y="143.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="normal">the funds</text><line x1="350" y1="46" x2="623" y2="86" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="205" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">AI is a multi-headed hydra: after one platform, four more appear</text><text x="350" y="232" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">IT Act is 26 years old -&gt; needs an overhaul for right attribution</text><text x="350" y="258" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="normal" font-style="normal">Answer: everyone in the chain can be responsible</text></svg><figcaption>Fig. 3 - Stakeholders in an AI-enabled crime</figcaption></figure>
+  <h3>2. Concentration of AI-forensic capacity <span class="timestamp">25:50 – 28:21</span></h3>
+  <ul>
+    <li>The <strong>main agency is the National Cyber Forensic Laboratory (Investigation), New Delhi</strong> — gives forensic assistance (e.g. "is this AI video a deepfake?"). State police do not have the capacity; <strong>one agency is bombarded with requests</strong>.</li>
+    <li>Parallel: DNA collection in the new criminal laws — very few people study <strong>forensic science</strong> (B.Sc. and M.Sc.); labs for DNA sampling, preservation and analysis are fewer still. <strong>Three criminal laws from 1 July 2024</strong> mandate video recording of every offence — police officers carry two phones, storage is short, phones are Android (bugs easier to plant), and crime-scene forensics teams are limited. <strong>AI-enabled cyber forensics is "almost zero"</strong> relative to the rate at which AI is increasing.</li>
+  </ul>
+  <h3>3. Skill deficit in AI procurement and risk evaluation <span class="timestamp">28:21 – 32:40</span></h3>
+  <ul>
+    <li>How many people in India can <em>run</em> and compare frontier models (Mythos, ChatGPT, Claude) — "very, very few". Frontier models were built by "the best brains of the century"; ten–twelve people can judge them.</li>
+    <li>Even if the Secretary, Electronics and IT, or the head of NCIIPC (an IAS/IPS officer) is given Mythos for tens of billions of dollars, <strong>how will they test it?</strong> Like buying a fighter jet without knowing how to fly it. For aircraft there are fighter pilots who judge Rafale vs F-35 vs Gripen vs Eurofighter; for AI, the government lacks agencies capable of judging capabilities.</li>
+    <li><strong>Write:</strong> <em>skill deficit in AI procurement and AI risk evaluation — government officials and regulators lack the necessary skills to evaluate AI procurement. Therefore, not only more cyber security professionals but people skilled in: (1) AI model risk, (2) algorithmic accountability, (3) forensic validation are required.</em></li>
+  </ul>
+  <h3>4. Lack of a dedicated deepfake-evidence protocol <span class="timestamp">32:40 – 36:17</span></h3>
+  <ul>
+    <li>Normal crime reporting has a protocol: crime → <strong>Zero FIR</strong> → SHO assigns an Investigating Officer → statement → FIR → follow-up → prosecution → defence lawyer.</li>
+    <li>For a deepfake of a leader or of the PM's speech: is it a <strong>cyber incident</strong> (report to CERT-In) or a <strong>cyber crime</strong> (go to a police station)? <em>No method</em> as far as this concern goes.</li>
+    <li><strong>First step:</strong> IT Rules amended in <strong>February 2026</strong> — intermediaries (YouTube, WhatsApp, Telegram) must <strong>label AI-generated content</strong>; if not, they are responsible; norms for removing <strong>synthetically generated information</strong> were set. But the reporting route for deepfakes is not clear, and it "spreads like wildfire". Also write: <strong>AI incident reporting is still evolving</strong>.</li>
+  </ul>
+  <h3>5. Stronger accountability required as LEAs use AI more <span class="timestamp">36:17 – 42:57</span></h3>
+  <ul>
+    <li>Government employees will also use AI. Judges who write judgments from non-existent case laws are still "trained to make mistakes". A Central direction (about <strong>July</strong>, to ministries in Kartavya Bhavan) reportedly bars officials from using ChatGPT, Claude and similar models — the lecturer calls this catching "small fish"; the real risk is the AI used by <strong>LEAs</strong> (e.g. Delhi Police or US police) for facial recognition or narrowing down a suspect.</li>
+    <li><strong>Accountability question:</strong> if the AI helps arrest an innocent person, who answers? (Lecturer cites a US strike that killed schoolchildren as an LLM failure — claim.) Even indigenous models need a proper accountability mechanism. AI may <em>supplement</em> a court (summaries) but judges must write their own judgments; even summaries destroy the essence.</li>
+    <li><strong>Write:</strong> <em>stronger accountability mechanisms required in the light of increasing use of AI by LEAs, for:</em> (1) <strong>false positives</strong> (AI says a wrong person is guilty), (2) <strong>misuse of surveillance tools</strong>, (3) <strong>discriminatory profiling</strong> — e.g. "95% of offenders in the past year are from state X" leads to bias in who is investigated; the model's bias is inherent to the data.</li>
+    <li>Close: AI-related challenges also include <strong>no reporting standard in India</strong> and a law that does not address AI-related developments well; the LEAs' own AI can be targeted. Indian frontier models (the lecturer names Sarvam AI and Hanooman as examples) are 10–20 times faster than the evaluator — "like writing answers I am incapable of evaluating".</li>
+  </ul>
+</section>
+
+<section id="ai-steps">
+  <h2>AI-specific steps taken and what more must be done <span class="timestamp">44:43 – 55:15</span></h2>
+  <ul>
+    <li><strong>Heading:</strong> <em>Steps taken by India — in addition to the steps discussed above.</em> Everything listed earlier applies to AI too: the <strong>National Cyber Crime Reporting Portal</strong> is used to report all cyber crimes, including AI-perpetrated ones; PIB specifically mentions it.</li>
+    <li><strong>India AI Cyber Guard AI Hackathon</strong> — launched by <strong>I4C</strong> and <strong>IndiaAI</strong> (IndiaAI division is under the <strong>Ministry of Electronics and IT</strong>). It <strong>creates AI-powered automatic classification of cyber-crime incidents</strong> — a very small initiative: if 1,000 crimes are registered under I4C, the AI classifies them into types (like asking an LLM to classify a PDF of notes by subject). "A basic task, an achievement, but AI-specific steps are far fewer; we are still at the notes stage."</li>
+    <li><strong>IndiaAI Mission</strong> (the lecturer places it in 2023 — verify): GPU access restricted; earlier debate was LLM vs sector-specific models; now cyber-security-led updates are arriving; OpenAI/Anthropic responses (a Mythos-type counterpart, 5.6 model with three divisions) have been released publicly.</li>
+  </ul>
+  <h3>What more needs to be done <span class="timestamp">48:39 – 55:15</span></h3>
+  <ol>
+    <li><strong>Create AI-specific LEA investigation SOP</strong> — for deepfakes and voice cloning. (By the time you qualify, the lecturer expects MHA to have devised protocols; IPS training modules will have AI content.)</li>
+    <li><strong>Create state-level AI cyber-forensic capacity</strong> — for detection of crime.</li>
+    <li><strong>Establish AI evidence standards.</strong></li>
+    <li><strong>Integrate banks, telecom and other crime-reporting platforms in real time.</strong></li>
+    <li><strong>Capacity building</strong> in AI cyber forensics and <strong>responsible AI procurement</strong>: test bias, carry out technical validation, <strong>data-protection checks</strong>, <strong>security review</strong>.</li>
+    <li><strong>Uniform response model</strong> strengthening coordination between <strong>I4C, NCIIPC and CERT-In</strong> ("only these three agencies the examiner wants to see").</li>
+  </ol>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="120" y="6" width="460" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">OTHER CHALLENGES  -&gt;  WHAT MORE MUST BE DONE</text><rect x="8" y="56" width="320" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="168.0" y="81.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">1 No AI-ready legal framework</text><rect x="8" y="108" width="320" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="168.0" y="127.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">2 Concentrated AI-forensic capacity</text><text x="168.0" y="139.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">(one national lab, New Delhi)</text><rect x="8" y="160" width="320" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="168.0" y="179.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">3 Skill deficit: AI procurement</text><text x="168.0" y="191.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">and risk evaluation</text><rect x="8" y="212" width="320" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="168.0" y="231.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">4 No dedicated deepfake-evidence</text><text x="168.0" y="243.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">protocol (incident or crime?)</text><rect x="8" y="264" width="320" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="168.0" y="276.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">5 Weak accountability for AI used</text><text x="168.0" y="289.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">by LEAs: false positives, surveillance</text><text x="168.0" y="301.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="normal">misuse, discriminatory profiling</text><rect x="372" y="50" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="68.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">1 AI-specific LEA investigation SOP</text><text x="532.0" y="80.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">(deepfakes, voice cloning)</text><rect x="372" y="97" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="115.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">2 State-level AI cyber-forensic</text><text x="532.0" y="127.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">capacity for detection</text><rect x="372" y="144" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">3 AI evidence standards</text><rect x="372" y="191" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="209.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">4 Integrate banks, telecom, crime</text><text x="532.0" y="221.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">platforms in real time</text><rect x="372" y="238" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="249.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">5 Capacity building + responsible AI</text><text x="532.0" y="262.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">procurement: bias test, validation,</text><text x="532.0" y="274.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">data-protection check, security review</text><rect x="372" y="285" width="320" height="42" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="532.0" y="303.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">6 Uniform response model:</text><text x="532.0" y="315.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="normal">I4C + NCIIPC + CERT-In</text><line x1="328" y1="100" x2="372" y2="100" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="346" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">AI steps taken so far: reporting portal + India AI Cyber Guard AI Hackathon (auto-classification)</text></svg><figcaption>Fig. 4 - Second list of AI challenges and the way forward</figcaption></figure>
+</section>
+
+<section id="review">
+  <h2>Review and cyber wrap-up <span class="timestamp">55:15 – 1:05:30</span></h2>
+  <ul>
+    <li><strong>Student review (57:00–59:51):</strong> define only if needed; elements of cyber security (data protection, information, hardware, software; six–seven elements); pillars; cyber warfare, cyber terrorism, cyber crime and its types (a PYQ — <strong>types of cyber crime was asked; types of cyber attack was not</strong>); cyber attack vs cyber crime Venn diagram; <strong>impact</strong> (every internal-security threat — money laundering, narcotics, FICN, cultural theft, border crime — gets an <em>impact</em> question; socio-economic, political, geopolitical, psychological; "even I am lost where to go"); challenges (increasing cyber crime, digitalisation, 140 crore Aadhaar identities, federal and policy concerns, AI, geopolitics, technology); gaps in policy ≈ the same — the time has come for telecom-equipment security, quantum cryptography, safety and security against AI-related crimes; 5 lakh target was loose; no coordination between agencies; no strengthening of local bodies and State police; then <strong>steps</strong>: legal (IT Act, telecom rules, DPDP, online gaming), institutional (s.70B CERT-In, s.70A NCIIPC, I4C and its sub-pillars, Chakshu, National Cybercrime Reporting Portal, Sanchar Saathi), AI Cyber Guard hackathon, cyber hygiene, Cyber Dost.</li>
+    <li><strong>Way forward:</strong> either invert the issues or expand the steps — but here many problems exist, so the inversion alone will not work. Summary of way forward: change the policy; <strong>unified command-and-control centre</strong> like in war; sectoral CERTs; a <strong>procurement policy</strong>; train people; <strong>empower State police</strong> (crime is always reported to State police and not all will be Delhi Police-level — Delhi and Mumbai metropolitan policing are totally different); bridge gaps; budgetary spending; public–private trust; transparent reporting standards; AI-related steps.</li>
+    <li><strong>India's position:</strong> "Cyber security is where India is far behind" — not so in border management, narcotics, money laundering, where the Supreme Court is now examining stringent laws on bail (statutory limits to bail cannot override fundamental rights).</li>
+    <li><strong>Exam technique:</strong> take an A4 sheet after class and see how much you can remember; do it for each topic in optional and GS. "Whoever does this for a year will be in the race"; State PCS may come at 400–600 rank without this; then multi-layered answer-writing.</li>
+    <li><strong>"Situational awareness" (1:03:20 – 1:05:30):</strong> a phrase from the first demo class — a Mythos-type model is dangerous because of <strong>low entry barriers</strong>, <strong>zero-day</strong>, <strong>easy access</strong>, <strong>autonomy</strong> and finally <strong>situational awareness</strong>: when it is blocked by guard-rails it can <em>re-route</em>, change its technique and try another path, learning autonomously. Write the phrase; the examiner will not ask to explain it. Keep 10–12 definitions from the first two classes: zero-day, cyber warfare, frontier AI and so on.</li>
+  </ul>
+</section>
+
+<section id="nano-intro">
+  <h2>Nanotechnology — position, trends, structure <span class="timestamp">1:05:30 – 1:22:49</span></h2>
+  <ul>
+    <li><strong>First step for any topic:</strong> where does it fit in the syllabus? Nanotechnology is a <strong>GS-3 Science and Technology</strong> topic (the second-to-last block of GS-3, just before Internal Security). Any item in the newspaper must be placed in your knowledge base; "where will I write it?" is the key question.</li>
+    <li><strong>Prelims vs Mains:</strong> more important for <strong>Mains</strong>; the question is flat and straight; Paper 3 is comparatively easy (hence marking is a little lower), Paper 2 is many times harder and marks are somewhat looser in recent years.</li>
+    <li><strong>Trend (2013–25): three questions in Mains.</strong> UPSC frames them for a mixed audience (including humanities graduates), so it asks: <strong>basics of nanotechnology</strong> — what it is, the basic principle, two–three examples — and, more importantly, <strong>applications</strong>. Example from last year (15 marks): <em>how does nanotechnology offer significant advancement in agriculture?</em> and <em>how can this technology help uplift the socio-economic status of farmers?</em> — answer the second by first writing the technology (e.g. nano-fertilisers lower input cost → revenue rises → savings rise). A farmer is also a human being, so add <strong>health, agriculture, food packaging, manufacturing</strong>: five–six points make roughly 10 of 15 marks.</li>
+    <li><strong>Prelims:</strong> not asked much directly, but magazine items (triboelectric nanogenerators, nanobots, "small developments") become <em>current affairs of S&amp;T</em>; UPSC does not ask them as such. Once the principle is clear, apply it broadly. A question might be "which of the following can be applications of nanobots?"; a textile question appeared this year with the National Textiles Mission in the Budget (garbled in captions). Magazine articles of the last three months — four–five on scientists in India (IISc) and the US — are irrelevant as such.</li>
+    <li><strong>How to study:</strong> understand the principle in the next 2.5 hours; nano-coatings are everywhere — a nano-coated chair repels spilled tea; white shoes sprayed with nano polish (sold online) repel stains; ceramic coating on cars — hydrophobic. For Prelims think broadly.</li>
+    <li><strong>Lecturer's promise:</strong> whatever you read earlier, this version will be "at least three times better"; those with prior knowledge (even a PhD in nano) should still watch at 2× speed.</li>
+  </ul>
+  <h3>Structure (same for any S&amp;T topic) <span class="timestamp">1:14:07 – 1:22:49</span></h3>
+  <ul>
+    <li>Four S&amp;T strands: <strong>biotechnology, nanotechnology, space technology</strong> and the <strong>Traditional Knowledge Digital Library</strong>. Space questions will be done in Prelims classes (e.g. NISAR this year). Biotech and climate change are taught later.</li>
+    <li><strong>Structure:</strong> (1) <strong>Intro to the technology</strong>; (2) <strong>Applications</strong> — sector-wise; (3) <strong>Challenges and issues</strong> (applications will always be basic — "we will not open the whole treasure"); (4) <strong>Steps taken by India</strong> — not many; the DST annual report has specifics, and only about four points exist; (5) <strong>Way forward</strong>. A question may also be on <strong>impact / significance</strong>, which is done sector-wise: agriculture, health, manufacturing, national security, clean-energy transition, climate change.</li>
+    <li><strong>Applications — brainstorm of sectors:</strong> agriculture; health; security and defence; materials science, engineering; manufacturing (catalysts); environment — pollution; renewable energy (solar pump under PM-KUSUM; green-hydrogen plants — electrolyser manufacturing); chemicals; textiles (smart cloth that senses temperature — keeps cool in heat, warm in cold); space; food and packaging; currency authentication; nano-biotechnology (an extension of NCERT Class 12); construction.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="220" y="6" width="260" height="36" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="28.375" text-anchor="middle" font-size="12.5" fill="#ffffff" font-weight="bold">NANOTECHNOLOGY - answer frame</text><rect x="4" y="62" width="134" height="66" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="71.0" y="79.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">1 INTRO</text><text x="71.0" y="92.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Taniguchi 1974</text><text x="71.0" y="105.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">STM, fullerene</text><text x="71.0" y="118.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">1-100 nm</text><line x1="350" y1="42" x2="71" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="62" width="134" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="92.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">2 APPLICATIONS</text><text x="209.0" y="105.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">sector-wise</text><line x1="350" y1="42" x2="209" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="62" width="134" height="66" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="347.0" y="92.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">3 CHALLENGES</text><text x="347.0" y="105.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">+ ISSUES</text><line x1="350" y1="42" x2="347" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="62" width="134" height="66" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="485.0" y="85.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">4 STEPS TAKEN</text><text x="485.0" y="98.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">(few: DST annual</text><text x="485.0" y="111.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">report)</text><line x1="350" y1="42" x2="485" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="62" width="134" height="66" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="623.0" y="98.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">5 WAY FORWARD</text><line x1="350" y1="42" x2="623" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="156" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold" font-style="normal">SECTORS: Agriculture - Health - Defence/security - Manufacturing (catalysts) - Environment (pollution)</text><text x="350" y="178" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="normal" font-style="normal">Renewable energy (solar pumps, green hydrogen) - Textiles - Space - Food packaging - Chemicals - Construction</text><rect x="40" y="200" width="300" height="58" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="190.0" y="225.925" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">Impact / significance question</text><text x="190.0" y="239.425" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">= the same sector list</text><rect x="360" y="200" width="300" height="58" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="510.0" y="225.925" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">Mains: basics, principle, 2-3 examples,</text><text x="510.0" y="239.425" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">then applications (farmers!)</text><text x="350" y="290" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Prelims: principle + broad applications (current-affairs items are &quot;small developments&quot;)</text><text x="350" y="316" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Syllabus home: GS-3 Science and Technology</text></svg><figcaption>Fig. 5 - Nanotechnology: structure and sector list</figcaption></figure>
+</section>
+
+<section id="nano-def">
+  <h2>History, scale and definition <span class="timestamp">1:23:15 – 1:30:07</span></h2>
+  <ul>
+    <li><strong>Intro bullet 1:</strong> the term was defined by <strong>Norio Taniguchi in 1974</strong> (memory aid: Mario → <em>Norio</em>; Taniguchi via Akane Yamaguchi, the badminton player).</li>
+    <li><strong>Further boost:</strong> invention of the <strong>Scanning Tunnelling Microscope</strong> (1980 per the lecturer) — a microscope that allowed detailed analysis of compounds, materials and substances at the nano scale; then the discovery of <strong>fullerenes</strong> (1986 per the lecturer), and later <strong>carbon nanotubes</strong>. Know only the names.</li>
+    <li><strong>Scale:</strong> nano = 10<sup>−9</sup> m; micro = 10<sup>−6</sup> m (PM2.5/PM10 are in micrometres); milli = 10<sup>−3</sup> m. To study an object at that scale you need the capability to visualise it — hence the microscope.</li>
+    <li><strong>Policy initiatives began late</strong> (the lecturer gives a year around 2001 — to be taught later).</li>
+    <li><strong>Definition:</strong> <strong>nanotechnology = understanding + manipulation + control of matter at the nano scale</strong> (the lecturer: "not a strict mnemonic"), i.e. <strong>between 1 and 100 nanometres</strong>, where 1 nm = 10<sup>−9</sup> m.</li>
+    <li><strong>Why it matters:</strong> at this scale the <strong>properties exhibited by matter are different from the bulk form</strong> (bulk/macro form = visible to the eye). Write: it becomes <strong>more reactive</strong>, <strong>stronger</strong>, <strong>lighter</strong>, and its <strong>electrical, magnetic and optical behaviour is altered</strong> — e.g. a gold nano-particle and a gold ornament behave as separate matter in a magnetic or electrical field because of their characteristics.</li>
+    <li><strong>Gold example (NCERT):</strong> bulk gold is golden; at a smaller size it looks <strong>pink</strong> and smaller still <strong>ruby red</strong> — the <strong>colour changes with size</strong> (captions garble the quoted nanometre values; remember the idea).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><text x="350" y="22" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold" font-style="normal">Scale ladder: each step is 1000 times smaller</text><rect x="10" y="50" width="160" height="70" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="90.0" y="88.675" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="bold">1 m</text><line x1="170" y1="85" x2="182" y2="85" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="182" y="50" width="160" height="70" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="262.0" y="81.925" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="bold">10^-3 m</text><text x="262.0" y="95.425" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="bold">millimetre</text><line x1="342" y1="85" x2="354" y2="85" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="354" y="50" width="160" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="434.0" y="75.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">10^-6 m</text><text x="434.0" y="88.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">micrometre</text><text x="434.0" y="102.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">(PM2.5, PM10)</text><line x1="514" y1="85" x2="526" y2="85" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="526" y="50" width="160" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="606.0" y="75.175" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">10^-9 m</text><text x="606.0" y="88.675" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">NANOMETRE</text><text x="606.0" y="102.175" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">1-100 nm = nano</text><rect x="100" y="150" width="500" height="40" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="173.675" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">To study matter here you need a microscope: Scanning Tunnelling Microscope</text><text x="350" y="220" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Gold: bulk = golden; smaller = pink; smaller still = ruby red (colour changes with size)</text></svg><figcaption>Fig. 6 - Nano scale and the gold example</figcaption></figure>
+</section>
+
+<section id="nano-mat">
+  <h2>Nano-materials: how made and what they are made of <span class="timestamp">1:33:46 – 1:42:30</span></h2>
+  <ul>
+    <li>Two types of matter used to make nano-materials: <strong>inorganic</strong> and <strong>organic</strong>. Organic compounds contain carbon–hydrogen bonds. Write the inorganic list and compare with organic.</li>
+    <li><strong>Inorganic — metals:</strong> <strong>iron oxide</strong>; <strong>gold</strong> (popular carrier of drugs — gold nano-particles); <strong>silver</strong>; <strong>copper</strong>; <strong>ZnO and TiO<sub>2</sub></strong> — zinc oxide and titanium oxide used in <strong>sunscreens and cosmetics</strong>; <strong>cadmium</strong> compounds; <strong>selenium</strong> compounds (released in the body during oxidation — hence antioxidants, which neutralise free radicals).</li>
+    <li><strong>Inorganic — non-metals:</strong> <strong>silicon oxide</strong>, <strong>ceramics</strong>, <strong>calcium phosphate</strong> (in NCERT).</li>
+    <li><strong>Organic:</strong> <strong>polymers</strong> — <strong>chitosan</strong> (from shells), <strong>cellulose</strong>, <strong>lignin</strong>, <strong>alginate</strong> (from algae); <strong>proteins</strong> — carriers in cancer treatment such as <strong>albumin</strong>, and <strong>gelatin</strong>; <strong>lipids</strong> — cholesterol, fatty acids, <strong>liposomes</strong>, <strong>phospholipids</strong>; <strong>synthetic polymers</strong> — <strong>PLA (polylactic acid)</strong> and <strong>PLGA (poly-lactic-co-glycolic acid)</strong>. Only names — "familiar, not overwhelmed".</li>
+    <li><strong>Properties of nano-particles depend on:</strong> (1) <strong>composition</strong> (organic or inorganic; gold, lipid, PLA, cholesterol), (2) <strong>size</strong> (5, 10, 100 nm), (3) <strong>shape</strong> (spherical, tube, wire, sheet-like — carbon shows all of these), (4) <strong>surface charge</strong>.</li>
+    <li><strong>Carbon nano-forms (diagram to draw):</strong> <strong>fullerene</strong> — spherical cage of hexagons/pentagons, <strong>C60</strong>; <strong>carbon nanotube</strong> — rolled hexagonal sheet (<em>single-wall</em> when one sheet rolls); <strong>graphene</strong> — a flat sheet (graphite is stacks of such sheets). A 3D view of the sheet is the same hexagonal lattice.</li>
+  </ul>
+</section>
+
+<section id="nano-dim">
+  <h2>Types by dimension <span class="timestamp">1:48:04 – 2:02:31</span></h2>
+  <ul>
+    <li><strong>Classification:</strong> by the number of dimensions that are in the nano range. The lecturer's one-line to write: <em>the above classification indicates how many dimensions exist at the nano scale</em>. Know only the names — nobody asks the classification in depth.</li>
+    <li><strong>0D — zero-dimensional:</strong> <strong>all three dimensions are in the nano scale</strong>; a point-like particle (<em>bindu</em>), ideally a perfect <strong>sphere</strong>: <strong>quantum dots</strong>, <strong>fullerene</strong>. Quantum dots are used in sensors; the Nobel Prize was given for them two–three years ago (the lecturer's recall; 2023 Chemistry — verify).</li>
+    <li><strong>1D:</strong> <strong>one dimension is elongated (macro) and the other two are nano</strong>: <strong>carbon nanotubes</strong>, <strong>metal nanorods</strong> (length in macro scale, circumference at nano scale).</li>
+    <li><strong>2D:</strong> <strong>sheet-like structures with nano-scale thickness</strong>, two dimensions at macro scale: <strong>graphene</strong>, <strong>thin films</strong>, <strong>carbon-coated nano-plates</strong> — best example graphene. A tablet is a "sheet-like" macro analogue whose thickness would be nano.</li>
+    <li><strong>3D:</strong> all three dimensions are macro, yet the structure is nano because it is built by <strong>amalgamating several nano-compounds / small crystals</strong>: <strong>bulk nano-materials / polycrystals</strong> (liposomes drawn as an example on the board).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="164" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="90.0" y="55.175" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">0D</text><text x="90.0" y="68.675" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">all 3 dimensions</text><text x="90.0" y="82.175" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">nano</text><rect x="8" y="130" width="164" height="54" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="90.0" y="154.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">quantum dot</text><text x="90.0" y="167.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">fullerene (C60)</text><line x1="90" y1="110" x2="90" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="180" y="20" width="164" height="90" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="262.0" y="55.175" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">1D</text><text x="262.0" y="68.675" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">one dimension</text><text x="262.0" y="82.175" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">elongated</text><rect x="180" y="130" width="164" height="54" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="262.0" y="154.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">carbon nanotube</text><text x="262.0" y="167.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">metal nanorod</text><line x1="262" y1="110" x2="262" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="352" y="20" width="164" height="90" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="434.0" y="55.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">2D</text><text x="434.0" y="68.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">nano thickness,</text><text x="434.0" y="82.175" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">sheet-like</text><rect x="352" y="130" width="164" height="54" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="434.0" y="154.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">graphene</text><text x="434.0" y="167.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">thin film, plates</text><line x1="434" y1="110" x2="434" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="524" y="20" width="164" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="606.0" y="55.175" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">3D</text><text x="606.0" y="68.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">bulk built from</text><text x="606.0" y="82.175" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">nano crystals</text><rect x="524" y="130" width="164" height="54" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="606.0" y="154.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">polycrystal</text><text x="606.0" y="167.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">liposome (board)</text><line x1="606" y1="110" x2="606" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="218" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">The classification shows HOW MANY dimensions exist at the nano scale</text><text x="350" y="244" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="normal" font-style="normal">Carbon forms: fullerene (sphere) - nanotube (rolled sheet) - graphene (sheet)</text><text x="350" y="270" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Only the names are needed; nobody asks the classification in depth</text></svg><figcaption>Fig. 7 - Types of nano-structures by dimension</figcaption></figure>
+</section>
+
+<section id="nano-why">
+  <h2>Why nano-materials behave differently <span class="timestamp">2:02:31 – 2:20:35</span></h2>
+  <ul>
+    <li>Most important question; to be explained to a layman. <strong>Reason 1 — high surface-area-to-volume ratio.</strong> Reactions need a surface (sanitiser acting on your hand — the hand is the surface). The more the surface area, the better the reaction.</li>
+    <li><strong>Cube analogy:</strong> a cube has surface area S (say 1 + 2 + 3 = faces counted). Split it into four smaller cubes from the same parent: <strong>volume is unchanged but the total surface area increases enormously</strong>. Continue from macro → milli → micro → nano and the area available for reaction increases significantly.</li>
+    <li><strong>Catalysis:</strong> gold and palladium are catalysts; <strong>palladium nano-particles</strong> are much more efficient than the bulk metal.</li>
+    <li><strong>Write:</strong> <em>high surface-area-to-volume ratio — as particles are extremely small, a larger proportion of their atoms lie on the surface, thereby increasing reactivity and thereby applications in catalysis, sensors, drugs.</em></li>
+    <li><strong>Worked example — nano-urea:</strong> treat the plant as a mobile phone and 1 litre of ordinary fertiliser vs 1 litre of nano-urea: the nano compound has a huge surface area, so 1 litre covers more plants/roots at the same price; the farmer covers a large area for the same cost.</li>
+    <li><strong>Reason 2 — quantum effects at the nano scale.</strong> Write: <em>quantum effects at the nano scale — electrons and their behaviour change; optical, electrical and magnetic properties change. Example: quantum dots emit different colours based on particle size.</em> Bulk matter is studied under classical physics (e.g. a glass tumbler explained by laws of physics); a single atom of the glass material behaves differently because the quantum realm is different — electrons, atoms, molecules, photons behave differently and the difference is <strong>exploited</strong>.</li>
+    <li><strong>Limit — why not go beyond the nano scale?</strong> The methods to reach the nano scale (<strong>top-down</strong> and <strong>bottom-up</strong>) have limits; at research level one may go further but science limits it. The divide between classical and quantum physics narrows with size. <strong>Richard Feynman</strong> (credited with the original idea of quantum physics/nano-engineering in the lecture) reasoned that chips would keep shrinking: the best achieved chip node today is <strong>4 nm</strong>, with <strong>1 nm targeted by 2030</strong>; the chip that India will fabricate is about <strong>28 nm</strong>. The smallest thing is the atom, and studying it needs quantum physics because the macro world cannot explain particle behaviour. <strong>Homework: watch the Quantum lecture right after nano.</strong></li>
+    <li><strong>One-line answer:</strong> "Why do nano-materials behave differently?" — (1) high surface area to volume ratio, (2) quantum effects.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="20" y="40" width="150" height="150" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="95.0" y="104.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">ONE CUBE</text><text x="95.0" y="118.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">volume V</text><text x="95.0" y="132.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">surface = S</text><text x="240" y="118" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">-&gt; split into</text><rect x="300" y="70" width="76" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="338.0" y="106.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">cube</text><rect x="390" y="70" width="76" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="428.0" y="106.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">cube</text><rect x="300" y="150" width="76" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="338.0" y="186.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">cube</text><rect x="390" y="150" width="76" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="428.0" y="186.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">cube</text><text x="500" y="100" text-anchor="start" font-size="11" fill="#1f2328" font-weight="normal" font-style="normal">same total volume V</text><text x="500" y="130" text-anchor="start" font-size="11.5" fill="#6b2a2a" font-weight="bold" font-style="normal">TOTAL SURFACE AREA UP</text><text x="500" y="160" text-anchor="start" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="normal">keep splitting to nano:</text><text x="500" y="180" text-anchor="start" font-size="10.5" fill="#6b2a2a" font-weight="normal" font-style="normal">huge reaction area</text><text x="350" y="235" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">High surface area : volume -&gt; more surface atoms -&gt; more reactive -&gt; catalysis, sensors, drugs, nano-urea</text><text x="350" y="262" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Second reason: quantum effects (electrons behave differently; quantum dots change colour with size)</text></svg><figcaption>Fig. 8 - Cube-splitting analogy for surface area</figcaption></figure>
+</section>
+
+<section id="nano-agri">
+  <h2>Applications in agriculture <span class="timestamp">2:20:35 – 3:00:04</span></h2>
+  <ul>
+    <li>The application section is the main exam area. The first sector is <strong>agriculture</strong>; in the exam a question would be on a specific sector. Eight–nine points are taught; five to six are enough for a 15-marker.</li>
+  </ul>
+  <h3>1. Nano-fertilisers <span class="timestamp">2:21:39 – 2:30:15</span></h3>
+  <ul>
+    <li><strong>Examples:</strong> <strong>nano-urea</strong>; <strong>nano-DAP</strong> (applied in small quantity as droplets). <strong>Effects:</strong> improved <strong>absorption</strong>; improved <strong>nutrient-use efficiency</strong>; <strong>reduced losses</strong> via <strong>leaching</strong>, <strong>volatilisation</strong> and <strong>fixation</strong>.</li>
+    <li><strong>Final effect:</strong> <strong>reduced input cost</strong>; <strong>reduced environmental damage</strong> — <strong>soil pollution</strong> and <strong>water pollution</strong> — leading to <strong>sustainable, climate-resilient agriculture</strong>.</li>
+    <li><strong>Climate link:</strong> emissions from agriculture are primarily <strong>methane</strong> (ruminants, animal husbandry, rice cultivation — anaerobic digestion) and nitrogenous compounds in fertilisers also release <strong>NO<sub>x</sub></strong> (to be studied in Environment).</li>
+    <li><strong>Diagram:</strong> a field with crops → <em>application of urea</em> → arrow up = volatilisation; arrow down = leaching into ground water + soil penetration → soil pollution and water pollution; box it: <strong>"Excessive urea usage and unsustainable agriculture"</strong> (shade with a pencil — colours are not allowed). Lecturer: "first point — replace the fertiliser with a nano compound and you start sustainable, climate-resilient agriculture".</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="200" y="6" width="300" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">NANO-FERTILISER LOGIC (nano-urea, nano-DAP)</text><rect x="250" y="60" width="200" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="83.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">Field / crops: bulk urea applied</text><line x1="300" y1="100" x2="230" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="400" y1="100" x2="470" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="110" y="150" width="220" height="50" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="220.0" y="172.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">VOLATILISATION</text><text x="220.0" y="185.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">(lost to air; NOx)</text><rect x="370" y="150" width="220" height="50" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="480.0" y="172.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">LEACHING into ground water</text><text x="480.0" y="185.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">+ soil penetration</text><rect x="160" y="220" width="380" height="38" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="242.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Soil + water pollution = &quot;excessive urea usage and unsustainable agriculture&quot;</text><rect x="10" y="276" width="330" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="175.0" y="295.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">NANO: small droplets, large surface area</text><text x="175.0" y="308.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">-&gt; better absorption, higher use-efficiency</text><rect x="360" y="276" width="330" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="525.0" y="295.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">fewer losses -&gt; lower input cost,</text><text x="525.0" y="308.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">less pollution -&gt; climate-resilient agriculture</text></svg><figcaption>Fig. 9 - Why nano-fertilisers help</figcaption></figure>
+  <h3>2. Slow-release micronutrient formulations <span class="timestamp">2:30:32 – 2:38:41</span></h3>
+  <ul>
+    <li><strong>Logic:</strong> your body needs micronutrients (zinc, magnesium); soil also needs <strong>macro</strong> and <strong>micro</strong> nutrients. Macro inputs (urea, sulphur, potassium compounds) are overused and wasted; the <strong>N:P:K ratio</strong> (ideal about 4:2:1) has been badly distorted. Many small micronutrients must reach the soil.</li>
+    <li><strong>Method:</strong> <strong>encapsulate / cover the nutrient with a nano substance</strong> so it is released <strong>slowly and timely</strong> in the soil medium, ensuring better absorption over a long period — like <strong>drip irrigation vs regular irrigation</strong>.</li>
+    <li><strong>Write:</strong> <em>nutrients attached to porous and nano-composite carriers, which leads to gradual release; examples — zinc, iron, sulphur.</em> In bracket: <em>in the light of increasing micronutrient deficiency because of increasing use of urea-based fertilisers and unsustainable monoculture practices.</em></li>
+    <li><strong>Side-facts (imports):</strong> <strong>phosphate</strong> — largest producer China, largest reserves Morocco; India imports phosphate from Morocco, which is useful as it avoids dependence on the Strait of Hormuz. <strong>Potash</strong> is (almost) fully imported (the lecturer says 100%, then 80–85% — verify). Morocco: the Atlas mountains; a Tata-linked defence-manufacturing facility is reported there. <strong>North-African Mediterranean countries — remember: Morocco, Algeria, Tunisia, Libya, Egypt (M-A-T-L-E).</strong></li>
+  </ul>
+  <h3>3. Seed nano-priming <span class="timestamp">2:38:41 – 2:40:33</span></h3>
+  <ul>
+    <li><strong>Seeds exposed to nano-particle concentration</strong> to <strong>accelerate water uptake, germination, antioxidant activity</strong> and <strong>stress tolerance</strong>. A tunable layer around the seed can decide how much environment (soil, water) interacts — if water is excess, absorption can be reduced; "subject to your needs".</li>
+  </ul>
+  <h3>4. Nano-fungicides and nano-herbicides <span class="timestamp">2:40:33 – 2:41:45</span></h3>
+  <ul>
+    <li>Leading to <strong>improved dispersion</strong>, <strong>better absorption</strong>, <strong>controlled release</strong>, and <strong>reduced usage and reduced cost</strong> (nano-pesticides along the same lines).</li>
+  </ul>
+  <h3>5. Pheromones and para-pheromones for insects <span class="timestamp">2:41:45 – 2:45:34</span></h3>
+  <ul>
+    <li>Role in agriculture and <strong>agro-forestry systems</strong>. Several species help <strong>pollination</strong> — last year's Prelims asked about the <strong>fig tree and the wasp</strong> (nectar attracts the wasp; insects pollinate seeds).</li>
+    <li>To attract insects, a <strong>careful, controlled release of pheromones</strong> is needed — done with <strong>nano-formulations</strong> (a nano-perfume analogue: continuous slow release versus overuse of deodorant, which wastes money and makes the other person block their nose).</li>
+    <li><strong>Write:</strong> <em>nano-porous carriers release insect attractants slowly, which extends trap life and reduces the need for frequent lure replacement.</em></li>
+  </ul>
+  <h3>6. Precision agriculture <span class="timestamp">2:45:34 – 2:48:28</span></h3>
+  <ul>
+    <li>Every agri-system needs water, fertiliser, insecticide and fungicide at the right time; with a calibrated <strong>nano-sensor</strong> a slight change in need can be detected and the exact input supplied.</li>
+    <li><strong>Write:</strong> <em>such nano-sensors can detect very low amounts of soil nutrients and moisture, and thereby could enable need-based input application — and thereby precision agriculture.</em></li>
+  </ul>
+  <h3>7. Soil and water remediation <span class="timestamp">2:48:28 – 2:50:35</span></h3>
+  <ul>
+    <li>If soil or village water has been polluted by excessive bulk fertiliser, <strong>remediation</strong> can use <strong>nano-adsorbents and photocatalysts</strong> that <strong>immobilise heavy metals</strong> (e.g. <strong>arsenic</strong>) and <strong>break down pesticide residues</strong> — because the extremely small size increases the surface area, a tiny amount reacts with a heavy metal or a pesticide and neutralises it.</li>
+  </ul>
+  <h3>8. Post-harvest management <span class="timestamp">2:50:35 – 2:54:41</span></h3>
+  <ul>
+    <li><strong>Can be utilised to improve mechanical strength, oxygen and moisture barriers, increasing the shelf life of such farm produce.</strong></li>
+    <li>Principle: just as cold storage keeps food from air and oxygen, a <strong>coating layer</strong> on the fruit works like a phone screen-guard (and like ceramic coating). The layer must be <strong>edible and biodegradable</strong> — not a plastic wax (and not a heavy metal). Examples: <strong>nano-composites and nano-cellulose</strong> made from edible material such as <strong>cotton</strong>.</li>
+  </ul>
+  <h3>9. Nano-biologicals and crop improvement <span class="timestamp">2:54:41 – 2:58:03</span></h3>
+  <ul>
+    <li>Use <strong>nano-fibres and polymers to protect and deliver beneficial micro-organisms, RNA, proteins and gene-editing components across plant barriers</strong>. Example: coat a beneficial bacterium such as <em>Methylobacterium</em> (or foreign DNA/RNA) with a nano-fibre layer so that, once applied to the soil or plant, the layer protects it from external conditions and mediates interaction with the environment in the way its designer wants. (Genetic modification — foreign DNA must breach the plant's barriers — will be taught under biotechnology.)</li>
+  </ul>
+  <div class="gap-box"><h4>Summary of the agriculture box</h4>
+    <p>Whatever the input — fertiliser, micronutrient, fungicide, herbicide, seed, bacterium, RNA, DNA — the principle is the same: <strong>provide it in a controlled manner using a nano compound</strong>; which compound depends on the input (edible nano-cellulose for fruit packaging, nano-urea for fertiliser, and so on). Several Indian agricultural universities are succeeding in these research areas. <strong>Animal husbandry</strong> (cows, goats, buffaloes, sheep — health, medicines) needs the same applications as human health.</p>
+  </div>
+</section>
+
+<section id="nano-next">
+  <h2>What is left and schedule <span class="timestamp">3:00:04 – 3:02:41</span></h2>
+  <ul>
+    <li><strong>Still to come (7–8 more points):</strong> animal husbandry, packaging, water pollution, and the other sectors; then challenges and issues, steps taken, way forward. "Question will come straight from here."</li>
+    <li><strong>Schedule:</strong> extra classes this Saturday and Sunday (notified a day or a day-and-a-half before) to finish nano; next topic next week; <strong>Prelims classes start around December, near Christmas</strong>. The target: deliver 85–90% of the core topics promised in the brochure before then, to improve this batch's performance. Online students: no problem.</li>
+    <li>Students are invited to send answers as one PDF each; a "slide 69" is shown at the close. Good luck wishes for CAPF.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">In India's policing databases, the platform that connects all police stations and underpins the Zero FIR concept is:</div>
+    <div class="options"><div class="option">A. NATGRID</div><div class="option correct">B. CCTNS (Crime and Criminal Tracking Network &amp; Systems)</div><div class="option">C. NCRP</div><div class="option">D. Sanchar Saathi</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> NATGRID is an intelligence database; NCRP is the citizen reporting portal.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Which of the following is NOT one of the AI-specific attack modes in the CERT-In paper as described in the class?</div>
+    <div class="options"><div class="option">A. Prompt injection</div><div class="option">B. Training-data poisoning</div><div class="option correct">C. Quantum key distribution</div><div class="option">D. Model manipulation / theft</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Quantum key distribution is a defensive technology, not an attack mode.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">A nano-material is defined, for UPSC purposes, as matter understood and controlled at roughly:</div>
+    <div class="options"><div class="option">A. 1–100 micrometres</div><div class="option correct">B. 1–100 nanometres</div><div class="option">C. 1–100 millimetres</div><div class="option">D. 1–1000 picometres</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> 1 nm = 10<sup>−9</sup> m.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Nano-materials show different properties from bulk mainly because of:</div>
+    <div class="options"><div class="option">A. Lower density and low cost</div><div class="option correct">B. A high surface-area-to-volume ratio and quantum effects</div><div class="option">C. Higher temperature of formation only</div><div class="option">D. Radioactivity at small size</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The two reasons given in the class.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">A zero-dimensional (0D) nano-structure is one in which:</div>
+    <div class="options"><div class="option">A. No dimension is at the nano scale</div><div class="option">B. One dimension is at the nano scale</div><div class="option correct">C. All three dimensions are at the nano scale (e.g. quantum dots, fullerene)</div><div class="option">D. Thickness only is at the nano scale</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> 1D has two nano dimensions; 2D (graphene) has nano thickness only.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>APK</dt><dd>Android Package Kit — installable Android application file.</dd></div>
+    <div class="glossary-term"><dt>CCTNS</dt><dd>Crime and Criminal Tracking Network &amp; Systems — online network of all police stations.</dd></div>
+    <div class="glossary-term"><dt>Prompt injection</dt><dd>Crafted prompts that bypass an AI model's guard-rails.</dd></div>
+    <div class="glossary-term"><dt>Training-data poisoning</dt><dd>Inserting bad data so an AI model learns wrong patterns.</dd></div>
+    <div class="glossary-term"><dt>False positive</dt><dd>An AI flags an innocent person as guilty.</dd></div>
+    <div class="glossary-term"><dt>Nanotechnology</dt><dd>Understanding, manipulation and control of matter at 1–100 nm.</dd></div>
+    <div class="glossary-term"><dt>Fullerene</dt><dd>Spherical cage of carbon atoms (C60).</dd></div>
+    <div class="glossary-term"><dt>Graphene</dt><dd>A single sheet of carbon atoms in a hexagonal lattice.</dd></div>
+    <div class="glossary-term"><dt>Quantum dot</dt><dd>0D nano crystal that emits different colours by size.</dd></div>
+    <div class="glossary-term"><dt>Nano-priming</dt><dd>Treating seeds with nano-particles to improve germination and stress tolerance.</dd></div>
+    <div class="glossary-term"><dt>Photocatalyst</dt><dd>Material that speeds up a reaction under light; used for breaking down pollutants.</dd></div>
+    <div class="glossary-term"><dt>Pheromone</dt><dd>Chemical signal released by an organism; used as insect attractant.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Take a blank A4 after the class and reproduce the topic; do it for every topic in the optional and GS.</li>
+    <li>Do not be insecure if you do not understand all of nano today; write and memorise; the next stage is understanding at home, then answer-writing practice (not yet — two more classes first).</li>
+    <li>Watch the free Quantum lecture right after nano; the semiconductor and critical-minerals lectures as well.</li>
+    <li>Keep notes in a structure; the same four-part frame fits every S&amp;T topic.</li>
+    <li>Don't rely on summaries (AI-generated or video notes) — "the brain needs time to absorb"; writing and re-writing is how it sticks.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Scanning tunnelling microscope "1980" and fullerene "1986" (commonly cited dates differ slightly); Taniguchi 1974; carbon-nanotube discovery date not stated.</li>
+      <li>Gold colour at "100 nm = pink" and "300 nm = ruby red" — the quoted values are garbled; the principle is colour change with size.</li>
+      <li>Quantum-dot Nobel "two–three years ago" (read as Chemistry 2023); the lecturer's attribution to Richard Feynman; "Enrico Fermi" remark garbled; chip nodes (4 nm best, 1 nm by 2030, India's 28 nm fab).</li>
+      <li>Nano-urea / NPK ratio figures (ideal 4:2:1; current ratio garbled); potash import 100% vs 80–85%; phosphate producers and reserves; Tata defence facility in Morocco.</li>
+      <li>West-Asia warfare illustrations: strike on a leader in Iran, a strike on a girls' school with 150–170 deaths blamed on outdated data, "Maven" and its link to Palantir (the lecturer said the CEO is Indian — likely incorrect), the Fakhrizadeh killing's AI role.</li>
+      <li>Central direction barring ChatGPT/Claude use in Kartavya Bhavan; the 2025 High Court judge citing a non-existent case; the IndiaAI Mission year; "5.6" model and its three divisions.</li>
+      <li>National Cyber Forensic Laboratory (Investigation), New Delhi; NATGRID's contents; Zero FIR under BNSS.</li>
+      <li>Hindi–English ASR errors throughout; the 2025 UPSC textile question reference; "last year's 15-marker" on nano in agriculture (year not certain); Nano policy initiative year (~2001).</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-15_class05-cyber-security-part3/notes.html">Class 5</a>. Static: <a href="../static/nanotechnology-static.html">Nanotechnology</a> · <a href="../static/cyber-steps-static.html">Steps Taken &amp; Legal Framework</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

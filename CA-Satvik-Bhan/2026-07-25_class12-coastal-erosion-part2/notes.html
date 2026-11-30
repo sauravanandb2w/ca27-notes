@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 12: Coastal Erosion Part 2</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 12 — Coastal Erosion Part 2: Steps Taken, Gaps and Way Forward (Satvik Bhan · 25-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "12 Coastal Erosion + EQ (Part 2) (25-07-2026)", ~1h, Hindi–English mix</span> &middot;
+    <span>Completes the coastal-erosion answer started in Class 11</span> &middot;
+    <span>Track: UPSC GS-1 / GS-3 Disaster Management</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>The second half of the coastal-erosion answer: <strong>steps taken by the Government of India</strong> (coastal mapping by NCCR, multi-hazard mapping by INCOIS, CRZ 2019, the draft NDMA policy on river and coastal erosion, Finance Commission funds, MISHTI mangrove scheme, SHORE project, state-led soft/hard methods and <strong>managed retreat</strong>), a reusable <strong>gaps/challenges template</strong>, and the <strong>way forward</strong> (hybrid approach, shoreline management plans, international best practice, <strong>bio-engineering with microbes</strong>, regulate sand mining, restore the river regime, enforce CRZ 2019). It also adds a note on disaster diplomacy. <em>No earthquake content in this video (it stops at ~1h).</em></p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#plan">Class plan and study advice</a></li>
+    <li><a href="#frame">How to frame steps taken</a></li>
+    <li><a href="#steps">Steps taken by the Government of India</a></li>
+    <li><a href="#mitig">Mitigation schemes and state-led methods</a></li>
+    <li><a href="#gaps">Gaps and challenges template</a></li>
+    <li><a href="#wf">Way forward</a></li>
+    <li><a href="#bio">Bio-engineering and soil science</a></li>
+    <li><a href="#other">Other suggestions</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Steps — how to organise:</strong> (1) <strong>vulnerability mapping</strong> (institutions), (2) specific <strong>agency / policy / law</strong>, (3) <strong>schemes</strong>, central action, state best practice, (4) <strong>awareness</strong> last, plus (5) <strong>bilateral and multilateral cooperation</strong> examples. Disaster guidelines issued by <strong>NDMA</strong> (under the Ministry of Home Affairs) are the "way forward" of a disaster.</li>
+    <li><strong>Mapping:</strong> <strong>NCCR</strong> (MoES) has prepared about <strong>526 shoreline maps and 69 district maps</strong> for <strong>9 states + 2 UTs</strong> to identify vulnerable areas (numbers are for feel; do not memorise). <strong>INCOIS</strong> (Hyderabad; Indian National Centre for Ocean Information Services) has a <strong>multi-hazard vulnerability map</strong> using extreme water levels, shoreline change, sea-level rise and terrain data; it also hosts the <strong>Tsunami Early Warning Centre</strong> (international collaboration; tsunami taught on Wednesday).</li>
+    <li><strong>Law:</strong> <strong>CRZ 2019</strong> under the <strong>Environment (Protection) Act, 1986</strong> (MoEF&amp;CC) — provides <strong>No Development Zones (NDZ)</strong>, requires <strong>Coastal Zone Management Plans (CZMP)</strong> and <strong>shoreline management</strong>. Zone categories (CRZ-I, II, III…) are low-probability for the exam. <strong>EPA 1986</strong> is a Prelims favourite (which rules/notifications are under it).</li>
+    <li><strong>Policy:</strong> <strong>National Policy for Mitigation and Rehabilitation of People Affected by River Erosion and Coastal Erosion</strong> — the first such policy, drafted by <strong>NDMA</strong>.</li>
+    <li><strong>Funds:</strong> <strong>15th Finance Commission (2021–26)</strong> recommended money under <strong>NDMF</strong> and <strong>NDRF</strong> for <strong>resettlement of people affected by coastal erosion</strong>; the <strong>16th Finance Commission</strong> report (31 Jan 2026) was tabled in Parliament. The Finance Commission balances federalism and approves grants to states.</li>
+    <li><strong>Schemes:</strong> <strong>MISHTI</strong> (mangrove restoration; ~<strong>540 km²</strong> — about 10% of ~4,500–5,000 km² of Indian mangroves; all 9 coastal states and 4 UTs); <strong>SHORE project</strong> (Tamil Nadu and Karnataka; <strong>World Bank-approved</strong>; supports coastal communities, conserves ecosystems, reduces plastic pollution, creates jobs). You only need the names.</li>
+    <li><strong>State-led:</strong> hard + soft engineering. Soft = <strong>beach nourishment</strong> (pump sand to the beach) and <strong>managed retreat</strong> (planned relocation of society, industry, roads and buildings away from the shore, slowly, with local bodies; adaptation in the long term, not instant sea-wall relief).</li>
+    <li><strong>Gaps template (7):</strong> institutional, policy, federal, technological, finance, geopolitical, and community awareness — fit these heads to <em>any</em> disaster.</li>
+    <li><strong>Way forward:</strong> a <strong>hybrid approach</strong> of hard + soft engineering (mangroves, dunes, vegetation cover; move away from hard structures; install only after <strong>scientific assessment</strong>); <strong>shoreline management plans</strong> based on erosion rate, <strong>geomorphology</strong>, <strong>population density</strong>, <strong>infrastructure risk</strong>; follow <strong>international best practice</strong> (China: <strong>permeable structures</strong> along with restoring wetlands); <strong>bio-engineering</strong> (microbes <strong>S. pasteurii</strong> → <strong>bio-mediated calcite</strong>); <strong>regulate sand mining</strong>; <strong>restore river regime</strong> for optimum sediment load; <strong>enforce CRZ 2019</strong> and keep <strong>50 m</strong> room for the sea (beach stability).</li>
+  </ul></div>
+</section>
+
+<section id="plan">
+  <h2>Class plan and study advice <span class="timestamp">0:01 – 6:05</span></h2>
+  <ul>
+    <li><strong>Next classes (as announced):</strong> framework lecture on disaster management is separate; <strong>tsunami and GLOF on Wednesday</strong>; a <strong>Monday Mains current-affairs class</strong> for the 2026 batch; 2027 batch students may attend offline (restriction only for online students). The 2027 batch should go "full gas" until November/December.</li>
+    <li><strong>Planning:</strong> after December expect 3–4 classes with map work on Saturday/Sunday; finish the core topics promised before Christmas; set your own target and homework by <strong>25 December</strong>; start <strong>environment</strong> in December, with the <strong>budget</strong> lecture in between.</li>
+    <li><strong>Advice:</strong> read 10–12 hours a day until then; park Ethics and Paper 1 for now; give the <strong>optional</strong> 6–7 hours a day for four months; revise side by side (1–2 hours); PYQs are discussed after the class. Disaster questions asked in tests that are not from this structure are irrelevant — do not get stuck.</li>
+    <li><strong>Recap of the disaster structure:</strong> definition → vulnerable areas → causes → impacts → steps by the Government of India (NDMA guidelines for some disasters) → way forward.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">STEPS TAKEN - order of points</text><rect x="4" y="60" width="132" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="70.0" y="99.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">1 MAPPING</text><text x="70.0" y="111.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">NCCR, INCOIS</text><line x1="136" y1="102" x2="143" y2="102" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="143" y="60" width="132" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="92.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2 LAW / AGENCY</text><text x="209.0" y="105.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">/ POLICY</text><text x="209.0" y="117.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">CRZ 2019, NDMA</text><line x1="275" y1="102" x2="282" y2="102" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="282" y="60" width="132" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="348.0" y="92.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 SCHEMES</text><text x="348.0" y="105.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">central + state</text><text x="348.0" y="117.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MISHTI, SHORE</text><line x1="414" y1="102" x2="421" y2="102" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="421" y="60" width="132" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="487.0" y="99.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4 AWARENESS</text><text x="487.0" y="111.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(last)</text><line x1="553" y1="102" x2="560" y2="102" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="560" y="60" width="132" height="84" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="626.0" y="92.825" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">5 INTERNATIONAL</text><text x="626.0" y="105.325" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">cooperation</text><text x="626.0" y="117.825" text-anchor="middle" font-size="9.5" fill="#ffffff" font-weight="bold">Operation Brahma</text><text x="350" y="180" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">NDMA guidelines for a disaster = the way forward of that disaster</text><text x="350" y="206" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Disaster = window of opportunity, not a tool of diplomacy</text><text x="350" y="232" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">India: first responder in the Indian Ocean region</text></svg><figcaption>Fig. 1 - Order of points for steps taken</figcaption></figure>
+</section>
+
+<section id="frame">
+  <h2>How to frame steps taken <span class="timestamp">6:05 – 9:22</span></h2>
+  <ul>
+    <li><strong>What NDMA is:</strong> the <strong>National Disaster Management Authority</strong> under the <strong>Ministry of Home Affairs</strong>; for some disasters it has issued <strong>guidelines</strong>, which are nothing but the way forward of that disaster. If you know the way forward you can derive the guidelines.</li>
+    <li><strong>Order of points in "steps":</strong> <strong>(1) vulnerability mapping</strong> (names of institutions) → <strong>(2) specific agency, policy or law</strong> → <strong>(3) scheme, application, a central action, a state best practice</strong> → <strong>(4) awareness generation</strong> last → plus <strong>bilateral and multilateral cooperation</strong> examples (coastal erosion is an international issue).</li>
+    <li><strong>Disaster diplomacy:</strong> India helped Myanmar after the earthquake (<strong>Operation Brahma, March 2025</strong>) and Turkey (the lecturer notes people still welcome the help). A disaster is a window of opportunity to improve a relationship; it is <em>not</em> a tool of diplomacy, but India projects itself as the <strong>first responder in the Indian Ocean region</strong>. Prelims may ask about such operations.</li>
+    <li><strong>Challenges inside steps:</strong> challenges of disaster management are common to all disasters (framework lecture). Some disasters have specific nuances — e.g. a <strong>tsunami</strong> cannot be handled by India alone (data sharing with Japan, Indonesia and Indo-Pacific nations; NCERT stresses this). So write a short <strong>gap</strong> line under the steps in case "gaps in India's coastal-erosion preparedness" is asked.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Steps taken by the Government of India <span class="timestamp">9:22 – 26:21</span></h2>
+  <h3>1. Coastal mapping (NCCR) <span class="timestamp">12:57 – 14:18</span></h3>
+  <ul>
+    <li>Underline <strong>coastal mapping</strong>, undertaken by <strong>NCCR</strong> (under the Ministry of Earth Sciences): it has prepared ~<strong>526 shoreline maps</strong> and <strong>69 district maps</strong> for <strong>9 states + 2 UTs</strong> for <strong>vulnerable-area identification</strong> (feel numbers only).</li>
+  </ul>
+  <h3>2. Multi-hazard vulnerability mapping (INCOIS) <span class="timestamp">14:18 – 19:51</span></h3>
+  <ul>
+    <li>In the light of climate change, a hazard is <strong>no longer singular</strong>: excessive rain or cloudburst → liquefaction → landslide → downstream floods. Hence <strong>multi-hazard vulnerability mapping</strong>.</li>
+    <li>Prepared by <strong>INCOIS</strong> (Indian National Centre for Ocean Information Services, Hyderabad, under MoES), using <strong>extreme water levels, shoreline change, sea-level rise and terrain data</strong> to identify areas vulnerable to <strong>tsunami and storm surge</strong>.</li>
+    <li><strong>Logic:</strong> for an area to erode there must be a natural source of power — a tsunami reaching 40 m from the beach, or a cyclone (100% erosion of the shoreline). If INCOIS has mapped storm surge and tsunami, that is automatically vulnerable-area mapping for coastal erosion.</li>
+    <li>INCOIS also hosts the <strong>Tsunami Early Warning Centre</strong> (international collaboration is why tsunami is studied separately). The Ministry of Earth Sciences is headed by a <strong>Minister of State (independent charge)</strong>; the lecturer's aside on the Secretary's retirement is not an exam point.</li>
+  </ul>
+  <h3>3. Law: CRZ 2019 <span class="timestamp">19:52 – 22:20</span></h3>
+  <ul>
+    <li>The biggest problem is development in coastal areas; to <strong>regulate development</strong> India has the <strong>Coastal Regulation Zone (CRZ) rules</strong>, issued under the <strong>Environment (Protection) Act, 1986</strong> by the Ministry of Environment, Forest and Climate Change. The lecturer notes the "CRZ 2000" in his speech, and then writes <strong>CRZ 2019</strong> (see verify).</li>
+    <li><strong>CRZ 2019 provides for:</strong> <strong>NDZ (No Development Zone)</strong> and requires <strong>CZMP (Coastal Zone Management Plan)</strong> and <strong>shoreline management</strong> (plans).</li>
+    <li>EPA 1986 is a "hot favourite" Prelims theme (rules/notifications issued under it). <strong>Zone categories</strong> (CRZ-I, IB, II, III) are in the material but the lecturer judges the chance of a question as near nil and does not teach them.</li>
+  </ul>
+  <h3>4. Policy: draft NDMA policy <span class="timestamp">22:20 – 23:46</span></h3>
+  <ul>
+    <li><strong>National Policy for Mitigation and Rehabilitation of People Affected by River Erosion and Coastal Erosion</strong> — the <strong>first policy</strong> for coastal erosion, drafted by the <strong>National Disaster Management Authority</strong>.</li>
+  </ul>
+  <h3>5. Fiscal assistance to states <span class="timestamp">23:46 – 26:21</span></h3>
+  <ul>
+    <li>For resettlement you need money. The <strong>15th Finance Commission (2021–26)</strong> recommended funds under the <strong>National Disaster Management Fund (NDMF)</strong> and <strong>National Disaster Relief Fund (NDRF)</strong> for <strong>resettlement of people affected by coastal erosion</strong>.</li>
+    <li>The <strong>16th Finance Commission</strong> submitted its report on <strong>31 January 2026</strong> and it was tabled in Parliament. The Finance Commission appears in Prelims and Mains (a near-fixed question every year; Prelims 2026 had none); it balances federalism and its grants to states for disaster mitigation make it important to GS.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">GOVERNMENT OF INDIA - KEY STEPS</text><rect x="4" y="56" width="340" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="174.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">MAPPING</text><text x="174.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">NCCR (MoES): ~526 shoreline</text><text x="174.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">+ 69 district maps; 9 states</text><text x="174.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">+ 2 UTs</text><line x1="350" y1="40" x2="174" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="56" width="340" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="522.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">MULTI-HAZARD MAP</text><text x="522.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">INCOIS, Hyderabad: water levels,</text><text x="522.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">shoreline change, sea-level</text><text x="522.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">rise, terrain; tsunami centre</text><line x1="350" y1="40" x2="522" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="154" width="340" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="174.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">LAW: CRZ 2019</text><text x="174.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">under EPA 1986 (MoEF&amp;CC)</text><text x="174.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">No Development Zone, CZMP,</text><text x="174.0" y="220.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">shoreline management</text><line x1="350" y1="40" x2="174" y2="154" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="154" width="340" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="522.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">POLICY</text><text x="522.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">NDMA draft: mitigation and</text><text x="522.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">rehabilitation of people hit</text><text x="522.0" y="220.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">by river + coastal erosion</text><line x1="350" y1="40" x2="522" y2="154" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="252" width="340" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="174.0" y="280.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">FUNDS</text><text x="174.0" y="293.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">15th Finance Commission 2021-26:</text><text x="174.0" y="305.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NDMF + NDRF for resettlement</text><text x="174.0" y="318.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">16th FC report 31 Jan 2026</text><line x1="350" y1="40" x2="174" y2="252" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="252" width="340" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="522.0" y="280.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">SCHEMES</text><text x="522.0" y="293.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MISHTI mangroves ~540 sq km</text><text x="522.0" y="305.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">SHORE (TN, Karnataka)</text><text x="522.0" y="318.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">World Bank</text><line x1="350" y1="40" x2="522" y2="252" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/></svg><figcaption>Fig. 2 - Steps taken by the Government of India</figcaption></figure>
+</section>
+
+<section id="mitig">
+  <h2>Mitigation schemes and state-led methods <span class="timestamp">26:21 – 34:18</span></h2>
+  <h3>Central schemes <span class="timestamp">26:21 – 30:35</span></h3>
+  <ul>
+    <li><strong>Why list schemes:</strong> coastal erosion is not a headline-grabbing disaster like a flood or drought, but it is a reality; the Government of India and PIB talk about it so it can be prevented.</li>
+    <li><strong>MISHTI</strong> (spoken "Misti"): a <strong>mangrove restoration</strong> scheme to restore about <strong>540 km²</strong>. India's total mangrove area is roughly 4,500–5,000 km², so about <strong>10%</strong>; all coastal states and UTs have mangroves and will undergo restoration (nine states and the four UTs along the coast). Facts are for Prelims feel.</li>
+    <li><strong>SHORE project</strong> (listed after MISHTI): for <strong>Tamil Nadu and Karnataka</strong>; <strong>World Bank-approved</strong> (the World Bank will give the money) to <strong>support coastal communities, conserve ecosystems, reduce plastic pollution and create jobs</strong>.</li>
+    <li>"You need not memorise the schemes for Prelims" — know the <strong>name of SHORE</strong> to answer if asked; this is what the government says in official records.</li>
+  </ul>
+  <h3>State-led initiatives <span class="timestamp">30:43 – 34:18</span></h3>
+  <ul>
+    <li>States engage in <strong>hard and soft engineering</strong>. Hard is familiar (sea walls, groynes). <strong>Soft:</strong></li>
+    <li><strong>Beach nourishment:</strong> bring devices and pump sand onto the beach to add extra volume; a lost area of land can be reclaimed by adding sand externally.</li>
+    <li><strong>Managed retreat:</strong> no hard-engineering technique; through a proper <strong>coastal management plan</strong> ensure a <strong>planned relocation</strong> of societies away from the coast, so that it does not become a sudden displacement ("you cannot throw a community 100 km away from the beach"). Done by the <strong>state government in coordination with local bodies</strong>; take people (and industry, roads, buildings) away slowly, watching how fast the beach erodes and the sea level rises. It is an <strong>adaptation</strong> solution for the long term: <em>instead of spending money on groynes and sea walls for immediate relief, go for an integrated long-term development of the coastline.</em></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">MITIGATION: CENTRAL SCHEMES AND STATE METHODS</text><rect x="8" y="60" width="330" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="84.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">MISHTI</text><text x="173.0" y="97.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">restore ~540 sq km mangroves</text><text x="173.0" y="110.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">(~10% of 4,500-5,000 sq km)</text><text x="173.0" y="123.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">all coastal states and UTs</text><rect x="362" y="60" width="330" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="527.0" y="84.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">SHORE PROJECT</text><text x="527.0" y="97.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Tamil Nadu + Karnataka</text><text x="527.0" y="110.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">World Bank approved: communities,</text><text x="527.0" y="123.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">ecosystems, plastic, jobs</text><rect x="8" y="160" width="330" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="184.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">SOFT ENGINEERING 1</text><text x="173.0" y="197.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">BEACH NOURISHMENT</text><text x="173.0" y="210.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">pump extra sand onto the beach</text><text x="173.0" y="223.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">reclaim lost area</text><rect x="362" y="160" width="330" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="184.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">SOFT ENGINEERING 2</text><text x="527.0" y="197.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">MANAGED RETREAT</text><text x="527.0" y="210.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">planned relocation away from shore</text><text x="527.0" y="223.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">state + local bodies; slow</text><text x="350" y="268" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Retreat = long-term adaptation, not instant sea-wall relief</text><text x="350" y="290" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Learn names only: MISHTI, SHORE</text></svg><figcaption>Fig. 3 - Schemes and soft methods</figcaption></figure>
+</section>
+
+<section id="gaps">
+  <h2>Gaps and challenges template <span class="timestamp">10:06 – 12:57</span></h2>
+  <ul>
+    <li>If "gaps in India's coastal-erosion preparedness" is asked, use the <strong>common template</strong> for challenges of disaster management (to be discussed in the framework lecture; applicable to every disaster):</li>
+    <li><strong>1 Institutional</strong> · <strong>2 Policy-related</strong> · <strong>3 Federal</strong> · <strong>4 Technological</strong> · <strong>5 Finance-related</strong> · <strong>6 Geopolitical</strong> · <strong>7 Community awareness-building</strong>.</li>
+    <li>"These five–six heads can be fitted to every disaster; the template is decided." Specific nuances (e.g. tsunami needs Indo-Pacific cooperation) are added under the head that fits.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">GAPS / CHALLENGES - 7-HEAD TEMPLATE (any disaster)</text><rect x="4" y="60" width="166" height="66" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="87.0" y="96.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">1 INSTITUTIONAL</text><line x1="350" y1="40" x2="87" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="60" width="166" height="66" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="261.0" y="96.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">2 POLICY</text><line x1="350" y1="40" x2="261" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="166" height="66" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="435.0" y="96.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">3 FEDERAL</text><line x1="350" y1="40" x2="435" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="60" width="166" height="66" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="609.0" y="96.675" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">4 TECHNOLOGICAL</text><line x1="350" y1="40" x2="609" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="140" width="166" height="66" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="87.0" y="176.675" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">5 FINANCE</text><line x1="350" y1="40" x2="87" y2="140" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="140" width="166" height="66" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="261.0" y="176.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">6 GEOPOLITICAL</text><line x1="350" y1="40" x2="261" y2="140" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="140" width="166" height="66" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="435.0" y="169.925" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">7 COMMUNITY</text><text x="435.0" y="183.425" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">AWARENESS</text><line x1="350" y1="40" x2="435" y2="140" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="240" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Example nuance: tsunami cannot be handled by India alone (data sharing)</text><text x="350" y="266" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Write under steps in case gaps in preparedness are asked</text></svg><figcaption>Fig. 4 - Seven gap heads</figcaption></figure>
+</section>
+
+<section id="wf">
+  <h2>Way forward <span class="timestamp">34:29 – 42:14</span></h2>
+  <p><em>"Suggest your steps." If you cannot recall, reverse the problems. Structure given on the board:</em></p>
+  <ol>
+    <li><strong>Prevention of coastal erosion requires a hybrid approach of hard and soft engineering methods.</strong> Example: <strong>development of mangroves</strong>, <strong>dunes</strong> and <strong>vegetation cover</strong>; <strong>try to move away from hard structures</strong> and <strong>install them only after scientific assessment</strong>.</li>
+    <li><strong>Prepare and implement shoreline management plans</strong> based on parameters: <strong>erosion rate</strong>, <strong>geomorphology</strong>, <strong>population density</strong> and <strong>infrastructure risk</strong>.
+      <ul>
+        <li><strong>How geomorphology decides strategy:</strong> factors such as <strong>submergence and emergence</strong> of coasts and tectonic movements affect the probability of erosion; <strong>emergence/submergence</strong> links to delta formation and excess deposition of sediments.</li>
+        <li><strong>Beach composition:</strong> rocky, sandy or intermediate beaches. A <strong>rocky beach</strong> has a lower chance of erosion than a <strong>sandy beach</strong>; not every beach in India is sandy.</li>
+        <li>Every state plans by its own shore, beach and population density: <strong>Bengal's plan differs from Andhra's; Kerala's from Odisha's.</strong></li>
+      </ul></li>
+    <li><strong>Follow international best practices</strong> (from an article in <em>The Hindu</em>): <strong>China</strong> has most of its population on the east coast; in <strong>Shanghai</strong> and <strong>Ningbo</strong> they installed <strong>permeable (water-passing) structures</strong> — the geo-textile-tube concept — <strong>along with restoring wetlands</strong>. Hard structures are unsuitable because they stop water permeating, creating an erratic cycle of deposition and erosion; a <strong>permeable structure</strong> lets water pass and releases the pressure, so the water's kinetic energy is <strong>dissipated</strong> and erosion–deposition concerns do not arise.</li>
+    <li><strong>Bio-engineering</strong> — use microbes to strengthen the coastal sand (see next section).</li>
+  </ol>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">WAY FORWARD - COASTAL EROSION</text><rect x="4" y="56" width="340" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="174.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">1 HYBRID APPROACH</text><text x="174.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">hard + soft: mangroves, dunes,</text><text x="174.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">vegetation; hard only after</text><text x="174.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">scientific assessment</text><line x1="350" y1="40" x2="174" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="56" width="340" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="522.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">2 SHORELINE MGMT PLANS</text><text x="522.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">erosion rate, geomorphology,</text><text x="522.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">population density, infra risk;</text><text x="522.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">state-specific</text><line x1="350" y1="40" x2="522" y2="56" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="154" width="340" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="174.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 INTERNATIONAL PRACTICE</text><text x="174.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">China: permeable structures +</text><text x="174.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">wetland restoration (dissipate</text><text x="174.0" y="220.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">wave energy)</text><line x1="350" y1="40" x2="174" y2="154" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="154" width="340" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="522.0" y="182.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">4 BIO-ENGINEERING</text><text x="522.0" y="195.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">microbes strengthen sand:</text><text x="522.0" y="207.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">S. pasteurii, bio-mediated</text><text x="522.0" y="220.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">calcite</text><line x1="350" y1="40" x2="522" y2="154" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="252" width="340" height="88" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="174.0" y="286.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">5 REGULATE SAND MINING</text><text x="174.0" y="299.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">6 RESTORE RIVER REGIME</text><text x="174.0" y="311.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">optimum sediment load</text><line x1="350" y1="40" x2="174" y2="252" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="252" width="340" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="522.0" y="286.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">7 ENFORCE CRZ 2019</text><text x="522.0" y="299.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">leave 50 m from shoreline</text><text x="522.0" y="311.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">for beach stability</text><line x1="350" y1="40" x2="522" y2="252" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="336" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">If you forget: reverse the problems</text></svg><figcaption>Fig. 5 - Way forward</figcaption></figure>
+</section>
+
+<section id="bio">
+  <h2>Bio-engineering and soil science <span class="timestamp">44:51 – 52:38</span></h2>
+  <ul>
+    <li><strong>Idea:</strong> use <strong>microbes to strengthen loose coastal sand</strong>. The best example: the bacterium <strong>Sporosarcina pasteurii</strong> (named after Pasteur, the person who invented the vaccine; written as "S. pasteurii"). It <strong>promotes bio-mediated calcite formation</strong> (CaCO<sub>3</sub>). No need to remember the name, but it can be recalled.</li>
+    <li><strong>Why sand is weak:</strong> a sand column zoomed in is a set of particles with <strong>voids</strong> between them; sand has <strong>low surface area</strong> compared with clay (clay particles are much smaller), the same <strong>surface-area : volume</strong> logic from nanotechnology. When water acts, the low strength of the sand and the voids cause <strong>structural weakness</strong> and the sand is easily carried away.</li>
+    <li><strong>What the bacteria do:</strong> they <strong>catalyse a reaction</strong> between the water and calcium in the surroundings, <strong>depositing calcite in the voids</strong> and bonding the particles — like <strong>mortar between bricks</strong>, fixing the voids and bonding the sand. The reaction that would take about <strong>100 years</strong> happens much faster with the bacteria — "like a nano-reaction organised by the bacteria".</li>
+    <li><strong>Sand clarified:</strong> <em>sand, clay, pebbles, cobbles, boulders</em> are classes of <strong>sediment size</strong>, not composition ("sand could be anything"). Water also has a <strong>solution</strong> capacity — it can chemically react with sand particles (link back to Class 11's four processes).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="30" width="200" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="108.0" y="59.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">LOOSE SAND</text><text x="108.0" y="72.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">voids between grains</text><text x="108.0" y="85.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">low strength</text><text x="108.0" y="98.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">water carries it away</text><rect x="250" y="30" width="200" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="65.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">S. PASTEURII</text><text x="350.0" y="78.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">bacteria catalyse reaction</text><text x="350.0" y="91.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">water + calcium</text><rect x="492" y="30" width="200" height="90" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="592.0" y="65.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">CALCITE (CaCO3)</text><text x="592.0" y="78.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">fills voids, binds grains</text><text x="592.0" y="91.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">like mortar between bricks</text><line x1="208" y1="75" x2="250" y2="75" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="450" y1="75" x2="492" y2="75" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="156" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Natural reaction ~100 years; bacteria make it much faster</text><text x="350" y="182" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Sand vs clay: sand = low surface area : volume (nano logic)</text><text x="350" y="208" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Sand, clay, pebbles, cobbles, boulders = size classes, not composition</text><text x="350" y="234" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Water also dissolves rock (solution) - link to Class 11</text></svg><figcaption>Fig. 6 - Bio-mediated calcite in coastal sand</figcaption></figure>
+</section>
+
+<section id="other">
+  <h2>Other suggestions <span class="timestamp">52:38 – 59:50</span></h2>
+  <p><em>These main points are what the examiner would like to see; the following are additional, quickly written.</em></p>
+  <ul>
+    <li><strong>Regulate sand mining</strong> (river and beach).</li>
+    <li><strong>Restore the river regime:</strong> rivers carry sediment from origin to mouth and deposit it at the beach — a natural interaction between river and ocean. <strong>Restoration of the river regime shall ensure optimum sediment load and supply, thereby leading to natural nourishment of the beach.</strong></li>
+    <li><strong>Why the regime breaks:</strong> <strong>climate change</strong> raises sea level (leading to erosion) and melts glaciers at the upper end, which also releases <strong>terminal moraines</strong> (rocks trapped for millions of years) and raises the sediment load — poor sediment management; <strong>dams at a phenomenal rate</strong> divert flow and reduce the river's carrying capacity, so less sediment reaches the ocean floor and the natural cycle that protects the coast is reduced.</li>
+    <li><strong>Enforce CRZ 2019</strong> and <strong>leave room for the sea shore</strong> by <strong>maintaining a 50 m distance from the shoreline</strong> to maintain <strong>beach stability</strong>.</li>
+    <li>The lecturer ends the session with these points ("I have to end it"); the framework lecture and tsunami follow.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Coastal Regulation Zone rules in India are notified under which Act?</div>
+    <div class="options"><div class="option">A. Water (Prevention and Control of Pollution) Act, 1974</div><div class="option correct">B. Environment (Protection) Act, 1986</div><div class="option">C. Wildlife (Protection) Act, 1972</div><div class="option">D. Disaster Management Act, 2005</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> CRZ rules are notified by MoEF&amp;CC under EPA 1986; CRZ 2019 provides for No Development Zones and Coastal Zone Management Plans.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Which institution, headquartered in Hyderabad, prepared the multi-hazard vulnerability mapping and hosts the Tsunami Early Warning Centre?</div>
+    <div class="options"><div class="option">A. NCCR, Chennai</div><div class="option correct">B. INCOIS</div><div class="option">C. NDMA</div><div class="option">D. National Institute of Oceanography</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> INCOIS (MoES). NCCR (Chennai, MoES) does shoreline mapping.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">"Managed retreat" as a coastal-erosion strategy refers to:</div>
+    <div class="options"><div class="option">A. Building higher sea walls</div><div class="option">B. Pumping sand onto the beach</div><div class="option correct">C. Planned, gradual relocation of people and infrastructure away from the shoreline</div><div class="option">D. Planting mangroves on the shore</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Soft, long-term adaptation by the state with local bodies; B is beach nourishment, D is a green solution.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which bacterium was cited as strengthening loose coastal sand through bio-mediated calcite formation?</div>
+    <div class="options"><div class="option">A. Rhizobium</div><div class="option correct">B. Sporosarcina pasteurii</div><div class="option">C. Azotobacter</div><div class="option">D. Lactobacillus</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> It catalyses CaCO<sub>3</sub> (calcite) deposition in the voids between sand grains.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">The mangrove-restoration scheme described in the class (about 540 km²) is:</div>
+    <div class="options"><div class="option correct">A. MISHTI</div><div class="option">B. SHORE</div><div class="option">C. Sagarmala</div><div class="option">D. MGNREGS</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> MISHTI is for mangroves; SHORE is the World Bank-assisted project for Tamil Nadu and Karnataka.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>INCOIS</dt><dd>Indian National Centre for Ocean Information Services, Hyderabad (MoES); tsunami early warning and multi-hazard maps.</dd></div>
+    <div class="glossary-term"><dt>NCCR</dt><dd>National Centre for Coastal Research (MoES); shoreline-change mapping.</dd></div>
+    <div class="glossary-term"><dt>CRZ</dt><dd>Coastal Regulation Zone, notified under EPA 1986; CRZ 2019 is the current notification.</dd></div>
+    <div class="glossary-term"><dt>NDZ</dt><dd>No Development Zone along the coast.</dd></div>
+    <div class="glossary-term"><dt>CZMP</dt><dd>Coastal Zone Management Plan.</dd></div>
+    <div class="glossary-term"><dt>NDMF / NDRF</dt><dd>National Disaster Mitigation (Management) Fund and National Disaster Response (Relief) Fund (spoken names).</dd></div>
+    <div class="glossary-term"><dt>Beach nourishment</dt><dd>Pumping extra sand onto an eroded beach.</dd></div>
+    <div class="glossary-term"><dt>Managed retreat</dt><dd>Planned relocation away from the coast over time.</dd></div>
+    <div class="glossary-term"><dt>Bio-mediated calcite</dt><dd>Calcite (CaCO<sub>3</sub>) deposited by bacteria in sand voids to bind grains.</dd></div>
+    <div class="glossary-term"><dt>River regime</dt><dd>Natural flow and sediment behaviour of a river from source to mouth.</dd></div>
+    <div class="glossary-term"><dt>Terminal moraine</dt><dd>Debris deposited at a glacier's end; released as glaciers melt.</dd></div>
+    <div class="glossary-term"><dt>Operation Brahma</dt><dd>India's relief mission to earthquake-hit Myanmar (March 2025).</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Learn the steps order: mapping → law/agency/policy → schemes → awareness → international cooperation. Keep names only (NCCR, INCOIS, CRZ 2019, MISHTI, SHORE).</li>
+    <li>Memorise the seven gap heads once; reuse for every disaster. If the way forward is forgotten, reverse the problems.</li>
+    <li>Give 10–12 hours a day until Christmas; give the optional 6–7 hours daily; leave Ethics and Paper 1 for later; revise side by side.</li>
+    <li>Read <em>The Hindu</em> and <em>Down To Earth</em> articles for international best practice and new ideas (geo-textiles, bio-engineering).</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>NCCR figures (526 shoreline maps, 69 district maps, 9 states + 2 UTs) — lecturer says "for feel only".</li>
+      <li>CRZ year: the lecturer says "CRZ 2000 regulations" and then writes CRZ 2019 (captions garbled); CRZ 2019 is the current notification (CRZ 2011 preceded it).</li>
+      <li>NDMA draft "National Policy for Mitigation and Rehabilitation of People Affected by River Erosion and Coastal Erosion" — name and status (draft vs approved).</li>
+      <li>15th Finance Commission 2021–26 recommendation (NDMF/NDRF for resettlement) and the 16th Finance Commission report dated 31 January 2026; captions spoke of "NDMF/NDRF".</li>
+      <li>MISHTI ("Misti" in captions): full name, area (~540 km²), India mangrove area (4,500–5,000 km²) and state/UT coverage ("nine states and four UTs" vs "two UTs" earlier).</li>
+      <li>SHORE project for Tamil Nadu and Karnataka (World Bank): name expansion and approval status.</li>
+      <li>INCOIS multi-hazard map inputs; Tsunami Early Warning Centre in Hyderabad.</li>
+      <li>China (Shanghai, Ningbo) permeable-structure and wetland-restoration example from <em>The Hindu</em> (caption "Jio ट्यूब" = geotube).</li>
+      <li>Bacterium "S. pasteurii" — standard name is Sporosarcina pasteurii; "100 years" for the natural reaction; "the person who invented the vaccine" (Pasteur) is a mnemonic.</li>
+      <li>Operation Brahma (Myanmar, March 2025) and the Turkey assistance remark; the aside on the MoES Secretary's retirement.</li>
+      <li>The 50 m shoreline distance (CRZ setbacks vary by zone); statement that Prelims 2026 had no Finance Commission question.</li>
+      <li>Timestamps are approximate for the second half; ASR errors and repeated caption lines throughout.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-25_class11-coastal-erosion-part1/notes.html">Class 11</a>. Static: <a href="../static/coastal-erosion-static.html">Coastal erosion</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

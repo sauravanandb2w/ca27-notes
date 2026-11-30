@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 One-Pager — Gaps, Steps Taken, Way Forward &amp; AI</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 14px 22px 26px;
+    line-height: 1.32;
+    font-size: 12.5px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { border-bottom: 2px solid #2f2f6b; padding-bottom: 6px; margin-bottom: 8px; }
+  header h1 { font-size: 1.28em; margin: 0 0 2px; color: #2f2f6b; }
+  header .tag { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; }
+  header .backlink { font-family: Arial, sans-serif; font-size: 0.8em; }
+  header .backlink a { color: #2f2f6b; }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .topic h2 {
+    font-size: 1.02em;
+    color: #2f2f6b;
+    border-left: 3px solid #2f2f6b;
+    padding-left: 8px;
+    margin: 0 0 6px;
+  }
+  .topic ul { margin: 0 0 6px; padding-left: 16px; }
+  .topic li { margin-bottom: 3px; }
+  .callout {
+    background: #eef4f0;
+    border: 1px solid #b9d6c3;
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin: 6px 0;
+    font-size: 0.94em;
+  }
+  .callout strong { color: #2f6b4f; }
+  .callout.alt {
+    background: #fdf3f3;
+    border-color: #e0bdbd;
+  }
+  .callout.alt strong { color: #8b3a3a; }
+  .visual {
+    font-family: Arial, sans-serif;
+    font-size: 0.82em;
+    background: #fff;
+    border: 1px solid #d8d2c6;
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin-top: 6px;
+  }
+  .visual .row { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin: 2px 0; }
+  .visual .box { background: #e6f1fb; border: 1px solid #2f2f6b; border-radius: 4px; padding: 2px 6px; color: #2f2f6b; font-weight: bold; }
+  .visual .arrow { color: #2f2f6b; font-weight: bold; }
+  footer {
+    margin-top: 10px;
+    border-top: 1px solid #d8d2c6;
+    padding-top: 5px;
+    color: #57606a;
+    font-family: Arial, sans-serif;
+    font-size: 0.72em;
+    text-align: center;
+  }
+  footer a { color: #2f2f6b; }
+  @media print {
+    @page { size: A4 landscape; margin: 8mm; }
+    body { padding: 0; font-size: 8.6pt; line-height: 1.22; }
+    .cols { gap: 10px; }
+    .topic { break-inside: avoid; }
+    .callout, .visual { break-inside: avoid; padding: 4px 6px; }
+    header h1 { font-size: 1.1em; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Class 5 — One-Pager: Gaps in 2013 Policy · Steps Taken · Way Forward · AI</h1>
+  <div class="tag">UPSC GS-3 Internal Security — Satvik Bhan CA, 15-07-2026 — last-minute revision sheet</div>
+  <div class="backlink">Full notes: <a href="notes.html">notes.html</a> &middot; Previous: <a href="../2026-07-09_class04-cyber-security-part2/one-pager.html">Class 4 one-pager</a></div>
+</header>
+
+<div class="cols">
+
+  <div class="topic">
+    <h2>1. Gaps in the 2013 policy</h2>
+    <ul>
+      <li><strong>Intro = merits:</strong> first-generation framework; identified threats, secure cyberspace, <strong>NCIIPC</strong>, sectoral <strong>CERTs</strong>, awareness, PPP, crime-investigation capacity. <strong>But outdated + under-operationalised.</strong></li>
+      <li><strong>Box (max 6&ndash;7):</strong> <strong>1 outdated threats</strong> (AI, Mythos-type models, deepfakes, crypto crime, quantum, 5G, DPI, IoT) &middot; <strong>2 no roadmap</strong> (advisory; no targets, review, budget) &middot; <strong>3 voluntary &rarr; compliance issue</strong> &middot; <strong>4 uneven sectoral CERTs</strong> (ports, health, telecom, BFSI, rail, smart cities, DPI, space) &middot; <strong>5 weak critical-infra integration</strong> (monitoring, OT, cyber-physical, manual fallback, data centres) &middot; <strong>6 privacy</strong> (post-<em>Puttaswamy</em> 2017; DPDP 2023).</li>
+      <li><strong>Others:</strong> state/business-centric not citizen/MSME-centric (UPI fraud, mules, scam hubs) &middot; little cyber diplomacy (frontier-model access) &middot; no independent incident review &middot; weak budget &middot; no trust-based intel sharing &middot; no federal model &middot; <strong>supply chain</strong> (telecom equipment, chips, foreign cloud, firmware, hardware, open-source libraries) &middot; 5 lakh professionals, no pipeline.</li>
+      <li><strong>Spot gaps in any policy:</strong> targets? review? budget? mandatory or voluntary? (National Co-operation Policy has targets; National Sports Policy lacks women/transgender budget.)</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>2. Steps taken</h2>
+    <ul>
+      <li><strong>Intro:</strong> reactive &rarr; <strong>proactive, regulated, audit-based</strong>.</li>
+      <li><strong>Legal:</strong> IT Act 2000 &middot; IT Rules (accountability of intermediaries/marketplaces; <strong>safe harbour</strong>; AI/synthetic content take-down cut from 72 hrs) &middot; <strong>CERT-In 2022: report in 6 hrs</strong> &middot; DPDP Act 2023 &middot; <strong>Online Gaming Act 2025</strong> &middot; <strong>Telecom Cyber Security Rules 2024</strong> &middot; DoT Financial Fraud Risk Indicator.</li>
+      <li><strong>CERT-In (s.70B):</strong> <strong>Cyber Swachhta Kendra</strong> (botnet cleaning, malware analysis) &middot; <strong>Security Assurance Framework</strong> (audits, VA, pen-test) &middot; <strong>NCCC</strong> (metadata monitoring) &middot; <strong>CSIRTs</strong> (sectoral) &middot; <strong>CCMP</strong> (crisis plan).</li>
+      <li><strong>NCIIPC (s.70A):</strong> nodal agency for critical information infrastructure.</li>
+      <li><strong>I4C (MHA):</strong> coordination for LEAs &middot; <strong>1930</strong> &middot; <strong>NCRP</strong> &middot; Volunteer Programme &middot; <strong>Suspect Registry</strong> &middot; <strong>CyTrain</strong>. <strong>Cyber Commandos</strong> (State Police, CAPFs).</li>
+      <li><strong>DoT:</strong> <strong>Sanchar Saathi</strong> (report fraud comms, block stolen phones, check connections, spoofed calls; pre-install order withdrawn) &middot; <strong>Chakshu</strong> (suspicious call/SMS/WhatsApp). Also <strong>Citizen Financial Cyber Fraud Reporting and Management System</strong>.</li>
+    </ul>
+    <div class="callout alt"><strong>Traps:</strong> Cyber Swachhta Kendra &ne; urban sanitation; Sanchar Saathi = DoT, not MeitY; 70A = NCIIPC, 70B = CERT-In.</div>
+  </div>
+
+  <div class="topic">
+    <h2>3. Missions, diplomacy, awareness, tech</h2>
+    <ul>
+      <li><strong>Mission:</strong> National Mission on (Interdisciplinary) Cyber-Physical Systems &mdash; research, AI; academia&ndash;industry&ndash;government. <strong>Scheme:</strong> cyber-crime prevention against women and children (MHA).</li>
+      <li><strong>Diplomacy:</strong> cyber crime &rarr; <strong>BIMSTEC, ASEAN</strong>; cyber security &rarr; <strong>Israel</strong>; weapons talk &rarr; <strong>Quad</strong>, Japan, US, South Korea (ports/shipbuilding); <strong>BRICS</strong>, <strong>IBSA</strong>; <strong>Indo-Myanmar</strong> (Chin, Sagaing, Rakhine; scam hubs, Myawaddy).</li>
+      <li><strong>Awareness:</strong> outreach via social media, newspapers, radio; govt accounts &mdash; <strong>Cyber Dost</strong> (I4C). PIB Fact Check = fake news, different.</li>
+      <li><strong>Technology:</strong> frontier-model access, <strong>quantum cryptography</strong> (quantum computer = opportunity and challenge), <strong>cyber forensic labs</strong>. <strong>Whole-of-government + whole-of-society</strong> &mdash; use in one answer only.</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>4. Way forward (12)</h2>
+    <ul>
+      <li><strong>1</strong> updated strategy (AI, 5G/6G, maritime and space risk, deterrence, supply chain) &middot; <strong>2 National Cyber Security Board</strong> (govt, private, experts, civil society) &middot; <strong>3 unified cyber command and control</strong> &middot; <strong>4 deterrence</strong>: attribution doctrine, counter-measures, sanctions, diplomatic signalling.</li>
+      <li><strong>5 critical infra:</strong> mandatory resilient standards, offline backup, manual fallback, secure remote access, drills, sector CERTs (power, health, transport, maritime, BFSI, space, telecom) &middot; <strong>6</strong> supply chain &middot; <strong>7</strong> maritime cyber strategy.</li>
+      <li><strong>8 citizen:</strong> hygiene (OTP fraud), district cyber-policing, victim counselling, free legal aid, simplified complaints, quick account freezing, privacy by design.</li>
+      <li><strong>9 diplomacy:</strong> Quad, G20, UN; norms on critical infra, cyber-crime cooperation, supply chain; Global South capacity. <strong>10 capacity:</strong> Cyber Skilling Mission; R&amp;D to <strong>1% of GDP</strong>; cryptography, secure chips, cloud security, AI defence, quantum-safe. <strong>11 PPP:</strong> data/intel sharing with CERT-In, NCIIPC, RBI, SEBI, IRDAI, DoT, NPCI. <strong>12</strong> counter-narratives against non-state actors.</li>
+      <li><strong>Escalation:</strong> war scenario (drones + grid attack + ransomware); cyber = <strong>fifth command</strong> after land, sea, air, space.</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>5. AI and cyber security</h2>
+    <ul>
+      <li><strong>Start:</strong> dual-edged weapon; <strong>speed, scale, low entry barriers</strong>.</li>
+      <li><strong>Four problems:</strong> <strong>authenticity</strong> (deepfakes, digital evidence) &middot; <strong>scale</strong> (personalised fraud, malware variants) &middot; <strong>attribution</strong> (anonymised, spoofed) &middot; <strong>trust</strong> (doctored videos of enforcement officials &rarr; public order).</li>
+      <li><strong>Challenges so far:</strong> deepfake voice/video fraud (LEA challenge) &middot; hyper-personalised attacks &middot; AI-driven social engineering and financial fraud. <em>More come in the next class.</em></li>
+    </ul>
+    <div class="callout"><strong>Side-lessons:</strong> data centres = emerging critical infra (GW capacity, Noida/Dadri/Jewar, sovereign data centres, GCCs); India Year Book, Economic Survey and scheme lists for Prelims; read each new policy for targets on day one.</div>
+  </div>
+
+  <div class="topic">
+    <h2>6. Prelims PYQ hooks</h2>
+    <ul>
+      <li>2025: <strong>NCIIPC / CERT-In / NCCC</strong> with ministries and objectives.</li>
+      <li>2015&ndash;16: reasons to locate data centres in India. About 8&ndash;9 years ago: <strong>NPCI functions</strong>.</li>
+      <li><strong>Mission Sudarshan Chakra</strong> (15 Aug speech); 2025 Mains: semiconductors; Prelims 2026: agreement with Chancellor Merz.</li>
+      <li>India: 5th nation with an independent 4G stack (verify the other four).</li>
+    </ul>
+    <div class="callout alt"><strong>Verify:</strong> IT Rules year and SGI timelines, CSK 98%, 4G-stack nations, UAE data-centre pact, border-management items, quantum centres. AI list unfinished &mdash; continues next class.</div>
+  </div>
+
+</div>
+
+<footer>Class 5 one-pager &middot; <a href="notes.html">full notes</a> &middot; <a href="../index.html">series index</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 7: Nanotechnology Part 2</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 7 — Nanotechnology Part 2: Animal Husbandry, Food Packaging, Health, Manufacturing, Construction, Defence, Space, Clean Energy (Satvik Bhan · 18-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "07 Nanotechnology Part 02 (18-07-2026)", ~3h08m, Hindi–English mix</span> &middot;
+    <span>Continues <a href="../2026-07-15_class06-ai-challenges-nanotechnology/notes.html">Class 6 (Nanotechnology Part 1)</a></span> &middot;
+    <span>Track: UPSC GS-3 Science &amp; Technology — Current Affairs</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>Brief schedule and newspaper advice, then a quick example for the cyber topic (ransomware on a nuclear power plant's non-nuclear data; data-centre company). Revision of the nano principle, then the <strong>applications list continues</strong>: <strong>animal husbandry</strong> (feed, veterinary health, diagnostics, vaccines, reproduction, dairy), <strong>food packaging</strong>, <strong>health</strong> (nano-medicine, molecular diagnostics, vaccines and RNA, antimicrobial coatings, wound healing, tissue engineering, theranostics, nano-dentistry, <strong>nanobots</strong>), a <strong>written-answer drill</strong> on last year's agriculture question with the lecturer's answer-writing template and Mains time strategy, then <strong>manufacturing, construction, defence, space and clean energy</strong>. Environment/pollution, textiles, challenges, steps taken and way forward are left for the next sitting.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#pre">Opening: schedule, newspaper, cyber examples</a></li>
+    <li><a href="#recap">Revision of the nano principle</a></li>
+    <li><a href="#ah">Animal husbandry — six heads</a></li>
+    <li><a href="#pack">Food packaging</a></li>
+    <li><a href="#health">Health — eleven heads</a></li>
+    <li><a href="#answer">Answer-writing drill and Mains strategy</a></li>
+    <li><a href="#mfg">Manufacturing</a></li>
+    <li><a href="#constr">Construction</a></li>
+    <li><a href="#defence">Defence and space</a></li>
+    <li><a href="#energy">Clean energy</a></li>
+    <li><a href="#next">What is left</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>One principle runs through every application:</strong> <strong>high surface-area-to-volume ratio</strong> (plus quantum effects). Prelims asks "can this be done?" — answer from the principle, do not memorise facts. Mains asks sector-wise applications, so keep a standard head list per sector.</li>
+    <li><strong>Animal husbandry (6 heads):</strong> (1) <strong>nutrition and feed efficiency</strong> — nano-minerals and feed additives (nano-zinc, copper, iron, manganese); better bioavailability and absorption; used in broilers and ducks for weight gain · (2) <strong>veterinary health</strong> — nano-carriers for antibiotics, antifungals, antiparasitics, foreign genes; e.g. mastitis in dairy animals, antiparasitic therapy in cattle, buffaloes, sheep and goats → higher milk yield, fertility, meat output → higher farm income · (3) <strong>disease diagnostics</strong> — nano-biosensors detect pathogens, toxins, residues, biomarkers at low concentration; gold nano-particles for <em>E. coli</em> in milk; <strong>aptamer-based biosensors</strong>; lab-on-a-chip / organ-on-a-chip · (4) <strong>vaccines and immunisation</strong> — <strong>nano-adjuvants</strong> = vaccine carriers; protect antigen from degradation, controlled release; foot-and-mouth disease, brucellosis · (5) <strong>reproduction, breeding and semen preservation</strong> — nano-formulated hormones, semen extenders with nano-selenium / nano-zinc antioxidants, biosensors for reproductive-health monitoring · (6) <strong>dairy processing, packaging, food safety</strong> — nano-clay and nano-composite films, edible coatings (paneer fortification), <strong>NDRI Karnal</strong> work on milk-protein/starch/nano-clay bio-nano-composite films.</li>
+    <li><strong>Food packaging:</strong> post-harvest losses are India's biggest agricultural problem → post-harvest coatings; <strong>intelligent packaging</strong> with nano-sensors detecting CO<sub>2</sub>, NH<sub>3</sub>, temperature change and spoilage; antibiotic-residue detection in milk; <strong>nano-encapsulation</strong> of nutrients, vitamins, antioxidants, flavours (nano-emulsion, lipid nano-particles) for sustained release and better absorption (glucose-spike logic).</li>
+    <li><strong>Health (11 heads):</strong> nano-medicine/<strong>targeted drug delivery systems</strong> (liposomes, polymeric nano-particles; carrier → drug itself; solubility; example fungisome, nano-formulations for breast/ovarian/lung cancer) · <strong>molecular diagnostics</strong> (gold nano-particles, quantum dots, nano-wires; <strong>INST Mohali</strong> gold nano-biosensor for Parkinson's disease) · <strong>medical imaging</strong> (quantum dots; iron-oxide nano-particles as MRI / fluorescent contrast agents) · <strong>vaccines and RNA delivery</strong> (<strong>GEMCOVAC-19</strong>, lipid nano-particle mRNA vaccine) · <strong>gene and RNA therapy</strong> (DNA, mRNA, <strong>CRISPR</strong> components; DST: lipid nano-particles for CRISPR-Cas delivery) · <strong>antimicrobial coatings and devices</strong> (nano-silver catheters; biofilm prevention) · <strong>wound healing</strong> (nano-fibres imitate extracellular matrix; silica-calcium xerogel) · <strong>tissue engineering and implants</strong> (nano-fibrous scaffolds; calcium phosphate) · <strong>theranostics</strong> · <strong>nano-dentistry</strong> · <strong>nanobots and cancer therapy</strong>.</li>
+    <li><strong>Nanobots:</strong> need to deliver drug deep inside a tumour while sparing healthy tissue; use <strong>magnetism</strong>, helical tail (propeller / corkscrew, like bacterial flagellum), <strong>silica body</strong> (compatible with the human body) loaded with drug; attack cancer cells, not normal cells; local heat from a magnetic coil destroys tumour cells → <em>targeted, minimally invasive therapy; fewer side effects, shorter recovery, lower cost</em> (Indian Express, Dec 2025).</li>
+    <li><strong>Manufacturing:</strong> efficient <strong>nano-catalysts</strong> (faster reactions, lower temperature and pressure, less precious metal, lower energy, fewer toxic solvents and by-products) + <strong>protective nano-composite coatings</strong> (scratch resistance, reduced friction, thermal protection, hydrophobicity; ships, aircraft, turbines, pipelines). <strong>Construction:</strong> nano-silica concrete fills pores in C-S-H bonds; nano-fly-ash; <strong>self-cleaning TiO<sub>2</sub></strong> glass and tiles; <strong>electrochromic / photochromic smart windows</strong> reduce AC load.</li>
+    <li><strong>Defence:</strong> nano-fibre water filters (<strong>DRDO</strong> pocket-sized air-droppable filtration), lightweight composites (torpedo motor), nano-ceramic armour, fire-resistant and blast-absorbing composites. <strong>Space:</strong> radiation-resistant coatings, light structures, high-density batteries, gas/pressure sensors, thermal-control electronics, <strong>GaN</strong> RF electronics (ISRO).</li>
+    <li><strong>Clean energy:</strong> solar (efficient cells — perovskite, quantum dots; self-cleaning, anti-reflective, super-hydrophobic coatings) · <strong>green hydrogen</strong> (semiconductor nano-layers, nano-catalysts, low-cost electrolysers) · wind (lighter blades, anti-corrosion coating) · <strong>batteries</strong> (nano electrodes, carbon coatings; Li, Na, Zn, Al-ion) · supercapacitors (graphene, CNT, <strong>MOFs</strong>) · energy harvesting (<strong>piezo- and triboelectric</strong> nano-generators) · bio-energy (nano-catalysts, nano-enzymes) · <strong>PEM fuel cell</strong> (H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O).</li>
+    <li><strong>Mains answer template:</strong> underline keywords → ≤30-word, precise intro (define + say agriculture is the most important) → boxed sub-headings copied from the question → 5–6 pointers with one example each → diagram → conclusion with a specific government initiative. Time strategy: attempt your zone first; ~2h15m for the ten 15-markers, ~45 min for the ten 10-markers; do not force all 20.</li>
+  </ul></div>
+</section>
+
+<section id="pre">
+  <h2>Opening: schedule, newspaper, cyber examples <span class="timestamp">0:25 – 6:07</span></h2>
+  <ul>
+    <li><strong>Schedule:</strong> the lecturer calls two classes a week plus extra Saturday/Sunday classes (six–seven hours each) to finish the <em>core topics promised in the brochure</em> before <strong>Prelims classes start (before Christmas)</strong>; class notes for all topics will be available. After Prelims the gap before Mains is only ~2.5 months, so being full-throttle now keeps the later pace easier.</li>
+    <li><strong>Doubts:</strong> ask on Telegram personal chat (he rarely looks at it otherwise). <strong>What to read:</strong> read the brochure first; everything listed as a deliverable will be covered, so do <em>not</em> read magazines or other material for those topics. <strong>One condition: read the newspaper every day</strong> (no newspaper notes; if it takes 1–1.5 hours, leave it — his personal recommendation, for overall knowledge, interviews and analysis).</li>
+    <li><strong>Example on cyber security (add one example):</strong> a ransomware attack on the <strong>Kudankulam nuclear power plant</strong> — the stolen data was <em>non-nuclear</em> (attendance, students, training topics and materials — not plant safety). The group is called <strong>World Leaks</strong> (caption: "वर्ल्ड लीक"). Extract three lines from future articles: <em>recent ransomware attack organised by World Leaks on Kudankulam; supply-chain security is variable; data is non-nuclear, not about safety.</em> The Hindu's Explained and Express Explained will discuss it fully; that is irrelevant for class notes as it was done two notes earlier.</li>
+    <li><strong>Data-centre company:</strong> a company beginning with "Y" maintains a chain of data centres across the country — about <strong>one-third to one-quarter of the country's data centres</strong> (claim) — <strong>Yotta Networks</strong>; one centre in Noida, one in Bengaluru. Add to the cyber data-centre points (see static page).</li>
+  </ul>
+</section>
+
+<section id="recap">
+  <h2>Revision of the nano principle <span class="timestamp">6:07 – 8:19</span></h2>
+  <ul>
+    <li>Revision question to students: what was covered? Answer: what nanotechnology is; at the nano level (10<sup>−9</sup> m) properties of the same material change; applications in every sector.</li>
+    <li><strong>No separate Prelims preparation for nano</strong> — if you understand the applications discussion, you know the thought. <strong>Basic principle 1:</strong> surface-area-to-volume ratio increases → a huge surface, hence catalysts, drug discovery and delivery, nano-bots and so on. <strong>Principle 2:</strong> <strong>quantum effects</strong> (at very small scale particles behave completely differently).</li>
+    <li>For the exam, learn applications for different sectors. Agriculture was completed in Class 6 (asked twice in Mains). Continue with the next sector: <strong>animal husbandry</strong>.</li>
+    <li><strong>Memory rule:</strong> the lecturer will not "teach everything in the 4th–5th lecture"; some things (e.g. bio-sensors; organs-on-chips) will be expanded in Biotechnology.</li>
+  </ul>
+</section>
+
+<section id="ah">
+  <h2>Applications in animal husbandry — six heads <span class="timestamp">8:19 – 39:00</span></h2>
+  <ul>
+    <li><strong>Technique:</strong> the brain must act like a sponge. For a 10-marker, give the heading and an example; for a 15-marker on applications across fields, give the sub-head plus example; if the whole question is on animal husbandry, the <em>entire</em> write-up below must be used. Structure matters most in the civil-services exam.</li>
+    <li><strong>Examples are the "accessory"</strong> — they add weight; <em>give an example for every point</em>. Do not memorise disease names; develop familiarity with which animal gets which disease.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="180" y="6" width="340" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">NANO IN ANIMAL HUSBANDRY - 6 heads</text><rect x="4" y="62" width="224" height="86" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="116.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">1 NUTRITION +</text><text x="116.0" y="102.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">FEED EFFICIENCY</text><text x="116.0" y="114.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">nano Zn, Cu, Fe, Mn</text><text x="116.0" y="127.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">broilers, ducks</text><line x1="350" y1="40" x2="116" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="236" y="62" width="224" height="86" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="348.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2 VETERINARY</text><text x="348.0" y="102.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">HEALTH</text><text x="348.0" y="114.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">carriers: antibiotic,</text><text x="348.0" y="127.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">antifungal, antiparasitic</text><line x1="350" y1="40" x2="348" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="468" y="62" width="224" height="86" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="580.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">3 DISEASE</text><text x="580.0" y="102.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">DIAGNOSTICS</text><text x="580.0" y="114.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">biosensors; gold NP</text><text x="580.0" y="127.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">E. coli in milk</text><line x1="350" y1="40" x2="580" y2="62" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="4" y="160" width="224" height="86" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="116.0" y="187.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">4 VACCINES</text><text x="116.0" y="200.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nano-adjuvants</text><text x="116.0" y="212.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">FMD, brucellosis,</text><text x="116.0" y="225.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">mastitis</text><line x1="350" y1="40" x2="116" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="236" y="160" width="224" height="86" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="348.0" y="193.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">5 REPRODUCTION</text><text x="348.0" y="206.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">semen extenders</text><text x="348.0" y="218.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">nano Se, nano Zn</text><line x1="350" y1="40" x2="348" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="468" y="160" width="224" height="86" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="580.0" y="187.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">6 DAIRY +</text><text x="580.0" y="200.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PACKAGING</text><text x="580.0" y="212.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">nano-clay films</text><text x="580.0" y="225.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NDRI Karnal</text><line x1="350" y1="40" x2="580" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="60" y="262" width="580" height="44" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="281.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">RESULT: more milk, fertility, meat; less waste -&gt; higher FARM INCOME</text><text x="350.0" y="294.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Underlying principle: bioavailability = surface area to volume</text></svg><figcaption>Fig. 1 - Animal husbandry: six heads</figcaption></figure>
+
+  <h3>1. Animal nutrition and feed efficiency <span class="timestamp">11:14 – 14:35</span></h3>
+  <ul>
+    <li>If the question is on animal husbandry, this is the first main point. Box the main point; sub-points inside the box, underlined.</li>
+    <li><strong>What:</strong> <strong>nano-minerals and nano-feed additives</strong>. <strong>Examples:</strong> nano-zinc, nano-copper, nano-iron, nano-manganese. Like humans need micro-minerals (the drinking-from-copper-vessel idea), animals need micro-supplements.</li>
+    <li><strong>Advantage of nano over micro:</strong> <strong>bioavailability</strong> → <strong>better absorption and nutrient efficiency</strong>. Because the particle has high surface area, it is easily absorbed in the body, whereas a macro/mac-medicine is absorbed only partly and the rest is wasted.</li>
+    <li><strong>Examples of use:</strong> weight gain in <strong>broiler chicken</strong> (small ~700–800 g chicks raised for meat) and in <strong>ducks</strong>.</li>
+  </ul>
+
+  <h3>2. Veterinary health <span class="timestamp">14:43 – 19:41</span></h3>
+  <ul>
+    <li>Use <strong>nano-particles as carriers for drug delivery</strong>: <strong>antibiotics, anti-fungals, anti-parasitic drugs</strong>, and also <strong>foreign genes</strong>.</li>
+    <li><strong>Examples:</strong> treatment of <strong>mastitis</strong> in dairy animals; nano-carriers in <strong>anti-parasitic therapy</strong> in cattle, buffaloes, sheep and goats.</li>
+    <li><strong>Benefits:</strong> improved <strong>milk yield</strong> (kg of milk per animal), improved <strong>fertility</strong>, improved <strong>meat output</strong> — and therefore a boost to <strong>farm income</strong> ("how will nano-technology boost farm income" — every area where nano is used raises income automatically).</li>
+    <li><strong>Disease familiarity (for Prelims):</strong> common diseases in the class: anthrax and glanders in horses (caption also says lumpy skin in other animals — garbled); <strong>canine distemper virus</strong> in lions (in the news two years ago); foot-and-mouth disease and brucellosis (below). Broad knowledge helps in Prelims.</li>
+    <li><strong>Side-issue — what limits Indian animal husbandry:</strong> (1) <strong>disease</strong> (and lack of a good veterinary doctor), (2) <strong>quality of feed</strong>, (3) <strong>water</strong>. So the government needs to introduce <strong>nano-feed</strong> — write this as the example in a "what steps for better farm income" answer.</li>
+    <li><strong>Career remark:</strong> the easiest way to a government job is to become a <strong>veterinary doctor</strong> (vacancies are plentiful but states neglect agriculture and allied departments — exceptions: Haryana, Punjab, parts of UP).</li>
+    <li><strong>Allied-sector argument:</strong> Economic Survey documents for four years say "forget agriculture, focus on allied sectors". Example: <strong>Andhra Pradesh</strong> earns heavily from agri and allied sectors — shrimp production, fisheries, milk and meat. In The Indian Express the "From Farm to the Plate" columnist (<strong>Ashok Gulati</strong>) repeats 3–4 points: promote allied sectors, remove MSP (it distorts supply and demand), stop MSP-rice for feed, focus on other areas. Newspapers are repetitive; nothing new in cyber security for three years unless an AI-led development.</li>
+  </ul>
+
+  <h3>3. Disease diagnostics <span class="timestamp">23:28 – 28:14</span></h3>
+  <ul>
+    <li><strong>Nano-biosensors</strong> — important because <em>the farmer himself can run the test with a nano-kit</em>.</li>
+    <li>Biosensors can detect: <strong>(1) pathogens, (2) toxins, (3) residues, (4) bio-markers</strong> — <strong>at low concentration</strong>.</li>
+    <li><strong>Classic example:</strong> <strong>gold nano-particles for detection of <em>E. coli</em> in milk</strong> (caption: "कााउस" = cows/cattle milk).</li>
+    <li>Related concept in the future: <strong>organs on a chip</strong> (biotechnology: simulate working of the body's organs and systems on a chip) and <strong>lab on a chip</strong> — no big lab needed. Instead of drawing syringes of blood or urine, a slight cut and one drop of blood is enough because the sensor is nano: that is what the sector wants for humans too. For cattle: take a urine sample, give the farmer a kit, he detects the disease and gives immediate first-aid.</li>
+    <li><strong>Technical example</strong> (in Ministry of Science and Technology's annual report on PIB): <strong>aptamer-based biosensors</strong>. Just remember the name; what an aptamer is — not needed now.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 280" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="150" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="83.0" y="45.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">SAMPLE</text><text x="83.0" y="58.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">milk / urine / blood</text><text x="83.0" y="71.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">(one drop)</text><rect x="200" y="20" width="170" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="285.0" y="45.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">NANO-BIOSENSOR</text><text x="285.0" y="58.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">gold NP / aptamer /</text><text x="285.0" y="71.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">quantum dots / nano-wire</text><rect x="412" y="20" width="280" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="552.0" y="52.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">DETECTS at low concentration:</text><text x="552.0" y="65.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">pathogens - toxins - residues - bio-markers</text><line x1="158" y1="55" x2="200" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="370" y1="55" x2="412" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="120" width="300" height="54" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="180.0" y="143.925" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">FARMER-LEVEL KIT</text><text x="180.0" y="157.425" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">self-test -&gt; immediate first-aid</text><rect x="370" y="120" width="300" height="54" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="520.0" y="143.925" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">FUTURE: lab-on-a-chip,</text><text x="520.0" y="157.425" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal">organs-on-a-chip (Biotech class)</text><text x="350" y="210" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Example: gold nano-particles detect E. coli in milk; aptamer-based biosensor (MoST report)</text><text x="350" y="236" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Same logic in packaging: sensor sits in contact with the product (see next figure)</text><text x="350" y="260" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Challenge: cost - nano work needs electron microscopes and top equipment</text></svg><figcaption>Fig. 2 - Nano-biosensor workflow</figcaption></figure>
+
+  <h3>4. Vaccines and immunisation <span class="timestamp">28:14 – 31:05</span></h3>
+  <ul>
+    <li>Most important for animal husbandry. A vaccine contains an inactivated strain / part of the pathogen (e.g. part of the virus for COVID). Role of the nano-particle: it works as a <strong>vaccine carrier</strong>. Technical term: <strong>nano-adjuvants</strong> (adjuvant — remember this).</li>
+    <li><strong>Merits:</strong> they <strong>protect the antigen from degradation</strong> and <strong>allow controlled (release / delivery)</strong>.</li>
+    <li><strong>Examples of diseases:</strong> <strong>mastitis</strong> (very popular), <strong>foot-and-mouth disease</strong> (very common among cattle handlers: "like common cold for humans"), <strong>brucellosis</strong>.</li>
+  </ul>
+
+  <h3>5. Reproduction, breeding and semen preservation <span class="timestamp">31:05 – 33:44</span></h3>
+  <ul>
+    <li><strong>Nano-formulated hormones</strong> for controlled release.</li>
+    <li><strong>Semen extenders with antioxidants:</strong> when bull semen is transferred and artificial fertilisation is attempted in a petri dish, the biological compound must not be affected; antioxidants neutralise free radicals (as humans take green tea, orange, amla, lemon water). Use <strong>nano-selenium</strong> and <strong>nano-zinc</strong> (selenium appeared in Prelims around 2011–12).</li>
+    <li>Nano-biosensors can also be used for <strong>reproductive-health monitoring</strong>.</li>
+  </ul>
+
+  <h3>6. Dairy processing, packaging and food safety <span class="timestamp">33:44 – 39:00</span></h3>
+  <ul>
+    <li>Dairy products (Amul, Mother Dairy) widely use nano-materials: e.g. nano-particles added to milk so that gold (or minerals) reach the body (the lecturer's remark; fortification).</li>
+    <li>In <strong>packaging</strong> use <strong>nano-clay</strong> and <strong>nano-composite films</strong> → <strong>extend shelf life and detect spoilage</strong> (so that it does not rot); paneer too.</li>
+    <li><strong>NDRI — National Dairy Research Institute, Karnal (Haryana)</strong> — the foremost organisation for dairy research in the country, set up by the British (1920s–30s per the lecturer; name changed later). Remember a few Indian institutions (apart from IITs/IISc, which have nano-research centres; two or three large institutions specifically focused on nano — one place garbled in captions, <strong>Mohali</strong> and <strong>Karnal</strong>) — giving examples makes the answer credible. NDRI is developing <strong>milk protein, starch, nano-clay, bio-nano-composite films</strong>.</li>
+    <li><strong>Bio-nano:</strong> not like gold/selenium/titanium; this is an <strong>edible compound</strong>. A nano-compound produced biologically (organisms' cellular structures can be nano compounds) can be ingested without harm, whereas gold nano-particles can harm — so nano varies in what you use.</li>
+    <li>Write: <strong>edible coating for paneer fortification</strong>; <strong>packaging of dairy foods</strong> — milk lasts 90 days to 6 months in <strong>Tetra Packs</strong>; nano-technology retains shelf life to a much greater extent for all dairy products. Perishability is very important for dairy compounds — all these points improve farm income.</li>
+  </ul>
+</section>
+
+<section id="pack">
+  <h2>Food packaging <span class="timestamp">39:00 – 48:59</span></h2>
+  <ul>
+    <li><strong>Written as a separate heading</strong> (even though dairy covered it; NCERT-project style). The biggest problem India faces in the agriculture sector: <strong>post-harvest losses</strong> → provide <strong>post-harvest coatings</strong>.</li>
+    <li><strong>Intelligent packaging</strong> with <strong>nano-sensors in the package</strong>. Example: today, a ₹20 pouch of milk is found spoiled only after tearing it. A nano-sensor in the packaging is in continuous contact with the milk (or paneer, curd, any food) and shows the moment quality declines — even a small amount of spoilage is detected.</li>
+    <li>Sensors can detect <strong>carbon dioxide</strong>, <strong>ammonia (NH<sub>3</sub>)</strong> — gases released when anything rots (methane too; which gas at which stage to be studied in Environment lectures) — <strong>temperature changes</strong> and <strong>food spoilage</strong>.</li>
+    <li><strong>Example:</strong> an Indian organisation (name garbled in captions; appears in the Sunday paper page before the Explained section, where a writer on <em>basic sciences</em> covers nano, health, latest techniques — only read, do not make notes; flagged below).</li>
+    <li><strong>Also:</strong> nano-sensors for <strong>antibiotic-residue detection in milk</strong>. A student remarked it would be costly — right; cost is a <em>challenge</em> (to be discussed under challenges): working at 10<sup>−9</sup> m needs the best equipment — the <strong>electron microscope</strong>. Nano-technology itself began with the invention of the microscope; DNA and medicine advanced because the electron microscope allowed study at particle level.</li>
+    <li><strong>Nano-encapsulation of nutrients</strong> — encapsulation = covering; e.g. a glass covered with a nano-formulation so that on consumption you get a <strong>sustained release of nutrients</strong>. Why complex carbohydrates (millets, "Shri Anna") instead of maida: maida releases instantly and spikes glucose; millets release slowly; <strong>type-2 diabetes</strong> is rising in India. Write: <strong>enclosing vitamins, antioxidants, flavours</strong> (flavours enclosed in a <strong>nano-emulsion</strong> — a frothy liquid / nano-fluid that covers the substance) and <strong>lipid nano-particles</strong> → <strong>increases absorption</strong>, helping the body absorb more nutrients.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="180" y="6" width="340" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">FOOD PACKAGING - nano roles</text><rect x="8" y="60" width="220" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="118.0" y="79.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">POST-HARVEST COATINGS</text><text x="118.0" y="92.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">edible nano-coating</text><text x="118.0" y="104.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">(post-harvest loss = biggest</text><text x="118.0" y="117.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">problem)</text><rect x="240" y="60" width="220" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="85.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">INTELLIGENT PACKAGING</text><text x="350.0" y="98.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nano-sensor detects CO2, NH3,</text><text x="350.0" y="110.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">temperature change, spoilage</text><rect x="472" y="60" width="220" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.0" y="79.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NANO-ENCAPSULATION</text><text x="582.0" y="92.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">vitamins, antioxidants,</text><text x="582.0" y="104.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">flavours (nano-emulsion),</text><text x="582.0" y="117.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">lipid nano-particles</text><line x1="350" y1="40" x2="118" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="40" x2="350" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="40" x2="582" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="160" width="220" height="56" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="118.0" y="185.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">Longer shelf life</text><text x="118.0" y="198.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">(Tetra Pack 90 d - 6 months)</text><rect x="240" y="160" width="220" height="56" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="185.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">No need to open the pouch</text><text x="350.0" y="198.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">to find the milk has turned</text><rect x="472" y="160" width="220" height="56" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="582.0" y="185.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">Sustained release, better</text><text x="582.0" y="198.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">absorption; lower glucose spike</text><line x1="118" y1="130" x2="118" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="130" x2="350" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="582" y1="130" x2="582" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="250" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Spoilage gas logic: rotting releases CO2, methane, NH3 -&gt; sensor alarm</text><text x="350" y="278" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Edible bio-nano coating (paneer) is safe; gold or titanium NP in food is not</text><text x="350" y="304" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Cost is the challenge (electron microscope, precision equipment)</text></svg><figcaption>Fig. 3 - Nano in food packaging</figcaption></figure>
+</section>
+
+<section id="health">
+  <h2>Health — eleven heads <span class="timestamp">48:59 – 1:41:42</span></h2>
+  <ul>
+    <li>A straight question will come on <strong>applications of nanotech in health</strong>. Headings: <strong>nano-medicine</strong> (drugs), <strong>disease detection</strong>, <strong>vaccination</strong> (nano-carriers as <strong>adjuvants</strong> carrying the antigen to the respective body part), and — most important — the UPSC trap: <strong>specific interventions of nanotechnology in cancer treatment</strong>. Health is the biggest application of nano-tech; the West funds cancer research (cancer consumption is high; drugs are expensive; no money in malaria, common cold, Ebola). If asked about cancer, you only need to put the cancer name (breast, ovarian, lung…) at every point — "you have to play like this".</li>
+    <li><strong>Recent news:</strong> an article/interview of doctors in December 2025; <strong>nanobots</strong> — "a very important development" (discussed separately below).</li>
+    <li><strong>Diagram tip:</strong> in the answer, draw the sub-heads as a diagram (drugs, disease, vaccine …) and expand each — drawing the heads brings more points to mind.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">APPLICATIONS IN HEALTH - 11 heads</text><rect x="4" y="60" width="166" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="87.0" y="95.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">1 NANO-MEDICINE</text><text x="87.0" y="107.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">TDDS: liposomes,</text><text x="87.0" y="119.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">polymeric NP</text><line x1="350" y1="40" x2="87" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="60" width="166" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="261.0" y="95.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">2 MOLECULAR</text><text x="261.0" y="107.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">DIAGNOSTICS</text><text x="261.0" y="119.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">biosensors (INST Mohali)</text><line x1="350" y1="40" x2="261" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="166" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="435.0" y="95.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">3 MEDICAL IMAGING</text><text x="435.0" y="107.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">quantum dots,</text><text x="435.0" y="119.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">iron-oxide (MRI)</text><line x1="350" y1="40" x2="435" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="60" width="166" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="609.0" y="95.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">4 VACCINES + RNA</text><text x="609.0" y="107.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">GEMCOVAC-19</text><text x="609.0" y="119.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">(lipid NP, mRNA)</text><line x1="350" y1="40" x2="609" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="160" width="166" height="88" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="87.0" y="195.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">5 GENE / RNA THERAPY</text><text x="87.0" y="207.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">DNA, mRNA, CRISPR</text><text x="87.0" y="219.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">carriers</text><line x1="350" y1="40" x2="87" y2="160" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="160" width="166" height="88" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="261.0" y="195.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">6 ANTIMICROBIAL</text><text x="261.0" y="207.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">COATINGS, biofilm</text><text x="261.0" y="219.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">nano-silver catheter</text><line x1="350" y1="40" x2="261" y2="160" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="160" width="166" height="88" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="435.0" y="195.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">7 WOUND HEALING</text><text x="435.0" y="207.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">nano-fibres, xerogel</text><text x="435.0" y="219.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">clotting factors</text><line x1="350" y1="40" x2="435" y2="160" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="160" width="166" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="609.0" y="195.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">8 TISSUE ENGG</text><text x="609.0" y="207.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">scaffolds: calcium</text><text x="609.0" y="219.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">phosphate</text><line x1="350" y1="40" x2="609" y2="160" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="260" width="166" height="88" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="87.0" y="295.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">9 THERANOSTICS</text><text x="87.0" y="307.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">image + treat +</text><text x="87.0" y="319.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">monitor</text><line x1="350" y1="40" x2="87" y2="260" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="260" width="166" height="88" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="261.0" y="295.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">10 NANO-DENTISTRY</text><text x="261.0" y="307.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">dentinal tubules,</text><text x="261.0" y="319.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">mineral plugs</text><line x1="350" y1="40" x2="261" y2="260" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="260" width="166" height="88" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="435.0" y="295.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">11 NANOBOTS</text><text x="435.0" y="307.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">(box) cancer</text><text x="435.0" y="319.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">therapy</text><line x1="350" y1="40" x2="435" y2="260" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="366" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Cancer trap: put the cancer name (breast, ovarian, lung) at every point</text></svg><figcaption>Fig. 4 - Nano in health: eleven heads</figcaption></figure>
+
+  <h3>1. Nano-medicine — targeted drug delivery systems (TDDS) <span class="timestamp">53:46 – 58:18</span></h3>
+  <ul>
+    <li>Key term: <strong>targeted drug delivery systems</strong>. Use <strong>liposomes</strong> and <strong>polymeric nano-particles</strong> to <strong>protect a drug</strong> and <strong>alter two things: where and how rapidly it is released</strong>.</li>
+    <li><strong>Example:</strong> <strong>fungisome</strong> (caption "फंगीसम"; for <strong>fungal infection</strong>).</li>
+    <li><strong>NP as a carrier</strong> (give the drug at the exact body location; the carrier delivers another drug).</li>
+    <li><strong>Improves drug solubility:</strong> <strong>poorly water-soluble medicines</strong> are converted into <strong>dispersible nano-particle formulations</strong>. Example: <strong>a nano-formulation for cancer</strong> (name garbled in captions — "nano cell") — used for breast, ovarian and lung cancer.</li>
+    <li><strong>Evolution:</strong> first as a carrier; then the drug itself is given as a nano-formulation (like a mini "nano-paracetamol").</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">TARGETED DRUG DELIVERY (TDDS)</text><rect x="8" y="60" width="224" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="120.0" y="88.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">STAGE 1</text><text x="120.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">NP as CARRIER</text><text x="120.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">(liposome, polymeric NP)</text><text x="120.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">protect drug; alter</text><text x="120.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">WHERE + HOW FAST</text><line x1="232" y1="110" x2="240" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="240" y="60" width="224" height="100" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="352.0" y="88.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">STAGE 2</text><text x="352.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">POOR SOLUBILITY FIX</text><text x="352.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">poorly water-soluble drug</text><text x="352.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">-&gt; dispersible nano</text><text x="352.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">formulation</text><line x1="464" y1="110" x2="472" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="472" y="60" width="224" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="584.0" y="94.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">STAGE 3</text><text x="584.0" y="107.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NP as the DRUG</text><text x="584.0" y="119.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">nano-formulation itself</text><text x="584.0" y="132.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">(mini nano-paracetamol)</text><rect x="30" y="190" width="310" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="185.0" y="207.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">Medicines = chemical compounds:</text><text x="185.0" y="220.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">less degradation</text><rect x="360" y="190" width="310" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="515.0" y="207.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">mRNA / DNA / gene = biological:</text><text x="515.0" y="220.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">degrade fast, enter cells poorly</text><text x="350" y="262" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Examples: fungisome (fungal infection); nano-formulations for breast, ovarian, lung cancer</text><text x="350" y="286" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Newest strand: delivery of biological payloads (RNA, CRISPR)</text></svg><figcaption>Fig. 5 - From carrier to nano-drug</figcaption></figure>
+
+  <h3>2. Molecular diagnostics and bio-sensors <span class="timestamp">58:18 – 1:02:28</span></h3>
+  <ul>
+    <li>Use <strong>gold nano-particles</strong>, <strong>quantum dots</strong> and <strong>nano-wires</strong>; they <strong>amplify very small optical and electrical signals from a small amount of bio-marker</strong>.</li>
+    <li><strong>Bio-marker</strong> = a body parameter that indicates a disease or health state. Illustrations: glucose level; ketone bodies in urine and uric acid in a fasting person (the lecturer used a hunger-striker as an example); the simplest biomarker is body weight. A nano-wire is an example of a <strong>one-dimensional</strong> nano-structure; even a small quantity can be detected by that nano-particle.</li>
+    <li><strong>Best Indian example:</strong> the <strong>Institute of Nano Science and Technology (INST), Mohali</strong> has developed a <strong>gold-based nano-biosensor for Parkinson's disease</strong>.</li>
+  </ul>
+
+  <h3>3. Medical imaging <span class="timestamp">1:02:28 – 1:03:48</span></h3>
+  <ul>
+    <li>Nano-particles are also used as sensors for <strong>medical imaging</strong>. From the classification of nano-particles: <strong>0-D — quantum dots</strong> (properties change with the size of the nano-particle) and <strong>iron-oxide (FeO) nano-particles</strong>, which act as <strong>MRI and fluorescent contrast agents</strong>.</li>
+  </ul>
+
+  <h3>4. Vaccines and RNA delivery <span class="timestamp">1:03:48 – 1:05:24</span></h3>
+  <ul>
+    <li>Nano-particles <strong>protect the antigen and RNA from degradation</strong>.</li>
+    <li><strong>Example:</strong> <strong>GEMCOVAC-19</strong> — an <strong>mRNA vaccine</strong> that uses a <strong>lipid nano-particle</strong> (easy name to remember).</li>
+  </ul>
+
+  <h3>5. Gene and RNA therapy <span class="timestamp">1:05:24 – 1:09:12</span></h3>
+  <ul>
+    <li><strong>Nano-carriers can transport DNA, mRNA and CRISPR components</strong>, because these <strong>degrade rapidly and enter cells poorly</strong>; nano-carriers address both.</li>
+    <li><strong>DST</strong> cites: <strong>lipid nano-particle for the delivery of CRISPR-Cas systems</strong> (CRISPR-Cas to be studied later; just write this).</li>
+    <li><strong>Why separate from medicine?</strong> Medicines are chemical compounds (less degradation); biological components (mRNA, DNA, a foreign gene) degrade and absorb less because they must penetrate the actual cell for the therapeutic effect. This is the <em>latest strand</em> of drug-delivery systems; earlier nano was used for chemistry-based drugs.</li>
+  </ul>
+
+  <h3>6. Antimicrobial coatings and devices — biofilm <span class="timestamp">1:09:12 – 1:13:56</span></h3>
+  <ul>
+    <li><strong>Prelims question</strong> (about two years back) on <strong>biofilm</strong>: a protective layer of microbes/organic compounds that forms on a substance (e.g. surgical equipment not sanitised). A <strong>nano-coating</strong> around the equipment, because of high surface area, forms a layer so no microbe or organism can interact with it — prevents the biofilm.</li>
+    <li><strong>Analogy:</strong> ceramic coating on a car — one drop (≈50 ml bottle for the whole car) vs 3–4 buckets of water to wash; nano-sprays for shoes sold online. <strong>The principle is the same: high surface-area-to-volume.</strong> In Prelims do not memorise nano facts; ask "can this be done? why? — because of that principle".</li>
+    <li><strong>Write:</strong> used in <strong>antimicrobial coatings and devices</strong>; example from a government website: a nano-silver catheter (caption "Silvo-guard"; name to be confirmed) that addresses <strong>catheter-associated infection</strong>. Heading: <strong>nano-enabled medical devices</strong>.</li>
+  </ul>
+
+  <h3>7. Wound healing <span class="timestamp">1:13:56 – 1:16:58</span></h3>
+  <ul>
+    <li><strong>Nano-fibres imitate the extracellular matrix</strong> and <strong>accelerate the concentration of clotting factors</strong>.</li>
+    <li><strong>Example:</strong> <strong>silica-calcium xerogel</strong> (caption: "silica calcium zero gel").</li>
+    <li><strong>Principle:</strong> after a cut, blood forms a matrix-like structure that solidifies, because blood proteins called <strong>clotting factors</strong> are released and form a porous mesh; the nano-fibres/compound speed this up. Here the fibres work as tissue.</li>
+  </ul>
+
+  <h3>8. Tissue engineering and implants <span class="timestamp">1:16:58 – 1:20:45</span></h3>
+  <ul>
+    <li>A <strong>scaffold</strong> = an external structure that holds a body part in position (as scaffolding on a building). For small internal tissue injuries, rods cannot be inserted; <strong>nano-fibrous scaffolds</strong> — tiny but extremely strong — support the damaged tissue.</li>
+    <li><strong>Merits:</strong> <strong>support cell attachment</strong>. <strong>Example:</strong> <strong>calcium phosphate</strong> → <strong>improves bone integration and wear resistance</strong>.</li>
+    <li>Observation: top athletes recover faster; the lecturer attributes part of this to nano-fibrous scaffolds (claim). "All of this is PYQ — it will be repeated in your next 2–3 attempts."</li>
+  </ul>
+
+  <h3>9. Theranostics <span class="timestamp">1:20:45 – 1:28:48</span></h3>
+  <ul>
+    <li><strong>Theranostics = therapy + diagnostics.</strong> Normally you first diagnose (PET or MRI scan) and then give medicine. With theranostics, the <strong>same nano-system combines imaging and detection with treatment and monitoring of the response</strong>.</li>
+    <li><strong>Example:</strong> nano-particles containing an <strong>imaging agent</strong> can diagnose and detect the tumour; the <em>same</em> system also <strong>carries the anti-cancer drug</strong> and <strong>generates local heat</strong>.</li>
+    <li><strong>How to destroy cancer cells:</strong> stop duplication and destroy existing tumour cells (they can spread). Immunotherapy is also in use. <strong>Radiotherapy</strong> gives radiation but damages surrounding cells; <strong>nano-particles deliver the medicine to the spot and generate local heat</strong> that destroys the tumour. Heat generation: the nano-particle carries a <strong>magnetic coil</strong> (the nanobot concept); nano-particles have much stronger electrical and magnetic properties than bulk particles, so even a small amount generates enough heat.</li>
+    <li>Write in the box: <em>and generate local heat and destroy the cancerous cell.</em></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 290" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="160" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="88.0" y="34.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">ONE NANO-SYSTEM</text><text x="88.0" y="47.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">with imaging agent</text><text x="88.0" y="59.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">+ anti-cancer drug</text><text x="88.0" y="72.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">+ magnetic element</text><rect x="200" y="20" width="117" height="74" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="258.5" y="54.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">1 DETECT</text><text x="258.5" y="66.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">tumour (imaging)</text><line x1="317" y1="57" x2="325" y2="57" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="325" y="20" width="117" height="74" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="383.5" y="54.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">2 DELIVER</text><text x="383.5" y="66.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">drug at spot</text><line x1="442" y1="57" x2="450" y2="57" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="450" y="20" width="117" height="74" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="508.5" y="47.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">3 GENERATE</text><text x="508.5" y="60.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">LOCAL HEAT</text><text x="508.5" y="72.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(magnetic)</text><line x1="567" y1="57" x2="575" y2="57" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="575" y="20" width="117" height="74" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="633.5" y="47.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">4 DESTROY</text><text x="633.5" y="60.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">cancerous cell;</text><text x="633.5" y="72.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">monitor response</text><line x1="168" y1="50" x2="200" y2="50" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="30" y="128" width="300" height="56" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="180.0" y="146.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">RADIOTHERAPY</text><text x="180.0" y="159.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">radiation also damages</text><text x="180.0" y="172.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="normal">neighbouring healthy cells</text><rect x="370" y="128" width="300" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="520.0" y="146.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">NANO-HEAT</text><text x="520.0" y="159.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">only where the particles sit;</text><text x="520.0" y="172.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">strong magnetism in tiny amount</text><text x="350" y="218" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">THERANOSTICS = THERAPY + DIAGNOSTICS: no separate PET/MRI then drug</text><text x="350" y="246" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Also: stop duplication, immunotherapy; nano-heat kills existing tumour</text><text x="350" y="270" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Box-line to write: ...generate local heat and destroy the cancerous cell</text></svg><figcaption>Fig. 6 - Theranostics and local heat</figcaption></figure>
+
+  <h3>10. Nano-dentistry <span class="timestamp">1:28:48 – 1:30:56</span></h3>
+  <ul>
+    <li>Dental problems: root-canal therapy, microbial and bacterial infection, cavities. A nano-formulation / nano-antimicrobial substance can prevent future microbial action.</li>
+    <li><strong>Write:</strong> <strong>nano-particles can enter dentinal tubules</strong>, <strong>deliver antimicrobial drugs</strong> and <strong>form mineral plugs</strong> (limit the cavity and slow dental decay).</li>
+  </ul>
+
+  <h3>11. Nanobots and cancer therapy (box) <span class="timestamp">1:30:56 – 1:41:42</span></h3>
+  <ul>
+    <li><strong>Why:</strong> in cancer treatment, you must <strong>deliver medicine deep inside the tumour</strong> and <strong>spare the healthy tissue</strong>. Hence nanobots.</li>
+    <li><strong>How they work:</strong> use <strong>magnetism</strong>; can travel through blood, dense tissue, even inside cells → <strong>targeted, minimally invasive therapy with reduced side effects, shorter recovery and lower costs</strong>.</li>
+    <li><strong>Diagram:</strong> normal cell and cancer cell. The nanobot has a <strong>helix-shaped tail</strong> (moves like a <strong>propeller in a boat or a corkscrew</strong> — a wine opener; rotation propels the movement; resembles bacterial motion). It does not attack the normal cell and finally attacks the cancer cell. The body carries the <strong>medicine/drug</strong> and is made of <strong>silica</strong> because silica is <strong>compatible with the human body</strong>.</li>
+    <li><strong>Cancers:</strong> use in treatment of <strong>ovarian and breast cancer</strong> (another application: dentistry — root-canal pain caused by <strong>sodium hypochlorite</strong>, which could be replaced by a nano-bot/compound). <em>Bot</em> = <strong>robot</strong>: autonomously manoeuvring the body structure and trying to reach the targeted site. <strong>Indian Express, December 2025.</strong></li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="10" width="300" height="36" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="158.0" y="31.85" text-anchor="middle" font-size="11" fill="#1f4d37" font-weight="bold">NORMAL CELL  (spared)</text><rect x="392" y="10" width="300" height="36" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="542.0" y="31.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">CANCER CELL  (attacked)</text><rect x="270" y="90" width="160" height="64" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="112.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">NANOBOT BODY</text><text x="350.0" y="125.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">SILICA (body-compatible)</text><text x="350.0" y="137.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">loaded with DRUG</text><rect x="60" y="100" width="150" height="44" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="135.0" y="119.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">HELICAL TAIL</text><text x="135.0" y="131.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">propeller / corkscrew</text><line x1="210" y1="122" x2="270" y2="122" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="90" x2="160" y2="46" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><line x1="430" y1="122" x2="540" y2="46" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="190" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">MOVES: magnetism, through blood, dense tissue, even inside cells</text><rect x="20" y="210" width="320" height="44" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="180.0" y="229.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">WHY: deliver drug DEEP inside the tumour</text><text x="180.0" y="242.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">and spare healthy tissue</text><rect x="360" y="210" width="320" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="520.0" y="229.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">GAIN: targeted, minimally invasive,</text><text x="520.0" y="242.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="normal">fewer side-effects, shorter recovery, lower cost</text><text x="350" y="282" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold" font-style="normal">Use: ovarian and breast cancer; dentistry (root canal: replace sodium hypochlorite)</text><text x="350" y="304" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Bot = autonomous robot; Indian Express, Dec 2025</text></svg><figcaption>Fig. 7 - Nanobot in cancer therapy</figcaption></figure>
+</section>
+
+<section id="answer">
+  <h2>Answer-writing drill and Mains strategy <span class="timestamp">1:41:42 – 2:18:36</span></h2>
+  <h3>The question (last year's Mains, 15 marks) <span class="timestamp">1:41:56 – 1:43:27</span></h3>
+  <ul>
+    <li><em>How does nanotechnology offer significant advancements in the field of agriculture? How can this technology help to uplift the socio-economic status of farmers?</em> Students were given ~11 minutes (the recording skips the writing time, 1:44–1:55). Online students send answers in personal chat.</li>
+  </ul>
+  <h3>Feedback — the template <span class="timestamp">1:55:46 – 2:18:36</span></h3>
+  <ul>
+    <li><strong>Template for every question:</strong> (1) <strong>underline keywords</strong>; (2) <strong>copy the headings from the question</strong> and make a structure; (3) if content is not remembered, that is fine — <em>keyword identification and structure</em> are most important; (4) intro, body, conclusion; in the body show exactly what was asked, do not innovate.</li>
+    <li><strong>Keywords in this question:</strong> nanotechnology; advancement in agriculture; upliftment of the farmer. Three keywords → two sub-headings.</li>
+    <li><strong>Intro (≤30 words, precise, no "cutting-edge, advancing" padding):</strong> <em>Nanotechnology involves understanding, manipulating and controlling matter at the nano level; it has great applications in animal husbandry, food packaging, health, defence and semiconductors, but the most important is agriculture.</em> Three lines, one sentence-style, no full stops needed.</li>
+    <li><strong>Body heading 1 (boxed):</strong> "Nano-tech advancements in agriculture" (use the examiner's words — he should not have to find a needle in a haystack). Draw a <strong>diagram</strong> of the field: crops, fertiliser, pesticide, pheromone attractants. The diagram is not time wastage — the flow chart makes the whole answer click.</li>
+    <li><strong>Five points:</strong> (1) <strong>nano-fertilisers</strong> — better absorption because of better bioavailability/increased surface area → reduced input cost; e.g. nano-urea, nano-DAP; (2) <strong>nano-pesticides</strong> — reduce pesticide cost; (3) <strong>pheromones</strong>; (4) <strong>nano precision agriculture</strong>; (5) <strong>nano-priming</strong>; each with one–two lines, underlined. Then <strong>other applications</strong> (agriculture is broad → animal husbandry, food packaging). Do not exceed the word limit.</li>
+    <li><strong>Body heading 2 (boxed):</strong> "Role of nano-tech in socio-economic upliftment" — three/four points: <strong>reduced input cost</strong> (reduced application of fertilisers, pesticides); <strong>better prices</strong> (because of increased farm yields, pheromone/precision use); <strong>reduction in post-harvest wastage</strong>. Points repeat — "this is the art of answer writing".</li>
+    <li><strong>Conclusion:</strong> a specific <strong>Government of India initiative, scheme or project</strong> for agriculture.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 350" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="110" y="6" width="480" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.85" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">LAST YEAR&#x27;S 15-MARKER: nano in agriculture + farmers&#x27; status</text><rect x="4" y="60" width="134" height="100" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="71.0" y="88.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">1 UNDERLINE</text><text x="71.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">keywords:</text><text x="71.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nano - agri</text><text x="71.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">advances -</text><text x="71.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">farmer uplift</text><line x1="138" y1="110" x2="142" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="142" y="60" width="134" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="209.0" y="88.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2 INTRO</text><text x="209.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">(30 words)</text><text x="209.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">define + agri</text><text x="209.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">is most</text><text x="209.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">important</text><line x1="276" y1="110" x2="280" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="280" y="60" width="134" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="347.0" y="88.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 BOX 1</text><text x="347.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Nano-tech</text><text x="347.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">advancements</text><text x="347.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">in agriculture</text><text x="347.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">+ field diagram</text><line x1="414" y1="110" x2="418" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="418" y="60" width="134" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="485.0" y="94.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">4 BOX 2</text><text x="485.0" y="107.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Role of nano</text><text x="485.0" y="119.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">in socio-economic</text><text x="485.0" y="132.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">upliftment</text><line x1="552" y1="110" x2="556" y2="110" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="556" y="60" width="134" height="100" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="623.0" y="94.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">5 CONCLUSION</text><text x="623.0" y="107.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">specific GoI</text><text x="623.0" y="119.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">scheme or</text><text x="623.0" y="132.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">initiative</text><rect x="4" y="190" width="340" height="100" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="174.0" y="224.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">BOX 1 points:</text><text x="174.0" y="237.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">1 nano-fertilisers (urea, DAP)  2 nano-pesticides</text><text x="174.0" y="249.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">3 pheromones  4 precision agriculture</text><text x="174.0" y="262.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">5 nano-priming  + animal husbandry, packaging</text><rect x="358" y="190" width="338" height="100" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="224.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">BOX 2 points:</text><text x="527.0" y="237.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">1 reduced input cost (fertiliser, pesticide)</text><text x="527.0" y="249.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">2 better prices (higher yield)</text><text x="527.0" y="262.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">3 reduced post-harvest wastage</text><text x="350" y="316" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Use the examiner&#x27;s own words as headings - never make him search</text><text x="350" y="338" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Stay within the word limit; structure matters more than recall</text></svg><figcaption>Fig. 8 - Answer template for the agriculture question</figcaption></figure>
+  <h3>Mains time strategy <span class="timestamp">1:55:59 – 2:03:00</span></h3>
+  <ul>
+    <li><strong>Identify first the questions you cannot answer at all</strong> — in every paper, from AIR-1 to the last rank, 1–3 of the 20 questions have no head or tail (e.g. a UNESCO MacBride Commission question in 2015). Drop these from the plan; filling all pages with nonsense is a flawed strategy.</li>
+    <li>The lecturer's order: scan the paper in the first 5 minutes; do the <strong>15-markers</strong> in priority order (your comfort zone first) for about <strong>2 hours 15 minutes</strong> of the 3-hour paper; then the <strong>10-markers in the last ~45 minutes</strong>. Good answers early build confidence (cricket analogy: after 20–30 runs the rhythm comes); later answers flow because structure, points and examples are fresh.</li>
+    <li>Evaluators are subject experts, not one person grading the whole paper, so serial order does not matter. Doing 10-markers in 45 minutes naturally cuts extra intro and conclusion — your raw, practised writing gives precision; giving more time to 10-markers adds only about one mark.</li>
+    <li>State-service marking schemes differ; this applies to UPSC. <strong>Handwriting and presentation</strong> matter first of all: poor handwriting rarely gets an interview call.</li>
+    <li><strong>Discipline rule:</strong> clock <strong>8–9 hours a day on average</strong> over more than a year (including classes), averaged across festival days — otherwise you remain outside the field. Easy papers need memorising; memorising needs writing; "lying in bed with a laptop on the stomach eating chips will not get you IAS".</li>
+  </ul>
+  <h3>Stages of answer writing <span class="timestamp">2:18:36 – 2:21:18</span></h3>
+  <ul>
+    <li><strong>Stage 1:</strong> <strong>content</strong> ("masala, not garbage"). <strong>Stage 2:</strong> <strong>structure</strong> for every question — what will I write, how will I show the heads. <strong>Stage 3:</strong> full-length tests — <strong>10–15 minimum (lecturer is inclined to say ~20 at the current level)</strong>. <strong>Stage 4 (last):</strong> no more full tests — frame the <strong>structure</strong> of all available market questions along with PYQs in 2–3 minutes each and add content; then 4–5 full-length tests 2–3 days before Mains.</li>
+    <li>This class itself builds answer writing (memorise, then write; structure, intro, conclusion). No separate answer-writing course is needed now; after Prelims (next year) 10–15–20 classes of practice are required.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="20" y="20" width="660" height="40" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="44.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">3-HOUR MAINS PAPER (lecturer&#x27;s own strategy)</text><rect x="20" y="80" width="190" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="115.0" y="98.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">First 5 min</text><text x="115.0" y="111.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">scan paper; mark questions</text><text x="115.0" y="123.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">you cannot attempt</text><rect x="215" y="80" width="330" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="380.0" y="105.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">~2h 15m: TEN 15-MARKERS</text><text x="380.0" y="118.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">comfort zone first, priority order</text><rect x="550" y="80" width="130" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="615.0" y="105.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">~45 min</text><text x="615.0" y="118.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">10-MARKERS</text><text x="350" y="168" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Do not force all 20: 1-3 questions are unknown to everyone</text><rect x="20" y="190" width="320" height="50" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="180.0" y="212.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">Why: early good answers build rhythm;</text><text x="180.0" y="225.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">examiners are subject-experts, order is irrelevant</text><rect x="360" y="190" width="320" height="50" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="520.0" y="212.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">10-markers in 45 min: raw, precise;</text><text x="520.0" y="225.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">extra intro/conclusion drops away</text><text x="350" y="268" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Stages: content -&gt; structure -&gt; 10-20 full tests -&gt; structure-only drills -&gt; 4-5 tests before Mains</text><text x="350" y="290" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Average 8-9 study hours/day; handwriting and presentation first</text></svg><figcaption>Fig. 9 - Mains time strategy and stages</figcaption></figure>
+</section>
+
+<section id="mfg">
+  <h2>Manufacturing <span class="timestamp">2:21:18 – 2:27:25</span></h2>
+  <ul>
+    <li><strong>1. Efficient catalysis improves industrial processes.</strong> Manufacturing basically involves reactions; <strong>nano-catalysts</strong> improve them. <strong>Example:</strong> IASST (caption says "Mohali"; IASST is Guwahati — see verify) developed a <strong>copper-oxide catalyst for production of rufinamide</strong>.
+      <br><strong>Box — role of nano-catalysts:</strong> (1) <strong>faster reactions</strong>; (2) <strong>lower temperature and pressure</strong>; (3) <strong>reduced consumption of precious metals</strong>; (4) <strong>lower energy use</strong>; (5) <strong>fewer toxic solvents and by-products</strong> (any efficient reaction does this).</li>
+    <li><strong>2. Protective coatings as nano-composites</strong> provide: <strong>scratch resistance</strong> (like screen guards), <strong>reduced friction</strong> (friction damages manufacturing equipment), <strong>thermal protection</strong> (spacecraft and rockets must be coated with extremely heat-resistant compounds), <strong>hydrophobicity</strong> (as in cars) → <strong>longer component life</strong>. Applications: <strong>automobile, turbines, machine tools, pipelines, ships</strong> (100% contact with water — corrosion), and above all <strong>aircraft</strong>.</li>
+  </ul>
+</section>
+
+<section id="constr">
+  <h2>Construction <span class="timestamp">2:27:25 – 2:34:46</span></h2>
+  <ul>
+    <li><strong>Nano-silica concrete:</strong> fills pores in the <strong>calcium silicate hydrate (C-S-H)</strong> bond, <strong>providing strength to the concrete</strong>. <strong>Principle:</strong> cement is produced from limestone (CaCO<sub>3</sub>); adding water starts chemical reactions and forms C-S-H bonds — stronger bonds, stronger concrete. When bonds form there are inevitably voids; these could compromise the strength of the building. Because nano is extremely small, nano-compounds fill the pores so no pores are left → full strength.</li>
+    <li><strong>Example:</strong> <strong>nano fly-ash compounds used in the construction sector</strong>; the Government of India, through several organisations, creates nano-silica and fly-ash compounds — fly ash is a by-product of coal power plants.</li>
+    <li><strong>Self-cleaning surfaces:</strong> <strong>TiO<sub>2</sub> (titanium dioxide)</strong> on <strong>glass and tiles</strong> <strong>breaks down organic dirt under light</strong>, and <strong>water spreads evenly</strong>, ensuring easier cleaning. The nano-film makes water spread rather than bead (same principle as shoe nano-spray). Sold as self-cleaning tiles and window panes.</li>
+    <li><strong>Smart windows:</strong> <strong>electro-chromic materials change colour as per light and heat</strong> and <strong>reduce air-conditioning requirements</strong>. Photochromic glasses (like spectacles) change colour when light interacts with the nano-compound; it blocks sunlight from entering indoors; when the light goes, the window becomes transparent again.</li>
+  </ul>
+</section>
+
+<section id="defence">
+  <h2>Defence and space <span class="timestamp">2:34:46 – 2:42:20</span></h2>
+  <h3>Defence <span class="timestamp">2:34:54 – 2:40:15</span></h3>
+  <ul>
+    <li><strong>Water filtration:</strong> in the field portable water is not always possible; <strong>DRDO</strong> has developed <strong>nano-filters</strong> — pocket-carried, RO-like. <strong>Nano-fibre filters:</strong> small pores, high surface area, low weight; <strong>remove fine particles and contaminants without a bulky filtration system</strong>. <strong>Example:</strong> DRDO's <strong>pocket-sized air-droppable water-filtration system</strong>.</li>
+    <li><strong>Lightweight defence composites:</strong> enhance <strong>mechanical strength, heat conduction, impact absorption and stability</strong>. <strong>Example:</strong> <strong>torpedo propulsion motor</strong> (motor of a torpedo).</li>
+    <li><strong>Armour and protective equipment:</strong> <strong>nano-ceramic armour, protective fibres</strong> (uniforms with protective nano-fibres increase strength); <strong>fire-resistant coating</strong>; <strong>blast-absorbing nano-composites</strong>.</li>
+  </ul>
+  <h3>Space <span class="timestamp">2:40:15 – 2:42:20</span></h3>
+  <ul>
+    <li><strong>Radiation-resistant coatings</strong>; <strong>lightweight structural materials</strong> (less weight → less fuel); <strong>high-density batteries</strong>; <strong>gas and pressure sensors</strong>; <strong>thermal-control electronics</strong>; <strong>GaN (gallium nitride) radio-frequency electronics</strong> — <strong>used by ISRO</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="160" y="6" width="380" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">MANUFACTURING / CONSTRUCTION / DEFENCE / SPACE</text><rect x="4" y="58" width="340" height="122" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="174.0" y="91.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">MANUFACTURING</text><text x="174.0" y="103.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">nano-catalysts: faster, lower</text><text x="174.0" y="116.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">temp+pressure, less precious</text><text x="174.0" y="128.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">metal, less energy, fewer toxics</text><text x="174.0" y="141.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">coatings: scratch, friction,</text><text x="174.0" y="153.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">thermal, hydrophobic</text><line x1="350" y1="40" x2="174" y2="58" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="58" width="340" height="122" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="522.0" y="91.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">CONSTRUCTION</text><text x="522.0" y="103.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nano-silica fills C-S-H pores</text><text x="522.0" y="116.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nano fly-ash</text><text x="522.0" y="128.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">self-cleaning TiO2 glass, tiles</text><text x="522.0" y="141.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">electrochromic smart windows</text><text x="522.0" y="153.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">(less AC)</text><line x1="350" y1="40" x2="522" y2="58" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="192" width="340" height="122" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="174.0" y="225.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">DEFENCE</text><text x="174.0" y="237.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">nano-fibre filters (DRDO</text><text x="174.0" y="250.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">air-droppable)</text><text x="174.0" y="262.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">light composites (torpedo motor)</text><text x="174.0" y="275.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">nano-ceramic armour</text><text x="174.0" y="287.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">fire-resistant, blast-absorbing</text><line x1="350" y1="40" x2="174" y2="192" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="192" width="340" height="122" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="522.0" y="218.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">SPACE</text><text x="522.0" y="231.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">radiation-resistant coating</text><text x="522.0" y="243.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">light structures</text><text x="522.0" y="256.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">high-density batteries</text><text x="522.0" y="268.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">gas + pressure sensors</text><text x="522.0" y="281.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">thermal-control electronics</text><text x="522.0" y="293.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">GaN RF (ISRO)</text><line x1="350" y1="40" x2="522" y2="192" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="342" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Same heads work for any S&amp;T topic: pick the sector, give the example</text></svg><figcaption>Fig. 10 - Sector heads for nano applications</figcaption></figure>
+</section>
+
+<section id="energy">
+  <h2>Clean energy <span class="timestamp">2:42:20 – 3:07:04</span></h2>
+  <ul>
+    <li><strong>Why a separate head:</strong> there was a <strong>2025 Mains</strong> question on the role of biotechnology (as the transcript has it; lecturer says "nano") in ensuring a clean-energy transition. Eventually all technologies — space, nano, bio — have applications across a wide set of sectors; the <strong>heads are the same for any S&amp;T topic</strong>, so even if nothing clicks you can write a full answer.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="190" y="6" width="320" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">ROLE OF NANO IN CLEAN ENERGY</text><rect x="4" y="60" width="166" height="106" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="87.0" y="98.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">SOLAR</text><text x="87.0" y="110.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">efficient cells; perovskite,</text><text x="87.0" y="122.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">quantum dots; self-cleaning,</text><text x="87.0" y="134.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">anti-reflective coatings</text><line x1="350" y1="40" x2="87" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="60" width="166" height="106" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="261.0" y="98.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">GREEN HYDROGEN</text><text x="261.0" y="110.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">semiconductor nano-layers;</text><text x="261.0" y="122.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">nano-catalysts; low-cost</text><text x="261.0" y="134.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">electrolysers</text><line x1="350" y1="40" x2="261" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="60" width="166" height="106" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="435.0" y="104.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">WIND</text><text x="435.0" y="116.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">lighter, stronger blades</text><text x="435.0" y="128.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">anti-corrosion coating</text><line x1="350" y1="40" x2="435" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="60" width="166" height="106" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="609.0" y="104.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">BATTERIES</text><text x="609.0" y="116.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">nano electrodes + carbon</text><text x="609.0" y="128.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">coating; Li, Na, Zn, Al-ion</text><line x1="350" y1="40" x2="609" y2="60" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="4" y="178" width="166" height="106" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="87.0" y="222.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">SUPERCAPACITORS /</text><text x="87.0" y="234.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">SELF-CHARGING</text><text x="87.0" y="246.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">graphene + CNT; MOF</text><line x1="350" y1="40" x2="87" y2="178" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="178" y="178" width="166" height="106" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="261.0" y="222.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">ENERGY HARVESTING</text><text x="261.0" y="234.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">piezo + triboelectric</text><text x="261.0" y="246.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">nano-generators</text><line x1="350" y1="40" x2="261" y2="178" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="352" y="178" width="166" height="106" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="435.0" y="222.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">BIO-ENERGY</text><text x="435.0" y="234.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">nano-catalysts (biodiesel)</text><text x="435.0" y="246.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">nano-enzymes (biomass)</text><line x1="350" y1="40" x2="435" y2="178" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><rect x="526" y="178" width="166" height="106" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="609.0" y="222.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">FUEL CELL</text><text x="609.0" y="234.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">PEM; nano-catalysts</text><text x="609.0" y="246.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">and membrane</text><line x1="350" y1="40" x2="609" y2="178" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar)"/><text x="350" y="316" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Storage / filtration / battery / triboelectric: all use surface area</text><text x="350" y="340" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">2025 Mains asked the clean-energy transition; asked 3 times on green hydrogen</text></svg><figcaption>Fig. 11 - Nano in clean energy</figcaption></figure>
+  <h3>Solar energy <span class="timestamp">2:44:11 – 2:50:00</span></h3>
+  <ul>
+    <li>Solar power is generated by <strong>solar (photovoltaic) cells</strong>; a <strong>module</strong> is a collection of cells. India has achieved sufficient self-sufficiency in <strong>modules</strong> (Waaree, Tata Power Renewable, Adani and others; heavy subsidy), but the <strong>cells</strong> are imported mostly from China. Nano-compounds have different optical and electrical properties; so use them <strong>in the manufacture of efficient solar cells</strong>.</li>
+    <li><strong>Next-generation solar cells:</strong> nano-structures such as <strong>perovskite absorbers</strong> and <strong>quantum dots</strong>, which <strong>absorb a wider solar spectrum</strong>.</li>
+    <li><strong>Problem:</strong> storage and maintenance — dust sticks to cells in deserts; cleaning is costly. <strong>Self-cleaning and anti-reflective solar coatings</strong> (same as car ceramic coating): <strong>hydrophobic and super-hydrophobic coatings reduce dust accretion, water use and reflection</strong>.</li>
+  </ul>
+  <h3>Green hydrogen <span class="timestamp">2:50:00 – 2:54:19</span></h3>
+  <ul>
+    <li><strong>Green-hydrogen production:</strong> (1) <strong>semiconductor nano-layers improve light absorption</strong> and therefore <strong>efficient water splitting</strong>; (2) <strong>nano-catalysts improve the reaction</strong>.</li>
+    <li>An <strong>electrolyser</strong> is the equipment (Chinese companies dominate). Input = water + solar power; output = hydrogen and oxygen. First, nano-layers convert sunlight efficiently into electricity to run the electrolyser (like an AC needing power); second, <strong>low-cost electrolysers because of nano-alloys and nano-compounds</strong> enable efficient water-splitting. The question "role of nano in green hydrogen" can be asked directly; <strong>green hydrogen has been asked three times in recent years</strong> (since the National Green Hydrogen Mission, 2023) — a Prelims-style current-affairs item.</li>
+  </ul>
+  <h3>Wind, batteries, bio-energy <span class="timestamp">2:54:19 – 3:03:20</span></h3>
+  <ul>
+    <li><strong>Wind:</strong> <strong>turbine blades</strong> — nano-compounds make them <strong>lighter and stronger</strong>; <strong>corrosion nano-coating</strong> (at 1 km height wind, moisture and pollutants damage turbines) — "against corrosion".</li>
+    <li><strong>Batteries:</strong> <strong>nano-sized electrodes</strong> + <strong>carbon nano-coatings</strong> improve <strong>conductivity</strong> and therefore <strong>battery life</strong>. <strong>Examples:</strong> <strong>lithium, sodium, zinc and aluminium-ion batteries</strong>. A battery is a storage of charge; storage needs a charging surface → high surface-area nano-compounds.</li>
+    <li><strong>Other applications within clean energy:</strong> <strong>supercapacitors</strong> and <strong>self-charging devices</strong> — e.g. <strong>graphene + carbon nano-tubes</strong>; also <strong>MOFs (metal-organic frameworks)</strong> — the <strong>Nobel for Chemistry</strong> (caption says "this year"; see verify) — which have <strong>large surface area</strong> and therefore ensure <strong>large charge-storage surface</strong>.</li>
+    <li><strong>Energy harvesting:</strong> <strong>piezoelectric and triboelectric nano-composites</strong> convert movement (hand movement, footsteps, vibrations) into <strong>small electrical output</strong>; a <strong>triboelectric nano-generator</strong> was in current affairs last year. "Wherever storage — filtration, battery, triboelectric — nano compounds apply."</li>
+    <li><strong>Bio-energy:</strong> <strong>nano-catalysts assist the bio-diesel reaction</strong>; <strong>nano-enzymes for biomass processing</strong>.</li>
+  </ul>
+  <h3>Fuel cell <span class="timestamp">3:02:54 – 3:06:42</span></h3>
+  <ul>
+    <li>A <strong>hydrogen fuel cell</strong> (the green-hydrogen train from <strong>Jind to Sonipat</strong> was inaugurated by the PM two days earlier, per the lecturer). It uses <strong>hydrogen and oxygen from the air</strong> and generates <strong>water vapour as the only by-product</strong>: <strong>H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</strong>. A fuel cell is the <strong>opposite of an electrolyser</strong> (electrolyser splits water into H<sub>2</sub> and O<sub>2</sub>).</li>
+    <li>Use <strong>nano-particle catalysts</strong> and <strong>nano-particle membranes</strong>; the membrane in a fuel cell is the <strong>PEM — Proton Exchange Membrane</strong> (PEMFC; a question comes every two years; learn the name now, principle in Environment/Energy classes).</li>
+    <li>Why nano works in a membrane: it is a surface; nano-particles have a very high surface-area-to-volume ratio → enabling better proton exchange and better energy production.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="10" y="40" width="130" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="75.0" y="58.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">SUN</text><text x="75.0" y="71.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">solar cell</text><text x="75.0" y="84.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">(nano-layers)</text><rect x="180" y="40" width="150" height="56" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="255.0" y="71.675" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="bold">ELECTRICITY</text><rect x="370" y="40" width="150" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="445.0" y="58.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">ELECTROLYSER</text><text x="445.0" y="71.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">H2O -&gt; H2 + O2</text><text x="445.0" y="84.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">nano-catalysts</text><rect x="560" y="40" width="130" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="625.0" y="58.175" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">GREEN</text><text x="625.0" y="71.675" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">HYDROGEN</text><text x="625.0" y="85.175" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">(H2)</text><line x1="140" y1="68" x2="180" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="330" y1="68" x2="370" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="520" y1="68" x2="560" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="400" y="150" width="260" height="60" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="530.0" y="170.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">FUEL CELL (PEM)</text><text x="530.0" y="183.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">H2 + O2 (air) -&gt; 2 H2O</text><text x="530.0" y="196.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">+ electricity</text><line x1="625" y1="96" x2="560" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="40" y="150" width="300" height="60" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="190.0" y="170.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">Fuel cell = OPPOSITE of electrolyser</text><text x="190.0" y="183.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">only by-product: water vapour</text><text x="190.0" y="196.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal">(Jind-Sonipat hydrogen train)</text><text x="350" y="242" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">PEM = proton exchange membrane: nano-particle catalyst + membrane -&gt; larger surface</text><text x="350" y="268" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Question on fuel cell comes about every two years: learn the name now</text></svg><figcaption>Fig. 12 - Green hydrogen and fuel-cell loop</figcaption></figure>
+</section>
+
+<section id="next">
+  <h2>What is left <span class="timestamp">3:06:42 – 3:08:29</span></h2>
+  <ul>
+    <li><strong>Next head:</strong> <strong>Environment (pollution)</strong> — the same energy examples also belong to environment — and <strong>textiles</strong>, a few applications left.</li>
+    <li>Then <strong>steps taken (~20 minutes)</strong> and <strong>challenges</strong> (~45 minutes–1 hour: a framework of all challenges in S&amp;T), then the way forward. Remaining time stated: <strong>~2.5 hours</strong>; resume 45 minutes after lunch (2:25 pm).</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">In the class, which nano-material was cited for detecting <em>E. coli</em> in milk?</div>
+    <div class="options"><div class="option">A. Silica nano-particles</div><div class="option correct">B. Gold nano-particles</div><div class="option">C. Nano-clay</div><div class="option">D. Titanium dioxide</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Nano-clay is for packaging films; TiO<sub>2</sub> is for self-cleaning surfaces.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">"Theranostics" refers to:</div>
+    <div class="options"><div class="option">A. Therapy by radiation only</div><div class="option correct">B. A single nano-system that combines diagnosis (imaging) with therapy and monitoring</div><div class="option">C. Testing of a vaccine in animals</div><div class="option">D. Cleaning of surgical instruments</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Therapy + diagnostics.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">GEMCOVAC-19, mentioned in the class, is:</div>
+    <div class="options"><div class="option">A. An inactivated whole-virus vaccine</div><div class="option correct">B. An mRNA vaccine that uses a lipid nano-particle</div><div class="option">C. A DNA plasmid vaccine for cattle</div><div class="option">D. A nasal spray antiviral</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Nano-particles protect RNA from degradation.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Nano-silica improves concrete mainly by:</div>
+    <div class="options"><div class="option">A. Making cement from limestone cheaper</div><div class="option correct">B. Filling pores in the calcium silicate hydrate (C-S-H) bonds</div><div class="option">C. Reflecting sunlight</div><div class="option">D. Replacing water in the mix</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> No pores left → full strength.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">In a hydrogen fuel cell (PEMFC), the only by-product is:</div>
+    <div class="options"><div class="option">A. Carbon dioxide</div><div class="option">B. Nitrogen oxides</div><div class="option correct">C. Water vapour</div><div class="option">D. Methane</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O; PEM = proton exchange membrane. An electrolyser does the reverse.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Bioavailability</dt><dd>Fraction of a nutrient or drug absorbed and usable by the body.</dd></div>
+    <div class="glossary-term"><dt>Biomarker</dt><dd>A measurable body parameter indicating health or disease.</dd></div>
+    <div class="glossary-term"><dt>Aptamer</dt><dd>Short DNA/RNA molecule that binds a target; used in biosensors.</dd></div>
+    <div class="glossary-term"><dt>Adjuvant (nano-adjuvant)</dt><dd>Carrier/booster in a vaccine that protects and releases the antigen.</dd></div>
+    <div class="glossary-term"><dt>Liposome</dt><dd>Lipid bubble used to carry drugs.</dd></div>
+    <div class="glossary-term"><dt>Theranostics</dt><dd>Therapy + diagnostics in one system.</dd></div>
+    <div class="glossary-term"><dt>Nanobot</dt><dd>Autonomously moving nano-robot reaching a target site.</dd></div>
+    <div class="glossary-term"><dt>Biofilm</dt><dd>Protective layer of microbes on a surface.</dd></div>
+    <div class="glossary-term"><dt>Scaffold</dt><dd>Supporting structure on which tissue cells attach and grow.</dd></div>
+    <div class="glossary-term"><dt>Electrochromic / photochromic</dt><dd>Materials that change colour with electricity / light.</dd></div>
+    <div class="glossary-term"><dt>Electrolyser</dt><dd>Device that splits water into hydrogen and oxygen.</dd></div>
+    <div class="glossary-term"><dt>PEM</dt><dd>Proton Exchange Membrane in a fuel cell.</dd></div>
+    <div class="glossary-term"><dt>MOF</dt><dd>Metal-organic framework: porous material with huge surface area.</dd></div>
+    <div class="glossary-term"><dt>Triboelectric nano-generator</dt><dd>Converts mechanical movement into small electrical output.</dd></div>
+    <div class="glossary-term"><dt>Perovskite</dt><dd>Crystal structure used for next-generation solar absorbers.</dd></div>
+    <div class="glossary-term"><dt>C-S-H</dt><dd>Calcium silicate hydrate — the strength-giving bond in cement.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Do not make notes from the newspaper, but read it every day; magazine nano articles are not exam material unless it is a major invention.</li>
+    <li>Understand the principle (surface area-to-volume), then <strong>write and memorise</strong> the head lists per sector; examples and institutions give weight.</li>
+    <li>For any S&amp;T question: sector heads (agriculture, animal husbandry, health, manufacturing, construction, defence, space, energy, environment) give a full answer even when content is thin.</li>
+    <li>Use the answer template: underline → boxed headings from the question → 5–6 pointers + examples → diagram → conclusion with a govt initiative.</li>
+    <li>Attempt papers in your comfort order; ~2h15m for 15-markers, ~45 min for 10-markers; never chase all 20.</li>
+    <li>8–9 hours a day on average; handwriting and presentation first.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Kudankulam ransomware by "World Leaks" — nature of data (non-nuclear); Yotta Networks owning one-third to one-quarter of India's data centres; locations (Noida, Bengaluru).</li>
+      <li>NDRI Karnal establishment date ("1920s–30s"); the unnamed Indian organisation for intelligent-packaging sensors; one garbled nano-focused institution.</li>
+      <li>Animal diseases (anthrax, glanders, lumpy skin, canine distemper in lions); Andhra Pradesh shrimp/fisheries claims; Ashok Gulati's stated positions (opinion).</li>
+      <li>Aptamer-based biosensor listed in the Science &amp; Technology ministry annual report; INST Mohali gold nano-biosensor for Parkinson's disease; "fungisome"; the cancer nano-formulation (caption "nano cell"); the nano-silver catheter name (caption "Silvo-guard"); silica-calcium xerogel (caption "zero gel").</li>
+      <li>GEMCOVAC-19 as an mRNA vaccine with a lipid nano-particle; DST's lipid-nano-particle CRISPR-Cas delivery item.</li>
+      <li>"IASST Mohali" — IASST is in Guwahati and INST is in Mohali; copper-oxide catalyst for rufinamide; DRDO air-droppable water filter; torpedo motor; GaN used by ISRO.</li>
+      <li>"Nobel for Chemistry this year" = MOFs — the MOF prize was in 2025, not the lecture year (captions say "this year"); Jind–Sonipat green-hydrogen train inauguration "two days back".</li>
+      <li>"2025 Mains" clean-energy question wording (lecturer says biotechnology and nano interchangeably); last year's 15-marker on nano in agriculture (year not certain); the "December 2025" nanobot article.</li>
+      <li>The lecturer's claim that top athletes recover faster due to nano-scaffolds; his Mains time-allocation strategy is personal, not an official rule.</li>
+      <li>Hindi–English ASR errors throughout; the 1:44–1:55 stretch is student writing time with no audio.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-15_class06-ai-challenges-nanotechnology/notes.html">Class 6</a>. Static: <a href="../static/nanotechnology-static.html">Nanotechnology</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
