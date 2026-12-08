@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earthquakes — Static Reference</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf9f6; color: #1f2328; margin: 0; padding: 30px 20px 80px; line-height: 1.55; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { border-bottom: 3px solid #2f2f6b; padding-bottom: 14px; margin-bottom: 22px; }
+  header h1 { font-size: 1.6em; margin: 0 0 4px; color: #2f2f6b; }
+  header .meta { color: #57606a; font-size: 0.9em; font-family: Arial, sans-serif; }
+  h2 { font-size: 1.2em; color: #2f2f6b; border-left: 4px solid #2f2f6b; padding-left: 10px; margin: 30px 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.93em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef0fb; font-family: Arial, sans-serif; font-size: 0.85em; }
+  ul { padding-left: 22px; } li { margin-bottom: 4px; }
+  .note { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 10px 14px; font-size: 0.9em; margin: 10px 0; }
+  .toc { background: #fff; border: 1px solid #e2ddd4; border-radius: 8px; padding: 12px 18px; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .toc a { color: #2f2f6b; text-decoration: none; margin-right: 14px; display: inline-block; }
+  footer { margin-top: 40px; border-top: 1px solid #e2ddd4; padding-top: 12px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  @media print { body { padding: 8px; font-size: 10pt; } h2 { break-after: avoid; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Earthquakes — Static Reference (Part 1)</h1>
+  <div class="meta">Static layer for GS-1/GS-3 Disaster Management. From Class 13 (definition, zones, causes); effects, gaps and steps follow in the next class. ★ = from the lecture, verify before use. <a href="../index.html" style="color:#2f2f6b;">← Series index</a></div>
+</header>
+<div class="toc"><a href="#def">Definition</a><a href="#pyq">PYQs</a><a href="#terms">Terms</a><a href="#zones">Seismic zones</a><a href="#causes">Causes</a><a href="#code">Code controversy</a></div>
+
+<h2 id="def">1. Definition and mechanism</h2>
+<p>Sudden, sometimes violent shaking of the ground caused by sudden release of stored energy within the earth's crust. Plates (lithosphere) float on asthenosphere; stress builds; plate snaps along a fault plane → seismic waves. Adding/removing load (glacier melt, lake desiccation e.g. Lake Turkana ★, avalanche, blasting) can also trigger.</p>
+
+<h2 id="pyq">2. PYQs</h2>
+<table>
+<tr><th>Year</th><th>Question</th></tr>
+<tr><td>2015</td><td>Earthquake preparedness of India — issues (gaps)</td></tr>
+<tr><td>2021</td><td>Vulnerability of India to earthquake-related hazards; examples in last 3 decades; salient features of disasters caused</td></tr>
+<tr><td>2022</td><td>Coastal erosion causes, effects, management techniques (answer-writing practice)</td></tr>
+</table>
+<p><strong>Structure:</strong> what + vulnerability → causes → effects → gaps → steps (pre/during/post) → way forward.</p>
+
+<h2 id="terms">3. Terms</h2>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Focus</td><td>Origin below the surface</td></tr>
+<tr><td>Epicentre</td><td>Surface point above focus; early warning weakest here</td></tr>
+<tr><td>Aftershock</td><td>Lingering vibration after the main event</td></tr>
+<tr><td>Doublet</td><td>Two similar-magnitude quakes close in time (Venezuela ★)</td></tr>
+<tr><td>Swarm</td><td>Series of quakes in quick succession</td></tr>
+</table>
+
+<h2 id="zones">4. Seismic zones of India (IS 1893:2002)</h2>
+<table>
+<tr><th>Zone</th><th>Area share ★</th><th>Where</th></tr>
+<tr><td>V (very high)</td><td>12%</td><td>Andaman &amp; Nicobar; entire Northeast; northern Bihar (Mithilanchal, Araria); NE Uttarakhand (Valley of Flowers, Nanda Devi, Lipulekh–Kalapani–Pithoragarh); western Himachal (Dhauladhar/Dharamshala); Kashmir Valley; Kutch (Allah Bund)</td></tr>
+<tr><td>IV (high)</td><td>18%</td><td>Northern Bengal (Darjeeling); Bihar north of Ganga; Terai UP; western UP; eastern Haryana (Faridabad, Palwal, Gurugram); northern Punjab; rest of J&amp;K, Himachal, Uttarakhand; Delhi; patches: Sundarbans, Koyna (Satara, Ratnagiri, Sindhudurg, Mumbai coast), south Kutch</td></tr>
+<tr><td>III</td><td>~27%</td><td>Gangetic plain south of Ganga; peninsular mountains (Western Ghats, Harishchandra–Balaghat, Narmada); northern Rajasthan; Eastern Ghats bulge near Andhra</td></tr>
+<tr><td>II</td><td>~43%</td><td>Rest of Peninsular Plateau (no mountains): Tamil Nadu, Karnataka plateau, Odisha, Jharkhand, south Bengal</td></tr>
+</table>
+<div class="note">Total ~59% of India vulnerable ★. Four zones only (no Zone I). Peninsula: mountains → III; none → II.</div>
+
+<h2 id="causes">5. Causes / types</h2>
+<table>
+<tr><th>Type</th><th>Keywords / examples</th></tr>
+<tr><td>Tectonic</td><td>Convergent, divergent, transform; Himalaya (Indo-Australian + Eurasian); Japan, Indonesia, Philippines, Turkey; Venezuela doublet ★</td></tr>
+<tr><td>Volcanic</td><td>Subset of tectonic; Barren Island (Andaman); Krakatoa 1883</td></tr>
+<tr><td>Isostatic</td><td>Mass added/removed: glacier melt (Scandinavia), falling lake/sea level</td></tr>
+<tr><td>Landslide</td><td>Non-tectonic; Tajikistan quake ★</td></tr>
+<tr><td>Avalanche</td><td>W Himalaya, Alps, Alaska</td></tr>
+<tr><td>Meteoritic</td><td>Impact-generated seismic waves</td></tr>
+<tr><td>Human-induced</td><td>Collapse (mines), explosion (chemical/nuclear), reservoir-induced (Koyna 1967)</td></tr>
+</table>
+
+<h2 id="code">6. Building-code controversy ★</h2>
+<p>Proposed BIS seismic code/map would put the Himalayan-foothill plains (Delhi → Bihar → Darjeeling) in the highest zone; Cabinet Secretariat intervened (early this year, as stated) over cost (2–3× building/rent). 2002 map (IS 1893:2002) remains in force.</p>
+
+<footer>Static page from Class 13 · <a href="../2026-07-25_class13-coastal-erosion-eq-part3/notes.html">notes</a> · <a href="coastal-erosion-static.html">Coastal erosion static</a> · <a href="../index.html">Series index</a></footer>
+</div>
+</body></html>

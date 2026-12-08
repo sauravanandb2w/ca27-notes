@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 10: Cryosphere Part 2</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 10 — Cryosphere Part 2: Himalayan Human Security, Arctic Resources, India's Arctic Policy, Arctic vs Antarctic (Satvik Bhan · 23-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "10 Cryosphere Part 02 (23-07-2026)", ~3h11m, Hindi–English mix</span> &middot;
+    <span>Post-lunch half of the 23 July session; completes the cryosphere topic</span> &middot;
+    <span>Track: UPSC GS-1 Geography with GS-2 International Relations links</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>The class works through the <strong>PYQs</strong> that Class 9 set up, as live structured answers: (1) the <strong>human-security challenges of Himalayan ice melt</strong> (water, agriculture, energy, infrastructure, biodiversity, migration and culture); (2) <strong>Arctic resources and why India is interested</strong> (2018 Mains) — with a map of the Northern Sea Route; (3) <strong>"Is Arctic melting beneficial for India?"</strong> — advantages, negatives and geopolitics; (4) <strong>India's Arctic challenges and steps</strong> (Arctic Policy 2022 and its six pillars, Himadri, IndArc, winter expedition, Observer status); and (5) the toughest PYQ, <strong>2020 Mains: how does Arctic-ice melting differ from Antarctic melting in effect on weather and human activities</strong> — with a comparison table. Interleaved are strong exam-method points: write the <strong>question first, then the structure</strong>, use <strong>connectors</strong>, give <strong>keywords, maps and diagrams</strong>.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#method">Answer method and exam advice</a></li>
+    <li><a href="#human">Human-security challenges of Himalayan melt</a></li>
+    <li><a href="#resources">Arctic resources and why India is interested</a></li>
+    <li><a href="#routes">Trade routes, chokepoints and the map</a></li>
+    <li><a href="#benefit">Is Arctic melting beneficial for India?</a></li>
+    <li><a href="#fp">Arctic and India's foreign policy: challenges and steps</a></li>
+    <li><a href="#revise">Revision talk and content consolidation</a></li>
+    <li><a href="#diff">Arctic vs Antarctic: the 2020 PYQ</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Method:</strong> write the PYQ, then <strong>structure and keywords only</strong>; underline keywords; put the examiner-facing facts in boxes; always add a <strong>connector line</strong> from the first part of the body to the second (e.g. "physical challenges remain as discussed above, but the human challenges are a concern"). Geography and internal security are <strong>fact-oriented</strong>; examples, diagrams and maps earn marks. Every subject's PYQs have a fixed type — disasters, for instance, use one language (cyclone, tsunami, GLOF, cloudburst, drought, urban floods).</li>
+    <li><strong>Himalayan human-security challenges:</strong> <strong>water</strong> (dry-season availability; rabi crops; fruits and vegetables before the monsoon; <strong>dual crisis</strong> — excessive melt → floods in summer + drought in dry season; hill states see more rain but less snow → flash floods and landslides), <strong>agriculture / food / nutrition</strong> (terrace cultivation; <strong>apple yields in Himachal</strong>; drying lakes in J&amp;K; contrast with coastal salinisation — <strong>Kuttanad</strong>), <strong>water pollution</strong> (groundwater over-extraction → arsenic, uranium), <strong>energy</strong> (intermittent HEP discharge; more sediment; flushing; Brahmaputra HEP potential unused; reliance on <strong>Indus tributaries post abeyance of the Indus Water Treaty</strong>; water as a geopolitical weapon; <strong>Teesta</strong>; <strong>Ganga Water Treaty</strong> ending this year; China on the Brahmaputra), <strong>infrastructure and livelihoods</strong> (bridges, tunnels, roads, pilgrimage routes, tourism, livestock; disaster-induced displacement), <strong>biodiversity</strong> (northward species shifts; man–animal conflict; vegetation expansion; invasive water-resilient species), <strong>forced migration and cultural insecurity</strong> (transhumants: <strong>Gujjars and Bakarwals</strong>; homogenisation; climate refugees).</li>
+    <li><strong>Arctic resources (2018 Mains: why is India taking keen interest):</strong> NCERT's <strong>six resource heads</strong> — land, water, energy, minerals, marine/food, forest. Arctic fits <strong>energy</strong> (oil, gas; bulk of fossil resources offshore; <strong>~85% per USGS as stated</strong>; diversify from NW Asia/chokepoints Hormuz and Bab-el-Mandeb), <strong>minerals</strong> (critical minerals for the energy transition: nickel, cobalt, copper, molybdenum, rare earths, graphite, PGEs, iron ore; solar cells and EV manufacturing depend on Chinese imports), <strong>fisheries</strong> (food and nutrition security, seafood processing; IUU fishing; global fishing governance; the <strong>BBNJ / High Seas Treaty</strong> under UNCLOS), plus <strong>trade routes</strong> and <strong>polar research</strong>. Forest resources are not applicable. Linked to India's climate goals (net-zero, NDC 3.0), defence-tech, EV and renewables manufacturing.</li>
+    <li><strong>Trade map:</strong> Chennai → Strait of Malacca → <strong>Vladivostok</strong> (<strong>Eastern Maritime Corridor</strong>) → <strong>Northern Sea Route</strong> along the Russian coast → Bering Strait side → Norway/Scandinavian ports (<strong>Tromsø</strong>, ice-free via <strong>North Atlantic Drift</strong>) → <strong>Rotterdam</strong> (mouth of the Rhine). The existing route runs via Bab-el-Mandeb, Suez and the Mediterranean. The <strong>IMEC</strong> (India–Oman–Jebel Ali–Saudi–Jordan) path is "kept aside" by West Asia turmoil. Malacca is a chokepoint more for <strong>China</strong> than India; the NSR reduces its vulnerability.</li>
+    <li><strong>Is Arctic melt beneficial for India? "Yes and no" — opportunity and challenge, same as implications of Arctic melt.</strong> <strong>Advantages:</strong> resource access; trade security and fewer chokepoints; <strong>polar research, science and services</strong> (ice-breakers, ice-class shipping, hydrography with Maldives/Mauritius, remote sensing), <strong>polar insurance</strong> (insurance FDI to 100%), <strong>cryo-preservation of seeds</strong> (Svalbard). <strong>Negatives:</strong> <strong>monsoon instability</strong> (<strong>teleconnection</strong>: pressure systems, Tibetan Plateau, monsoon-break jet stream, Rossby waves, changes in westerlies → extreme monsoon and western-disturbance events); sea-level rise; <strong>geopolitical entanglement</strong> (Russia vs US vs China vs India; strategic access); environmental (oil spills, <strong>black carbon</strong>, permafrost thaw, ocean acidification, biodiversity loss); climate-related instability next door (Bangladesh, Myanmar-Rakhine/Rohingya).</li>
+    <li><strong>India's Arctic challenges:</strong> declining cooperation in the <strong>Arctic Council</strong> (Russia–Ukraine war); <strong>US claims over Greenland</strong>; <strong>Sweden and Finland joining NATO</strong> (32 members); limited cooperation with Arctic states other than Russia/US; <strong>rising Russia–China cooperation</strong> (naval); <strong>China's polar ambitions</strong> (2014 "polar power", "near-Arctic state", <strong>Polar Silk Road</strong>); limited Arctic-suited infrastructure — shipbuilding, icebreaking, no dedicated polar research vessel (<strong>Deep Ocean Mission / Matsya 6000</strong> mentioned); science-led, not commerce-led approach; funding, technology, R&amp;D limits. India is an <strong>Observer</strong> in the Arctic Council and must balance Russia against the other seven (NATO) members.</li>
+    <li><strong>Steps by India:</strong> <strong>Arctic Policy 2022</strong> with <strong>six pillars</strong> — science and research; climate and environmental protection; economic and human development; transportation and connectivity; governance and international cooperation; national capacity building. <strong>Winter expedition</strong> first launched in 2024. <strong>Observer</strong> in the Arctic Council. <strong>2008:</strong> Arctic research base (<strong>Himadri</strong>, Ny-Ålesund, Svalbard) — second developing nation after China to have one. <strong>2014:</strong> multi-sensor moored observatory (<strong>IndArc</strong>, Kongsfjorden, Svalbard). <strong>2016:</strong> atmospheric laboratory. <strong>Bilateral:</strong> PM's recent visit to Norway; deployment of IndArc underwater observatory with a Norway-based Arctic science organisation; cooperation with Russia and Denmark.</li>
+    <li><strong>2020 PYQ (Arctic vs Antarctic):</strong> <em>How does melting of Arctic ice and glaciers of Antarctica differently affect weather patterns and human activities on earth?</em> Keyword: <strong>difference</strong>. Introduce: cryosphere is one unit with several components, and each has a different effect on global climate. Arctic = <strong>ocean + land</strong> (islands, eight Arctic Council nations; floating ice, icebergs, snow, <strong>permafrost</strong>, Greenland ice sheet); Antarctica = <strong>continent</strong> with a land ice sheet, glaciers, ice shelf, sea ice around the coast. <strong>Weather:</strong> Arctic — <strong>Arctic amplification</strong>, CO<sub>2</sub>/CH<sub>4</sub> release, <strong>polar vortex</strong>, AMOC, monsoon teleconnection — direct, faster (atmospheric); Antarctic — mainly <strong>sea-level rise</strong>, <strong>freshwater → ocean stratification</strong> → heat distribution — slower, long-term (oceanic). <strong>Human:</strong> Arctic <strong>direct</strong> (people, infrastructure, resources); Antarctic <strong>indirect</strong> (no permanent population).</li>
+  </ul></div>
+</section>
+
+<section id="method">
+  <h2>Answer method and exam advice <span class="timestamp">0:29 – 17:41</span></h2>
+  <ul>
+    <li><strong>Practice routine:</strong> write the PYQ, think about the answer, then write the <strong>structure and keywords only</strong> (not the full answer). Underline keywords; build the answer around them. "Instead of writing all the test-series questions in the market, build structure; the questions are limited."</li>
+    <li><strong>Subject types are fixed:</strong> physical geography uses cyclone, tsunami, GLOF, disasters, cloudburst, drought, urban floods (eight to nine disasters) in one language, because the question-setter is a geographer. Internal security also has fixed types; "see once and the exam will feel the same". Hence geography and internal security do not need heavy answer writing — they are <strong>content-oriented</strong> (content, examples, diagrams) — whereas Ethics (Paper 4) and some of Paper 2 need writing practice because they are hard to compress. For prelims, a few keywords come from rote; IR is slightly more nuanced; History, Culture, World/Indian Geography, Internal Security, Disaster Management and Science and Tech can be compressed from content. Do not follow the herd with test series in every subject; after structure is clear, 10–20 full-length tests as a final stage.</li>
+    <li><strong>Example question used in class</strong>: <em>"As far as the challenge of Himalayan ice melt is concerned, … human security effects"</em> — one idea: show a <strong>box</strong> with the individual part, then a <strong>connector</strong> from the first part of the body to the second: <em>"Physical challenges remain, as shown above; but it is human challenges which are of concern."</em> Topper copies and others give crisp points; the connector matters for examiners in IR and polity, while in <strong>internal security and geography facts matter</strong> — the examiner's approach is very factual: if you give the fact, you get the number.</li>
+    <li><strong>On FOMO:</strong> the cure for FOMO is hard work. Do not do an answer at 7 am, 8 am and 9 pm; once the structure comes, repeated writing is unneeded — a "hand" that has the pace keeps it, like driving. After you grasp this structure, test series after Prelims become quick: frame each question and discuss over a cup of tea.</li>
+    <li><strong>Recordings and tech:</strong> online recording is available within 24 hours; do not "save it for a day you might require" — focus on study.</li>
+  </ul>
+</section>
+
+<section id="human">
+  <h2>Human-security challenges of Himalayan melt <span class="timestamp">17:41 – 43:33</span></h2>
+  <p><em>Heading: "Human geography related challenges." The bracket says physical challenges remain as discussed; here the human-security concern.</em></p>
+  <h3>1. Water security <span class="timestamp">18:30 – 24:17</span></h3>
+  <ul>
+    <li>Glacier melt affects <strong>dry-season water availability</strong> — in India the dry season is winters plus the <strong>pre-monsoon period</strong> — which affects <strong>rabi cultivation</strong> and the <strong>cultivation of fruits and vegetables before the monsoon</strong>.</li>
+    <li><strong>A dual crisis in glacial belts:</strong> (1) <strong>excessive melt leads to floods</strong> in summers; (2) in the dry season there is susceptibility to <strong>droughts in agricultural regions of North India</strong>.</li>
+    <li><strong>Hilly areas:</strong> people in hilly states drink natural water from melting snow in summer; in Himachal, J&amp;K and Uttarakhand <strong>rainfall is increasing but snow is decreasing</strong> — more rain raises propensity of <strong>flash floods, landslides and slope-stability loss</strong>, while snow ensures water for long periods. Result: <strong>twin crisis for mountain water security</strong>, compounded by <strong>decreased snowfall</strong>, further reducing water security in the dry season (use this phrase: "dry season"). Quote ICIMOD numbers (people in mountains; ~1 million within 10 km of glacial lakes).</li>
+  </ul>
+  <h3>2. Agriculture, food and nutritional security <span class="timestamp">24:17 – 26:44</span></h3>
+  <ul>
+    <li>Intermittent water supply hits irrigation: <strong>terrace cultivation</strong>, <strong>horticulture</strong> (example: <strong>apple yields in Himachal Pradesh</strong>).</li>
+    <li>A photograph in a national daily (last month) showed how <strong>lakes in J&amp;K are drying</strong>, contributing to water insecurity — since sustainable supply from snow is drying for a hilly region like J&amp;K.</li>
+    <li><strong>Contrast with coast:</strong> where water is abundant, <strong>sea-level rise</strong> leads to <strong>aquifer salinisation</strong>, salinisation of agriculture and water penetration into wetlands — the best example is <strong>Kuttanad wetland</strong> (Vembanad Lake area, Achankovil river area; rice cultivation) affected by salinisation. (A side remark about "reasons of water security are totally different for hilly vs coastal".)</li>
+  </ul>
+  <h3>3. Water pollution <span class="timestamp">26:44 – 28:44</span></h3>
+  <ul>
+    <li>Glaciers carry sediments, but sediments act as a <strong>filtering agent</strong>; so the link to pollution is indirect (metal release seen in Alaska is an example, but at small scale in India).</li>
+    <li><strong>Mechanism:</strong> reduced water availability → <strong>increased dependence on groundwater</strong> → <strong>over-extraction</strong> → dissolved substances such as <strong>heavy metals concentrate</strong> — <strong>arsenic, uranium</strong> and other harmful compounds.</li>
+  </ul>
+  <h3>4. Energy security <span class="timestamp">28:44 – 34:26</span></h3>
+  <ul>
+    <li>Himalayan <strong>HEP plants</strong> will face (1) <strong>intermittent flow</strong> — in dam-design terms, "discharge"; (2) increased <strong>sediment load</strong> → <strong>frequent flushing</strong> of reservoirs.</li>
+    <li><strong>Examples:</strong> (i) <strong>Brahmaputra</strong> — HEP potential is <strong>yet to be fully utilised</strong>; (ii) <strong>increased dependence on dams on Indus tributaries post abeyance of the Indus Water Treaty</strong> (the government is not renegotiating: "before Pahalgam we wanted to renegotiate; there is no scope today"). Dams India has built are insignificant in potential — all <strong>run-of-the-river</strong> dams that do not affect natural flow but generate HEP. To use water as a geopolitical weapon (Pakistan calls it "weaponisation of water") India needs <strong>increased dependence on Chenab and Jhelum waters and higher efficiency of HEP plants</strong> — water is not only about energy but also a geostrategic weapon.</li>
+    <li>Same weaponisation is claimed in <strong>Teesta</strong> (with Bangladesh); the <strong>Ganga Water Treaty (30 years) ends this year</strong>; and by the Chinese on the <strong>Brahmaputra</strong> — four examples. A recurring IR question: <em>how is water diplomacy an opportunity and also a challenge with respect to declining South Asia relationships?</em></li>
+  </ul>
+  <h3>5. Damage to infrastructure and livelihoods <span class="timestamp">34:26 – 36:12</span></h3>
+  <ul>
+    <li><strong>Infrastructure:</strong> bridges, tunnels, roads, highways, and the biggest right now — <strong>pilgrimage routes</strong>; <strong>decline in tourism</strong>; <strong>livestock stress</strong> because of water insecurity; and <strong>disaster-induced displacement</strong>.</li>
+  </ul>
+  <h3>6. Biodiversity loss <span class="timestamp">36:12 – 39:02</span></h3>
+  <ul>
+    <li><strong>Northward migration of species</strong> (example in the lecture: tigers) leading to <strong>man–animal conflict</strong>.</li>
+    <li><strong>Territorial expansion of tropical-temperate vegetation</strong> affecting local vegetation — example: <strong>deodar trees</strong> and <strong>reduced expansion in the western Himalayas</strong>.</li>
+    <li><strong>Expansion of invasive species</strong> (they are water-resilient: able to address water insecurity).</li>
+  </ul>
+  <h3>7. Forced migration and cultural insecurity <span class="timestamp">39:02 – 43:04</span></h3>
+  <ul>
+    <li>Himalayan ice melt is not just ice loss but also leads to (1) <strong>forced climate-induced migration</strong>, and (2) <strong>shift in practices of transhumance</strong> — example: <strong>Gujjars and Bakarwals in J&amp;K</strong> — and <strong>cultural insecurity</strong> through loss of culture, livelihood and <strong>homogenisation</strong> due to climate-induced displacement.</li>
+    <li>Several villages in Himachal and Uttarakhand have tribes practising transhumance; reduced water availability changes the climate of the region, and their entire culture (moving down in winters and up in summers) is affected; they become <strong>climate refugees</strong>; the local biodiversity that tourists want (cultural and ecological tourism) also becomes a concern.</li>
+    <li>"A tough question — the toughest level in geography. They can stretch it, but the PYQ says they haven't." Cryosphere melt changes everything connecting the geography of a region: physical aspects, climate, river regime, circulations, albedo, sea-level rise, and effects on humans — water, food, agriculture, nutritional security (milk production), and cultural insecurity from losing inherent culture and livelihood, as in the dispute you see in Manipur.</li>
+    <li><strong>Map to draw (one colour, quickly):</strong> Himachal (Lahaul and Spiti), glaciers in Uttarakhand, areas of reduced agricultural effect; upper reaches for water insecurity and the North Indian plain; add declined HEP potential if time allows. Draw the glacier map of India from ICIMOD diagrams (they show rising glacial-lake propensity across the Himalayas).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">HIMALAYAN MELT: 7 HUMAN-SECURITY HEADS</text><rect x="8" y="56" width="166" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="91.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">WATER</text><text x="91.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">dry-season loss;</text><text x="91.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">floods + drought</text><rect x="182" y="56" width="166" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="265.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">AGRI / FOOD</text><text x="265.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">terraces, apple,</text><text x="265.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">J&amp;K lakes</text><rect x="356" y="56" width="166" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="439.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">POLLUTION</text><text x="439.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">groundwater: arsenic,</text><text x="439.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">uranium</text><rect x="530" y="56" width="166" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="613.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ENERGY</text><text x="613.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">HEP flow, silt;</text><text x="613.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Indus, Teesta</text><rect x="8" y="156" width="226" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="121.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">INFRASTRUCTURE</text><text x="121.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">roads, bridges,</text><text x="121.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">pilgrimage, tourism</text><rect x="241" y="156" width="226" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="354.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">BIODIVERSITY</text><text x="354.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">species shift north;</text><text x="354.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">invasives</text><rect x="474" y="156" width="226" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="587.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">MIGRATION + CULTURE</text><text x="587.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Gujjars, Bakarwals;</text><text x="587.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">homogenisation</text><text x="350" y="268" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Connector: physical challenges remain, but human security is the concern</text><text x="350" y="294" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Contrast coast: sea-level rise -&gt; salinisation (Kuttanad)</text><text x="350" y="316" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Map: Lahaul-Spiti, Uttarakhand, J&amp;K, plains</text></svg><figcaption>Fig. 1 - Himalayan melt: human-security heads</figcaption></figure>
+</section>
+
+<section id="resources">
+  <h2>Arctic resources and why India is interested <span class="timestamp">43:33 – 1:14:00</span></h2>
+  <p><em>Heading: "Arctic resources" — "the most important topic". The 2018 Mains question: <strong>Why is India taking keen interest in the resources of the Arctic region?</strong> (The lecturer calls this the complete answer for what is being written.)</em></p>
+  <h3>Structure of the answer <span class="timestamp">49:46 – 54:07</span></h3>
+  <ul>
+    <li>The Arctic is <strong>not in India's immediate or extended neighbourhood</strong>, but it is a <strong>strategic force multiplier</strong>. Tactics are short-term; strategy is long-term. Analogy: the recent US–Israel war on Iran may have given tactical gains (infrastructure destroyed; leaders killed) but whether it was a strategic success is yet to be seen.</li>
+    <li>Any country aspiring to be a great power wants the Arctic. <strong>China</strong> has officially led policy on the Arctic: it considers the Arctic a field/arena for China (a statement attributed to Xi Jinping) — so strategic. Intro in the body: like an NCERT, give two to three points up front, then substantiate. <strong>Why important?</strong> energy security; critical mineral security; trade and shipping access; supply-chain resilience (reducing dependence on Bab-el-Mandeb, Suez and Hormuz); polar research.</li>
+    <li>India does not openly acknowledge all five; it is part of policy, but India does not go "full gas" like others. The <strong>US has a clear policy on Greenland</strong> — critical minerals; the Arctic Council worry: another contender would appear. India is an Observer, so it speaks carefully.</li>
+  </ul>
+  <h3>Polar research <span class="timestamp">54:07 – 58:23</span></h3>
+  <ul>
+    <li><strong>Polar research</strong> — the Arctic is the best place to study climate change: scientists study <strong>ice cores/logs</strong> — drill into the ice, extract a cylindrical log with preserved layers over millions of years; each layer is analysed to understand how the climate changed over millions of years (<strong>paleoclimate</strong>). Understanding today's climate change requires knowing past trends. Hence it matters for <strong>climate risk management</strong>.</li>
+    <li>The way India officially views the Arctic: a region for <strong>sustainable development and climate-related studies</strong> — "but actually it is something else".</li>
+  </ul>
+  <h3>The resource list (NCERT's six heads) <span class="timestamp">58:32 – 1:02:09</span></h3>
+  <ul>
+    <li>Resources in geography: <strong>land, water, energy, mineral, food (marine), forest</strong> — "bring them in like a sponge; zoom in and out". Write "Resources" in brackets with land as a resource, water resource, energy resource, mineral resource, marine/food resource, and forest resource.</li>
+    <li>Forest resource is not applicable (tropical evergreen forest will not appear overnight). Applicable: <strong>energy and minerals</strong>, plus <strong>marine food (fisheries)</strong>.</li>
+  </ul>
+  <h3>Energy <span class="timestamp">1:02:09 – 1:04:28</span></h3>
+  <ul>
+    <li>Contains <strong>oil, gas</strong>; the <strong>bulk of fossil resources is offshore</strong> — as per <strong>USGS ~85%</strong> (as stated; exact numbers not required).</li>
+    <li>Important for <strong>energy security</strong>, and for the <strong>recent need to diversify away from North-West Asia and global chokepoints</strong>: examples <strong>Hormuz and Bab-el-Mandeb</strong>.</li>
+  </ul>
+  <h3>Minerals <span class="timestamp">1:04:28 – 1:09:39</span></h3>
+  <ul>
+    <li>Not just any minerals: <strong>critical minerals</strong>. Keyword: <strong>energy transition away from fossil fuels</strong>.</li>
+    <li><strong>Examples:</strong> <strong>nickel, cobalt, copper, molybdenum</strong>; <strong>rare earth elements</strong> (China is the largest producer; also a group of elements starting with G — gallium/germanium — discussed; <strong>graphite</strong>; <strong>PGE</strong> (platinum group elements); <strong>iron ore</strong>; and generally <strong>REE</strong> (lanthanide-actinide series in the periodic table). Rare earths came straight into Prelims this year (as stated). India is trying to secure <strong>Sri Lanka</strong> for graphite.</li>
+    <li><strong>Why for India:</strong> important for India's <strong>climate ambitions</strong> — net zero by 2070, <strong>NDC 3.0</strong> commitments — and for <strong>defence tech, EV manufacturing and renewable energy manufacturing</strong>: India depends on imported <strong>solar cells from China</strong> to assemble modules; raw material is a strategic Achilles' heel; to make solar cells, critical minerals are required.</li>
+  </ul>
+  <h3>Fisheries <span class="timestamp">1:09:39 – 1:14:00</span></h3>
+  <ul>
+    <li><strong>Fisheries as a resource</strong> — important for <strong>food and nutritional security</strong> (increasing protein consumption); <strong>sea-food processing</strong>; <strong>IUU (illegal, unregulated, unreported) fishing</strong> perspective; and <strong>global fishing governance</strong> — which country can exploit how much fish.</li>
+    <li><strong>BBNJ</strong> (Biodiversity Beyond National Jurisdiction) — the <strong>High Seas Treaty</strong> approved last year, negotiated under <strong>UNCLOS</strong> (adopted 1982; came into force 1994): the major problem is that the treaty has not been able to give agencies under UNCLOS powers to decide the fishing quota on the high seas (open seas beyond any country's jurisdiction); regional lobbies decide quotas. BBNJ is not yet able to address the biggest problem of biodiversity loss.</li>
+    <li><strong>India:</strong> its fishing is mostly <strong>trawlers</strong> — the best technology it has — and this invites criticism; Western players (Japanese, Norwegians, Europeans) are fully mechanised. The Arctic is the next big thing — a platform to take the step ahead and be part of <strong>global fishing governance</strong>; "like Pandora's box opens".</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">ARCTIC RESOURCES (NCERT 6 heads)</text><rect x="8" y="56" width="224" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="120.0" y="80.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ENERGY</text><text x="120.0" y="93.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">oil + gas; bulk offshore</text><text x="120.0" y="105.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">diversify from Hormuz,</text><text x="120.0" y="118.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Bab-el-Mandeb</text><rect x="238" y="56" width="224" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">CRITICAL MINERALS</text><text x="350.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">nickel, cobalt, copper,</text><text x="350.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">REE, graphite, PGE</text><rect x="468" y="56" width="224" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="580.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">FISHERIES</text><text x="580.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">food + nutrition;</text><text x="580.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">IUU; BBNJ governance</text><rect x="8" y="156" width="224" height="60" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.0" y="183.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">LAND / WATER / FOREST</text><text x="120.0" y="195.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">not applicable</text><rect x="238" y="156" width="224" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="183.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">TRADE ROUTES</text><text x="350.0" y="195.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NSR, Eastern Maritime Corridor</text><rect x="468" y="156" width="224" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="580.0" y="183.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">POLAR RESEARCH</text><text x="580.0" y="195.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">ice cores, paleoclimate</text><text x="350" y="248" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Strategic force multiplier: tactics short-term, strategy long-term</text><text x="350" y="274" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Link: net zero 2070, NDC 3.0, EV, solar, defence tech</text><text x="350" y="298" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">2018 Mains PYQ: why India keen on Arctic resources</text></svg><figcaption>Fig. 2 - Arctic resources and why India is interested</figcaption></figure>
+</section>
+
+<section id="routes">
+  <h2>Trade routes, chokepoints and the map <span class="timestamp">1:13:26 – 1:26:22</span></h2>
+  <ul>
+    <li><strong>Apart from resources — trade security:</strong> Arctic sea routes will reduce shipping time and the vulnerability on <strong>chokepoints — the Strait of Hormuz and the Strait of Bab-el-Mandeb</strong> (the "gateway of tears"). Example: the <strong>Northern Sea Route</strong> connecting East and West Russia — opens opportunity for India as it can be connected with <strong>Chennai–Vladivostok</strong>, also called the <strong>Eastern Maritime Corridor</strong>.</li>
+    <li><strong>The map (draw it):</strong> the Kamchatka Peninsula (2025 Prelims asked on a river here), the <strong>Kola Peninsula</strong> and the Scandinavian region; the Baltic Sea (countries around it — "RS FELL GDP"-type mnemonic); <strong>St Petersburg</strong> (Russian port in the west); <strong>Vladivostok</strong> (east). Projection note: Mercator vs equal-area projections stretch regions.</li>
+    <li><strong>Existing route (Chennai → St Petersburg / Europe):</strong> through the Mediterranean via the <strong>Strait of Bab-el-Mandeb</strong> (mark it; no need to write the name in the exam if the location is obvious). <strong>New route:</strong> Chennai → <strong>Malacca</strong> → Vladivostok → the <strong>Northern Sea Route</strong>.</li>
+    <li><strong>The catch behind the catch:</strong> the route passes the <strong>Strait of Malacca</strong> and the <strong>South China Sea</strong> — China can "grab" it. Malacca is a chokepoint for China more than for India; China is already well prepared — carrying out polar research, emerging as a <strong>partner for the Russians</strong>, sharing a small border section with Russia. If the Arctic opens, China's Malacca dependence shrinks: European consignments reach China via this route, bypassing Malacca and the Cape. Starting at the Russian coast: <strong>Rotterdam</strong> (the world's major port on the mouth of the Rhine) is reachable; Norwegian ports (<strong>Tromsø</strong> and others) are kept warm by the <strong>North Atlantic Drift</strong>; goods go from here along the Russian coast, turn around the Bering Strait and reach China. "Entire chokepoint vulnerability is gone — more relevant for China than for us."</li>
+    <li><strong>IMEC in the dustbin:</strong> "IMEC was India–Oman to Jebel Ali — Jebel Ali is hit by missiles — then Saudi Arabia and Jordan; this path is completely blocked; a beautiful project now kept aside given turmoil in West Asia; we did not even ask IMEC in Prelims this year because it vanished from the geopolitical matrix" (the lecturer's speech).</li>
+    <li><strong>Write after ESTABLISHING trade routes:</strong> "trade security" and "also important for polar climate-change research".</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="330" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="44.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">EXISTING ROUTE</text><text x="173.0" y="57.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Chennai -&gt; Bab-el-Mandeb -&gt; Suez</text><text x="173.0" y="69.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">-&gt; Mediterranean -&gt; Europe</text><text x="173.0" y="82.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">chokepoints: Hormuz, Bab-el-Mandeb</text><rect x="362" y="20" width="330" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="44.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">NEW ROUTE</text><text x="527.0" y="57.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Chennai -&gt; Malacca -&gt; Vladivostok</text><text x="527.0" y="69.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">-&gt; Northern Sea Route -&gt; Tromso</text><text x="527.0" y="82.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">-&gt; Rotterdam (Rhine mouth)</text><rect x="8" y="120" width="330" height="60" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="147.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">IMEC (India-Oman-Jebel Ali-</text><text x="173.0" y="159.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Saudi-Jordan): stalled by W. Asia turmoil</text><rect x="362" y="120" width="330" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="147.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">CATCH: Malacca + South China Sea;</text><text x="527.0" y="159.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">NSR matters more for CHINA</text><text x="350" y="212" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Tromso stays ice-free: North Atlantic Drift</text><text x="350" y="238" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Map: Kamchatka, Kola, Baltic, St Petersburg, Vladivostok</text><text x="350" y="262" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Draw map: sets the answer apart</text></svg><figcaption>Fig. 3 - Trade routes and chokepoints</figcaption></figure>
+  <h3>Polar climate-change research (for understanding) <span class="timestamp">1:26:31 – 1:30:08</span></h3>
+  <ul>
+    <li>Climate feedback (albedo, further reinforcing global warming) and the role of <strong>black carbon</strong> — a dangerous short-lived pollutant that damages ice, promotes melting (a negative reinforcement).</li>
+    <li>If CO<sub>2</sub> increases — <strong>ocean acidification</strong>: visible in the Arctic because permafrost releases CO<sub>2</sub> that settles in water; oceans are sinks. "Studying here is like ten times the ability of India to understand climate change in different areas." Paper 3 climate-change questions are simple: effect on <strong>regions</strong> (Himalayas, islands, coastal areas, north Indian plains) and on <strong>society</strong> (elderly, children, sectors of the economy). Climate change will be taken after Diwali/November.</li>
+    <li>Write: <strong>ocean acidification and cryosphere dynamics</strong> as understanding items. "This 250-word answer is ready with a map; the map is very essential — it separates the sharp from the grain."</li>
+  </ul>
+</section>
+
+<section id="benefit">
+  <h2>Is Arctic melting beneficial for India? <span class="timestamp">1:30:08 – 2:01:04</span></h2>
+  <p><em>Next question: "Is Arctic melting beneficial for India?" — in brackets: same as <strong>opportunity and challenges</strong>, same as <strong>implications of Arctic Sea melting</strong>. Answer: yes and no; it is both an opportunity and a challenge. Resources can be accessed only if the ice melts.</em></p>
+  <h3>Advantages <span class="timestamp">1:31:53 – 1:38:18</span></h3>
+  <ul>
+    <li><strong>1. Access to resources</strong> (all that was discussed).</li>
+    <li><strong>2. Trade security and reduction in chokepoint vulnerability.</strong></li>
+    <li><strong>3. Polar research, science and services</strong> along with climate change — Arctic melting creates opportunities for:
+      <ul>
+        <li><strong>Ice-breakers and ice-class shipping.</strong></li>
+        <li><strong>Hydrography studies</strong> (India already does this with Maldives and Mauritius).</li>
+        <li><strong>Remote sensing.</strong></li>
+        <li><strong>Polar insurance:</strong> after the <strong>Insurance Amendment Act</strong> passed last winter/this budget session raising <strong>insurance FDI from 74% to 100%</strong>, global insurers can come in; ship costs have risen after chokepoint shocks; India depends on foreign container lines (when a West Asian war threatens, they prioritise orders from countries like China); ~₹20,000 crore for an Indian shipping line in this year's FY27 budget; the idea: a <strong>polar insurance industry</strong> — "if I want to carry out research in the Arctic and develop an insurance industry like me, and being an observer of the Arctic Council, several African nations would want to explore this area; any expensive thing you buy cannot run unless it has an individual insurance policy" — a big opportunity; India is far behind in polar research, but others are further behind and India can pull them in.</li>
+      </ul></li>
+    <li><strong>4. Preservation of genetic diversity</strong> — <strong>cryo-preservation of seeds in Svalbard</strong> (the Svalbard Global Seed Vault): for a scenario where everything vanishes and biodiversity is already reducing, important species' seeds and DNA are preserved in an extremely cold environment. (The map of the island will be studied at the end of map classes.)</li>
+  </ul>
+  <h3>Negative implications <span class="timestamp">1:38:45 – 2:00:44</span></h3>
+  <ul>
+    <li>Not every melt is bad — but the downside:</li>
+    <li><strong>1. Monsoonal instability.</strong> Keyword: Arctic changes affect <strong>global climate regime</strong> and thereby the <strong>Indian monsoonal regime</strong> — "the biggest threat for us". Justify with the <strong>mechanism</strong> (science): Arctic sea melt leads to <strong>alteration of pressure systems</strong> and heat; most importantly this has a role for the <strong>Tibetan Plateau</strong> and the <strong>monsoon-break jet stream</strong>; the <strong>jet stream</strong> (as in the polar vortex discussion — how the limb comes toward North America), then <strong>Rossby wave patterns</strong> — and the <strong>Indian monsoon</strong> through <strong>teleconnection</strong>.
+      <ul>
+        <li><strong>The chain:</strong> Arctic ice melts → albedo declines → increased solar energy absorption → alters circulation pattern and affects <strong>westerlies</strong> → contributes to <strong>extreme monsoon events</strong>.</li>
+        <li><strong>Why:</strong> Indian rainfall in the monsoon (SW monsoon, moisture from the Arabian Sea striking the Western Ghats, Himalayas) is a monsoonal regime; in winter, <strong>westerlies carry moisture from the Mediterranean</strong> eastward and strike the Himalayas (7,000–8,000 m) causing rain in non-monsoon months. Arctic melting alters the circulation pattern with respect to westerlies — they come <strong>intermittently</strong>, and when they strike the Himalayas, there is a fall of <strong>extreme rain</strong>. This is <strong>teleconnection</strong>: something happening thousands of km away contributes to the biggest worry — monsoon regime instability / climate-risk instability.</li>
+      </ul></li>
+    <li><strong>2. Sea-level rise</strong> and all its implications (physical and human, covered in the table; it will be taken as a separate topic).</li>
+    <li><strong>3. Geopolitics of the Arctic:</strong> increasing strategic significance of the Arctic → <strong>power entanglement and competition between Russia vs the US vs China vs India</strong>; challenge to India's <strong>strategic access</strong> to the region; India's difficult position as an <strong>observer</strong> in the Arctic Council (eight members: US, Canada, Russia, Norway, Sweden, Finland, Iceland, Denmark) — it must balance the growing divide between Russia and the other seven, who are NATO members (Sweden and Finland recently joined); a <strong>shift of Russia towards China</strong>; and <strong>reduced trans-Atlantic cooperation</strong> because of the US government's open claims over Greenland. Once there is a scramble ("it's like space"), competition will only increase; "once we become a member we can play our cards".
+      <ul>
+        <li><strong>China's increasing strategic ambitions:</strong> it calls itself a <strong>near-Arctic state</strong> — "the first dice thrown", directed not at India but at the NATO allies and a hint to Russia: <em>hold my hand and let me be a member; we will even out the balance of power; a Russia–China axis against NATO allies</em>.</li>
+      </ul></li>
+    <li><strong>4. Other environmental implications:</strong> <strong>oil spills</strong> (new access to ocean routes — "no part of the world is left pristine except the Arctic"), <strong>black carbon deposition</strong> (leads to more melting — a negative feedback, continuing), <strong>permafrost thaw</strong>, <strong>ocean acidification</strong> and <strong>biodiversity loss</strong>; and <strong>climate-related instability</strong> in neighbouring countries — submergence → climate refugees: Bangladesh, Myanmar (Rakhine province and Rohingya); "the neighbours cannot handle refugees; it will all be a concern for India".</li>
+  </ul>
+  <h3>Wrap-up <span class="timestamp">2:00:44 – 2:02:00</span></h3>
+  <ul>
+    <li>"These positive and negative implications hold good even if there is no melting: it is an opportunity and a challenge — a world of resources, trade routes, polar science; challenges: environmental, geopolitical."</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="330" height="20" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="33.675" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">ADVANTAGES</text><rect x="8" y="46" width="330" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="71.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">1. Access to resources</text><rect x="8" y="96" width="330" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="121.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2. Trade security, fewer chokepoints</text><rect x="8" y="146" width="330" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="173.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">3. Polar science + services: ice-breakers,</text><text x="173.0" y="185.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">hydrography, remote sensing, insurance</text><rect x="8" y="212" width="330" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="237.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">4. Seed cryo-preservation (Svalbard)</text><rect x="362" y="20" width="330" height="20" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="33.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">NEGATIVES</text><rect x="362" y="46" width="330" height="60" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="73.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">1. MONSOON instability: teleconnection</text><text x="527.0" y="85.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">albedo -&gt; circulation -&gt; westerlies</text><rect x="362" y="112" width="330" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="132.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">2. Sea-level rise</text><rect x="362" y="152" width="330" height="54" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="176.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">3. Geopolitics: Russia vs US vs China vs India;</text><text x="527.0" y="188.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">observer status</text><rect x="362" y="212" width="330" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="237.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4. Oil spills, black carbon, refugees</text><text x="350" y="288" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Opportunity AND challenge: same as &quot;implications&quot;</text><text x="350" y="312" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Answer: yes and no; resource access needs melt</text></svg><figcaption>Fig. 4 - Is Arctic melt beneficial for India?</figcaption></figure>
+</section>
+
+<section id="fp">
+  <h2>Arctic and India's foreign policy: challenges and steps <span class="timestamp">2:02:00 – 2:25:30</span></h2>
+  <p><em>Sub-heading: <strong>Arctic and India's foreign policy.</strong> From resources → geography → melt → now diplomacy: to reach there India needs access (technology, AI, chips, critical minerals) — "forging partnerships: multilateral, bilateral, trilateral". Two parts: (1) challenges for India to reach the Arctic as a region (foreign-policy view); (2) steps already taken, and what else needs to be done.</em></p>
+  <h3>Challenges <span class="timestamp">2:03:45 – 2:16:35</span></h3>
+  <ul>
+    <li><strong>1. Declining cooperation within the Arctic Council</strong> — because of the <strong>Russia–Ukraine war</strong>.</li>
+    <li><strong>2. US claims over Greenland.</strong></li>
+    <li><strong>3. Sweden and Finland joining NATO</strong> — NATO has <strong>32 members</strong> (a question in Prelims for two recent years; this year a very easy question on the EU, euro zone, with Bulgaria becoming a euro-zone nation; NATO nations, non-NATO/non-EU/non-euro nations — all to be studied for the Prelims IR section).</li>
+    <li><strong>4. Limited cooperation with Arctic states</strong> — all except Russia (a "marriage made in heaven") and the USA (which one always wishes could be). The Arctic Council countries: Norway, Sweden, Finland, Denmark, Iceland, Canada (PM visit list: Norway, Denmark, Finland, Netherlands; with Canada's PM Mark Carney ("Maike Carney" in captions) — kept aside from the Nordic summit): India's geopolitical engagement is limited. <strong>Reason for the Nordic visit:</strong> a <strong>bypass</strong> to reach the Arctic Sea and increase stakes in becoming a Council member — to hold the other group within the Council, because the one on the other side, Russia, is already engaging with China. The Council works by <strong>consensus</strong>, as in BRICS (every member must approve); India is wary of BRICS becoming a wall or BRICS Plus.</li>
+    <li><strong>5. Increasing Russia–China cooperation</strong> — specifically <strong>naval cooperation</strong>: not in the Arctic as such but in defence terms — adding a long-term strategic concern for India.</li>
+    <li><strong>6. China's polar ambitions:</strong> in <strong>2014</strong> China called itself a <strong>polar power</strong> — that was the first year for India too (we did not take the Arctic into consideration then); later China called itself a <strong>near-Arctic state</strong>; also has <strong>connectivity ambitions</strong> through the <strong>PSR — Polar Silk Road</strong> — part of the BRI. (The lecturer ties it to "wherever you want to go, China has already gone" — and to China's Tiangong and the Axiom stations: two space stations exist.)</li>
+    <li><strong>7. Limited Arctic-suited infrastructure:</strong> limited shipbuilding capabilities; limited investment in ice-breaking; lack of a <strong>dedicated polar research vessel</strong>; India lacked a "Samudrayaan" until the government approved the <strong>Deep Ocean Mission (DOM)</strong>; early this year 2–3 Indians went under a French mission to ~4.5 km below the surface; <strong>Matsya 6000</strong> is planned to reach 6,000 m with three (the lecturer says four) aquanauts — wanted for polar research too. Our station used to work only in summers.</li>
+    <li><strong>Remark in a box: Russia has 11 nuclear submarines</strong> capable of launching long-range nuclear weapons; <strong>eight of them are based in Kola</strong> (Kola Peninsula) — the lecturer's recitation; Kola, Yamal and Kamchatka are the popular peninsulas (Kamchatka most popular); "a few more are studied on the map".</li>
+    <li><strong>8. Arctic approach is science-led, not commerce-led:</strong> India views the Arctic only through the lens of <strong>R&amp;D</strong>; the West and China see it as <strong>resources</strong> — "whatever share we get is fine; we say we only do research, and not even in winter because it is cold".</li>
+    <li><strong>Other:</strong> funding; limited technological and R&amp;D development.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">INDIA AND THE ARCTIC: CHALLENGES</text><rect x="8" y="56" width="166" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="81.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Arctic Council</text><text x="91.0" y="94.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">discord</text><text x="91.0" y="106.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(Russia-Ukraine)</text><rect x="182" y="56" width="166" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="265.0" y="88.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">US claims</text><text x="265.0" y="100.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">over Greenland</text><rect x="356" y="56" width="166" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="439.0" y="88.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">NATO 32</text><text x="439.0" y="100.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(Sweden, Finland)</text><rect x="530" y="56" width="166" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="88.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Limited ties</text><text x="613.0" y="100.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">with Arctic states</text><rect x="8" y="146" width="166" height="76" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="181.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Russia-China</text><text x="91.0" y="193.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">naval ties</text><rect x="182" y="146" width="166" height="76" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="265.0" y="174.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">China polar power</text><text x="265.0" y="187.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">2014; near-Arctic;</text><text x="265.0" y="199.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Polar Silk Road</text><rect x="356" y="146" width="166" height="76" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="439.0" y="174.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Weak infrastructure:</text><text x="439.0" y="187.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">no polar vessel;</text><text x="439.0" y="199.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">shipbuilding</text><rect x="530" y="146" width="166" height="76" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="174.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Science-led,</text><text x="613.0" y="187.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">not commerce-led;</text><text x="613.0" y="199.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">funding</text><text x="350" y="256" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">India = Observer; council works by consensus</text><text x="350" y="282" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Nordic visit = bypass to build Council stakes</text><text x="350" y="306" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Russia: 8 of 11 nuclear subs in Kola (as stated)</text></svg><figcaption>Fig. 5 - Challenges for India in the Arctic</figcaption></figure>
+  <h3>Steps taken by the Government of India <span class="timestamp">2:16:35 – 2:25:30</span></h3>
+  <ul>
+    <li><strong>1. Arctic Policy 2022.</strong> The six pillars (not likely in Prelims but easy to recall): <strong>(1) science and research; (2) climate and environmental protection; (3) economic and human development; (4) transportation and connectivity; (5) governance and international cooperation; (6) national capacity building</strong>. (Governance hints: resource governance, maritime governance, fishing governance.)</li>
+    <li><strong>2. Winter expedition</strong> (first launched in 2024, as stated).</li>
+    <li><strong>3. Multilateral cooperation:</strong> <strong>Observer in the Arctic Council</strong>; <strong>2008:</strong> established the Arctic research base (Himadri) and became the <strong>second developing nation</strong> to have one — China was first (China has since declared it is no longer "developing" — a WTO pressure; the lecturer recalls "last year second half"); <strong>2014:</strong> established a <strong>multi-sensor moored observatory</strong> (IndArc) again in <strong>Svalbard</strong>; <strong>2016:</strong> established an <strong>atmospheric laboratory</strong>. <strong>Why:</strong> to study Arctic melting and its effect on the Himalayas and the Indian monsoon.</li>
+    <li><strong>4. Bilateral cooperation:</strong> the <strong>recent visit to Norway</strong> and <strong>deployment of the IndArc underwater observatory</strong> with <strong>Arctic Science</strong> (an organisation/company based in Norway), <strong>along with increasing cooperation with Russia and Denmark</strong>.</li>
+    <li><strong>Overall:</strong> India's steps are very limited because this region is the least prominent in the foreign-policy circles of India — more relevant to the Ministry of Earth Sciences than the Ministry of External Affairs. Despite great-power aspirations (multipolarity, leadership) it matters.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">ARCTIC POLICY 2022: SIX PILLARS</text><rect x="4" y="56" width="110" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="59.0" y="83.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">1 Science +</text><text x="59.0" y="95.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">research</text><rect x="120" y="56" width="110" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="175.0" y="83.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">2 Climate +</text><text x="175.0" y="95.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">environment</text><rect x="236" y="56" width="110" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="291.0" y="83.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">3 Economic +</text><text x="291.0" y="95.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">human dev.</text><rect x="352" y="56" width="110" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="407.0" y="83.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">4 Transport +</text><text x="407.0" y="95.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">connectivity</text><rect x="468" y="56" width="110" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="523.0" y="83.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">5 Governance +</text><text x="523.0" y="95.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">intl. cooperation</text><rect x="584" y="56" width="110" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="639.0" y="83.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">6 National</text><text x="639.0" y="95.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">capacity</text><rect x="8" y="140" width="224" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="120.0" y="159.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2008 HIMADRI</text><text x="120.0" y="172.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Ny-Alesund, Svalbard</text><text x="120.0" y="184.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2nd developing nation</text><text x="120.0" y="197.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">after China</text><rect x="238" y="140" width="224" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="165.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">2014 IndArc</text><text x="350.0" y="178.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">moored observatory,</text><text x="350.0" y="190.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Kongsfjorden</text><rect x="468" y="140" width="224" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="580.0" y="165.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">2016 atmospheric lab</text><text x="580.0" y="178.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">2024 winter expedition</text><text x="580.0" y="190.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Observer, Arctic Council</text><text x="350" y="244" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Bilateral: Norway visit, IndArc deployment; Russia, Denmark</text><text x="350" y="270" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Steps limited: Arctic low in MEA priorities; MoES leads</text></svg><figcaption>Fig. 6 - India steps in the Arctic</figcaption></figure>
+</section>
+
+<section id="revise">
+  <h2>Revision talk and content consolidation <span class="timestamp">2:25:30 – 2:36:18</span></h2>
+  <ul>
+    <li><strong>Revise in class:</strong> memorise during class; one or two days of "decide to memorise this morning" until December gives 3–4 questions in Prelims in topics that will not be taught in the Prelims-specific batch.</li>
+    <li><strong>Handwriting</strong> is the first parameter for selection in a written exam — in Paper 1 an answer from class notes with poor handwriting gets nothing; students have fixed it with 2–3 months' effort.</li>
+    <li><strong>Notes advice:</strong> the lecturer says a more concise, exam-relevant set of notes is hard to find; show them to someone who has cleared the exam with a good rank and knows the exam, not to a lucky qualifier. Make notes for <strong>every topic with PYQs</strong> in mind — Ethics, History, Current Affairs, Geography, Polity, even the Optional (read the PYQs on themes you do not teach, let the brain realise what is asked, and make notes accordingly). <strong>No ChatGPT/PPT summaries</strong> — your brain needs time to absorb; it takes 1–1.5 years at 8–9 hours daily.</li>
+    <li>The atlantic-ocean circulation model taught that day "fits civil-services preparation perfectly": what you need in the exam is <strong>notes</strong>; rote them because the exam is vast; first level is content so that you understand what is asked; leave loose items; the next level is answer writing. Take a push — like a chick breaking an egg.</li>
+    <li><strong>Revision recap:</strong> cryosphere = ice in the world with different manifestations; permafrost given special focus because ice is deep inside and has a significant effect on physical, human and biodiversity aspects; effects of cryosphere melt on physical and human landscape = a <strong>complete answer</strong> for any melting question — Antarctic, Arctic, Himalayas or "cryosphere" — "only your examples change"; Himalayas written separately (physical, stats, effects); then Arctic (2018 question; PM's visit to Norway) — resources, positives and negatives; India's foreign policy: what we are doing and challenges.</li>
+  </ul>
+</section>
+
+<section id="diff">
+  <h2>Arctic vs Antarctic: the 2020 PYQ <span class="timestamp">2:36:18 – 3:07:26</span></h2>
+  <p><em>The last question: <strong>2020 Mains (2–3 October 2020, Covid year):</strong> "How does the melting of Arctic ice and glaciers of Antarctica differently affect weather patterns and human activities on earth?" The keyword is <strong>difference</strong>. Physical geography = geomorphology, climatology, oceanography and biogeography (the NCERT syllabus). "It is a tough nut to crack — a physical-geography question; even for Geography Optional it should not be a PYQ in my opinion."</em></p>
+  <h3>How to frame <span class="timestamp">2:38:44 – 2:46:03</span></h3>
+  <ul>
+    <li>It is not asking the effect of melting; it asks the <strong>difference</strong> in melting — how the Arctic is totally different from the Antarctic in terms of effect on <strong>weather patterns</strong> and <strong>human activities</strong>.</li>
+    <li>Think first; then scribble: recall facts, accumulate, then write well. Introduction (the lecturer's own): <em>"Cryosphere is one unit but has several components, and the effect of each component on global climate is different."</em> Full stop, then a box for the components and their different effects.</li>
+  </ul>
+  <h3>Classroom discussion <span class="timestamp">2:46:03 – 2:52:46</span></h3>
+  <ul>
+    <li><strong>Human activity:</strong> human presence in the Arctic (Russia, Iceland, Greenland, Canada, Alaska) means the effect is greater; Antarctica has no people (research stations only).</li>
+    <li><strong>Antarctica is a continent</strong> — a block of <strong>granitic continental crust</strong> (sial vs sima; basaltic crust) with ice on top. When ice melts there is <strong>albedo loss</strong> but, largely, because it is a huge expanse full of ice, there is <strong>significant sea-level rise</strong> and a <strong>significant fresh-water release</strong> into the top layers of the ocean; the bottom layers, heavier, stay <strong>stratified</strong> — "like cream on milk"; fluctuating ocean circulations are then <strong>stalled</strong> (as in AMOC), affecting the natural balance of <strong>heat transfer</strong> → weather → climate. <strong>For humans the effect is indirect.</strong></li>
+    <li><strong>The Arctic is a sea</strong> (north of the Arctic Circle is sea; the pole is a point on ice) with small islands and small countries' zones; it has <strong>permafrost</strong> as a stronger representation because there is vegetation (Antarctica doesn't). Permafrost thaw changes everything: <strong>direct emissions into the air</strong> → <strong>Arctic amplification</strong>; indirect effect on global circulations like the <strong>polar vortex</strong> (cold waves in North America) and <strong>teleconnection</strong> (stability of the monsoon regime) and extremes.</li>
+    <li><strong>How the cryosphere reacts</strong> is the question — what is in the cryosphere decides the difference: <strong>ice on land and floating sea ice in Antarctica</strong> versus <strong>sea ice, glaciers, snow, and permafrost in the Arctic</strong>.</li>
+  </ul>
+  <h3>The comparison table <span class="timestamp">2:52:46 – 3:06:11</span></h3>
+  <ul>
+    <li><strong>Nature of the cryosphere:</strong> <strong>Arctic</strong> — floating ice (iceberg: the Titanic hit one on its Atlantic crossing), snow, <strong>permafrost</strong>, and <strong>Greenland ice sheet</strong>; broadly <strong>ocean + land</strong> (islands + the eight Arctic Council nations' land). <strong>Antarctica</strong> — primarily <strong>land / continent</strong>: a massive <strong>land ice sheet</strong> containing <strong>glaciers</strong> and <strong>ice shelf</strong> along with <strong>sea ice</strong> around the coast; <strong>ocean</strong> around.</li>
+    <li><strong>Melting impact:</strong> <strong>Arctic</strong> — <strong>sea-level rise</strong> (limited; cannot be denied), <strong>albedo loss</strong> (major) and <strong>permafrost-related effects</strong>. <strong>Antarctica</strong> — <strong>sea-level rise</strong> is the main impact (Thwaites), and albedo; sea-level rise adds fresh water.</li>
+    <li><strong>Weather impact (Arctic):</strong> <strong>Arctic amplification</strong> (via permafrost thaw → CO<sub>2</sub> and CH<sub>4</sub> release); <strong>polar vortex</strong> impact (example North America); <strong>AMOC</strong> (mid-latitude heat balance and regional climate); <strong>effect on the monsoon through teleconnection</strong>. <strong>Weather impact (Antarctica):</strong> <strong>ocean stratification</strong> due to fresh-water addition, which affects <strong>heat distribution and weather patterns</strong>.</li>
+    <li><strong>Mechanism difference:</strong> Arctic weather impact is mainly because of <strong>atmospheric changes</strong> — CO<sub>2</sub>/CH<sub>4</sub> emissions and related feedbacks — <strong>more direct and quicker</strong>; Antarctic weather impact acts through <strong>ocean-system changes</strong> — <strong>long-term and slower</strong>. "One affects weather through the ocean and the other through gas — it is totally different."</li>
+    <li><strong>Human impact:</strong> Arctic — <strong>completely direct</strong> (infrastructure, populations, resources, pipelines, power plants, routes); Antarctic — <strong>indirect</strong> (no permanent population; landslides there matter only to research).</li>
+  </ul>
+  <p><em>Closing: write the intro (<strong>cryosphere is one unit but has several components; the effect of each is different on global climate</strong>), then the box of components and their different effects. "Even if they ask anything on the cryosphere, this will remain your content to attempt that question."</em></p>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 350" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="230" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="123.0" y="26.675" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">DIMENSION</text><rect x="244" y="6" width="220" height="34" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="26.675" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">ARCTIC</text><rect x="470" y="6" width="222" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="26.675" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">ANTARCTICA</text><rect x="8" y="48" width="230" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="123.0" y="77.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Nature</text><rect x="244" y="48" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="71.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">ocean + land: floating ice,</text><text x="354.0" y="83.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">snow, permafrost, Greenland</text><rect x="470" y="48" width="222" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="71.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">continent: land ice sheet,</text><text x="581.0" y="83.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">glaciers, ice shelf, sea ice</text><rect x="8" y="106" width="230" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="123.0" y="135.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Melt impact</text><rect x="244" y="106" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="129.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">albedo, permafrost effects,</text><text x="354.0" y="141.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">limited sea-level rise</text><rect x="470" y="106" width="222" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="129.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">MAIN: sea-level rise;</text><text x="581.0" y="141.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">freshwater to ocean</text><rect x="8" y="164" width="230" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="123.0" y="193.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Weather route</text><rect x="244" y="164" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="181.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">ATMOSPHERIC: CO2 + CH4,</text><text x="354.0" y="193.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">polar vortex, AMOC,</text><text x="354.0" y="205.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">monsoon teleconnection</text><rect x="470" y="164" width="222" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="187.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">OCEANIC: stratification,</text><text x="581.0" y="199.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">heat distribution</text><rect x="8" y="222" width="230" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="123.0" y="251.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Speed</text><rect x="244" y="222" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="251.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">direct, quicker</text><rect x="470" y="222" width="222" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="251.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">long-term, slower</text><rect x="8" y="280" width="230" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="123.0" y="309.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Human impact</text><rect x="244" y="280" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="354.0" y="303.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">DIRECT: people, infrastructure,</text><text x="354.0" y="315.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">resources, routes</text><rect x="470" y="280" width="222" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="581.0" y="303.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">INDIRECT: no permanent</text><text x="581.0" y="315.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">population</text></svg><figcaption>Fig. 7 - Arctic vs Antarctic melting (2020 PYQ)</figcaption></figure>
+  <h3>Closing remarks <span class="timestamp">3:07:26 – 3:10:40</span></h3>
+  <ul>
+    <li><strong>Next:</strong> Saturday — <strong>coastal erosion</strong>, <strong>mining pollution</strong> and possibly <strong>earthquakes</strong> (three–four questions have come); the 2026 batch timeline: classes end around 31 (the lecturer plans a final discussion on the 1st); only <strong>land reforms</strong> to be provided later; two or three tidbits of biotechnology and the political impact of globalisation to be given from his notes (one and a half to two hours).</li>
+    <li><strong>A student's doubt</strong> (desertification increasing along the west coast of the continent with increasing cold water): the lecturer asks for the logic: if fresh water is added the circulation doesn't move — how does the cold water travel? — and invites the question in the personal chat.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which of the following is NOT one of the six pillars of India's Arctic Policy (2022) as taught?</div>
+    <div class="options"><div class="option">A. Science and research</div><div class="option">B. Transportation and connectivity</div><div class="option correct">C. Military basing and territorial claims</div><div class="option">D. National capacity building</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> The six: science and research; climate and environmental protection; economic and human development; transportation and connectivity; governance and international cooperation; national capacity building.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">India's Arctic research base "Himadri" (2008) is located in:</div>
+    <div class="options"><div class="option">A. Greenland</div><div class="option correct">B. Ny-Ålesund, Svalbard</div><div class="option">C. Murmansk</div><div class="option">D. Tromsø</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Also the IndArc moored observatory (2014) in Kongsfjorden, Svalbard; India was the second developing nation after China to have an Arctic research base.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">The Northern Sea Route would benefit India by:</div>
+    <div class="options"><div class="option">A. Increasing dependence on the Strait of Hormuz</div><div class="option correct">B. Reducing dependence on chokepoints such as Bab-el-Mandeb, Suez and Hormuz via a Chennai–Vladivostok–Arctic link</div><div class="option">C. Blocking Russian ports</div><div class="option">D. Replacing the Panama Canal</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Also more relevant for China, for which Malacca is the chokepoint.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">"Teleconnection" in the context of Arctic melt and the Indian monsoon means:</div>
+    <div class="options"><div class="option">A. Direct rainfall from Arctic clouds</div><div class="option correct">B. A change in the Arctic altering circulation (jet stream, Rossby waves, westerlies) that affects monsoon regimes thousands of kilometres away</div><div class="option">C. Satellite communication between poles</div><div class="option">D. Ocean-current transport of ice to India</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The chain: albedo decline → more heat absorbed → altered pressure systems and westerlies → extreme monsoon/winter-rain events.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Which difference between Arctic and Antarctic melting is correct as taught?</div>
+    <div class="options"><div class="option">A. Antarctic melt affects weather mainly via permafrost-released methane</div><div class="option correct">B. Arctic melt affects weather mainly via atmospheric changes (CO<sub>2</sub>/CH<sub>4</sub>, polar vortex, teleconnection) and humans directly; Antarctic melt acts mainly via sea-level rise and ocean stratification, with indirect human effect</div><div class="option">C. Both have identical effects</div><div class="option">D. Antarctica has more permafrost-linked human infrastructure</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Arctic = ocean + land with permafrost and people; Antarctica = continent with an ice sheet and no permanent population.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Human security</dt><dd>Water, food, nutrition, energy, livelihood and cultural security of people.</dd></div>
+    <div class="glossary-term"><dt>Dual crisis</dt><dd>Floods during excessive summer melt plus drought in the dry season.</dd></div>
+    <div class="glossary-term"><dt>Run-of-the-river dam</dt><dd>Dam that generates power without large storage; does not alter natural flow much.</dd></div>
+    <div class="glossary-term"><dt>Transhumance</dt><dd>Seasonal herd movement between lowlands and highlands (e.g. Gujjars, Bakarwals).</dd></div>
+    <div class="glossary-term"><dt>Strategic force multiplier</dt><dd>An asset that enhances a state's long-term strategic power.</dd></div>
+    <div class="glossary-term"><dt>IUU fishing</dt><dd>Illegal, unreported and unregulated fishing.</dd></div>
+    <div class="glossary-term"><dt>BBNJ</dt><dd>Biodiversity Beyond National Jurisdiction (High Seas Treaty) under UNCLOS.</dd></div>
+    <div class="glossary-term"><dt>Critical minerals</dt><dd>Minerals needed for the energy transition: nickel, cobalt, copper, molybdenum, graphite, REEs, PGEs.</dd></div>
+    <div class="glossary-term"><dt>Northern Sea Route</dt><dd>Arctic shipping route along Russia's northern coast.</dd></div>
+    <div class="glossary-term"><dt>Eastern Maritime Corridor</dt><dd>Chennai–Vladivostok sea link.</dd></div>
+    <div class="glossary-term"><dt>IMEC</dt><dd>India–Middle East–Europe Economic Corridor (as discussed, stalled by West Asia turmoil).</dd></div>
+    <div class="glossary-term"><dt>Teleconnection</dt><dd>Distant linkage between climate processes (Arctic and Indian monsoon).</dd></div>
+    <div class="glossary-term"><dt>Rossby waves</dt><dd>Large meanders of the jet stream.</dd></div>
+    <div class="glossary-term"><dt>Black carbon</dt><dd>Short-lived pollutant that darkens ice and promotes melting.</dd></div>
+    <div class="glossary-term"><dt>Near-Arctic state</dt><dd>China's self-description of its Arctic stake.</dd></div>
+    <div class="glossary-term"><dt>Polar Silk Road</dt><dd>China's Arctic connectivity ambition, part of the BRI.</dd></div>
+    <div class="glossary-term"><dt>Himadri / IndArc</dt><dd>India's Arctic research base (2008) and moored observatory (2014) at Svalbard.</dd></div>
+    <div class="glossary-term"><dt>Ice core</dt><dd>Cylindrical sample of layered ice used to reconstruct past climate (paleoclimate).</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Practise framing: question → connector → boxes. Keep the structure; change only the examples (Antarctic, Arctic, Himalayas, "cryosphere").</li>
+    <li>Memorise the seven human-security heads for the Himalayas and the resource list (land, water, energy, minerals, marine/food, forest).</li>
+    <li>Always give a map (Arctic coast, Vladivostok, Chennai, Rotterdam, Svalbard) and a mechanism for scientific claims (teleconnection, AMOC).</li>
+    <li>Know the NATO number (32), the Arctic Council eight, and the six pillars.</li>
+    <li>Hand-writing, hard work and notes keyed to PYQs; avoid AI summaries as a substitute; push through the plateau.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Indus Water Treaty "in abeyance" account, "no scope for renegotiation", Ganga Water Treaty ending this year (30-year term from 1996), run-of-river dam claims.</li>
+      <li>Kuttanad / "Achankovil river" salinisation example; apple yields in Himachal; drying J&amp;K lakes (photograph recalled from a newspaper).</li>
+      <li>USGS "~85% offshore" for Arctic fossil resources; critical-mineral list (the lecturer's partial list with garbled element names; "G…" metal = gallium/germanium); rare earths "asked in Prelims this year".</li>
+      <li>Net zero "by 2017" (captions) — India's net-zero target year is 2070; NDC 3.0 commitments.</li>
+      <li>BBNJ (High Seas Treaty) timeline ("approved last year"), UNCLOS adoption 1982 / in force 1994.</li>
+      <li>Insurance Amendment Act, FDI 74% → 100%; ₹20,000 crore for shipping line in FY27 budget.</li>
+      <li>"Russia has 11 nuclear submarines… eight based in Kola" — not verified.</li>
+      <li>Arctic Policy 2022 six pillars; winter expedition 2024; Himadri 2008 ("second developing nation"); IndArc 2014; atmospheric lab 2016; "Arctic Science" Norway organisation (captions garbled); recent PM Norway visit and Nordic summit.</li>
+      <li>China "polar power" in 2014; "near-Arctic state"; Polar Silk Road; Russia–China naval cooperation.</li>
+      <li>NATO 32 members; Sweden and Finland joined; "Mark Carney" (captions "Maike Carney"); euro zone with Bulgaria (garbled).</li>
+      <li>Titanic route (New York–London) as an iceberg example; Deep Ocean Mission / Matsya 6000 depths and crew ("four" vs three).</li>
+      <li>2018 and 2020 PYQ wording and dates (2–3 October 2020 date from captions); "2025 Prelims river in Kamchatka" remark.</li>
+      <li>The Arctic "has vegetation / Antarctica doesn't" and "Arctic is a sea with the pole a point on ice" — simplifications.</li>
+      <li>Timestamps within the long writing breaks (no audio) are approximate; ASR errors throughout; several lines are asides on exam strategy.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-23_class09-cryosphere-part1/notes.html">Class 9</a>. Static: <a href="../static/cryosphere-static.html">Cryosphere</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
