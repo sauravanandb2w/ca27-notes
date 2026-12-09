@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 15: IPR Part 2</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 15 — Issues Related to IPR (Science &amp; Technology) Part 2: Litigation, Section 3(d), TRIPS-plus, TKDL (Satvik Bhan · 29-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "15 Issues related to IPR Science &amp; Technology Part 02 (29-07-2026)", ~3h37m, Hindi–English mix</span> &middot;
+    <span>Continues Class 14; patent-system merits/demerits and low commercialisation still pending</span> &middot;
+    <span>Track: UPSC GS-3 Science &amp; Technology / Economy</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>Why IPR leads to litigation</strong> (more filings, more complex products, compulsory licensing); (2) <strong>Section 3(d) and the Novartis (Glivec) case, 2013</strong> — evergreening; (3) <strong>TRIPS-plus pressure via FTAs</strong> (EU, US); (4) <strong>Traditional knowledge in medicine</strong>: WHO facts, Global Centre for Traditional Medicine (Jamnagar, 2022), biopiracy (neem, turmeric); (5) <strong>TKDL</strong> — how it works, <em>prior art</em>, 5.2 lakh formulations, 18 patent offices; (6) <strong>pros and cons of opening TKDL</strong>; (7) <strong>other steps</strong> (Section 3(p), Biodiversity Act 2002 and NBA, AYUSH SOFT, institutions: NEIAFMR Pasighat, NIA, CCRAS, CCRS, CSIR TKDL unit). Patent-system issues and low commercialisation are for the next session.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#lit">Why IPR is a source of litigation</a></li>
+    <li><a href="#s3d">Section 3(d), Novartis and evergreening</a></li>
+    <li><a href="#tripsplus">TRIPS-plus through FTAs</a></li>
+    <li><a href="#tk">Traditional knowledge, WHO facts, biopiracy</a></li>
+    <li><a href="#tkdl">TKDL: what it is and how it works</a></li>
+    <li><a href="#access">Opening TKDL: pros and cons</a></li>
+    <li><a href="#steps">Other steps to protect traditional knowledge</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Litigation drivers:</strong> (1) <strong>rising filings</strong> — patents filed in India run to lakhs a year; until about two years ago most were by <strong>multinationals</strong>, now Indians exceed foreigners (about 60:40, as stated), though in South Korea/China domestic filers are about 70–80%; universities such as LPU filed 2,300+ patents in a year (as stated); (2) <strong>more complex products</strong> (a phone/car with 100 patents becomes 200, each a possible suit; royalty on each iPhone); (3) <strong>global value chains</strong> and cheap copies (IP weak in some markets); (4) <strong>compulsory licensing</strong> and <strong>public-health</strong> conflicts; (5) growth of IP lawyering. Litigation is "a good sign of rising awareness" but costly; for a ₹1 lakh+ cancer drug, delay costs lives.</li>
+    <li><strong>Compulsory licence:</strong> under the Patents Act 1970, after <strong>3 years</strong> from grant the government can license a patented drug to others if it is not available reasonably, affordably or worked in India. Even then the original owner litigates.</li>
+    <li><strong>Section 3(d) (2005 amendment):</strong> a new form/salt of a known substance is <strong>not patentable</strong> unless it shows <strong>enhanced efficacy</strong>. In <strong>2013 the Supreme Court rejected Novartis' Glivec</strong> (imatinib mesylate beta-crystalline) application — the model case against <strong>evergreening</strong>; "a wonderful garland" for the Global South; pharmacy of the world.</li>
+    <li><strong>TRIPS-plus:</strong> the EU/US demand data exclusivity, patent-term extension and diluted 3(d) in FTAs; the India–EU FTA needs approval by all <strong>27 members</strong>; a US change of government in 2028 is a watch point; India has resisted so far (new patent rules 2024, as stated).</li>
+    <li><strong>TKDL:</strong> Traditional Knowledge Digital Library — started <strong>2001</strong> by <strong>CSIR and the Ministry of AYUSH</strong> (then Dept of ISM&amp;H) to stop wrong patents. Converts Ayurveda, Unani, Siddha and Sowa-Rigpa formulations and yoga practices into a <strong>patent-examiner-searchable</strong> format in <strong>English, French, German, Japanese, Spanish</strong>. Holds about <strong>5.2 lakh formulations/practices</strong> (as stated), has prevented grant of about <strong>375</strong> patents (stated; flag), and has access agreements with <strong>18</strong> patent offices (last: Australia). It works as <strong>prior art</strong> — existing knowledge that defeats novelty.</li>
+    <li><strong>Defensive vs offensive:</strong> India does <em>not</em> patent traditional knowledge (not a property right; no inventor) but <strong>prevents others patenting it</strong> — a <strong>defensive approach</strong>. Brands (e.g. herbal products) can be sold and branded; they cannot be patented on TK alone.</li>
+    <li><strong>Access:</strong> patent offices have full access (via access agreement with CSIR); businesses, research and educational institutions, practitioners pay (subscription, ~₹2,000/month as stated). If fully open, benefits: easier prior-art search, protection, R&amp;D, wellness products, education/preservation, cultural confidence, visibility and soft power, affordable public health, open knowledge. Costs: <strong>cultural misappropriation</strong> (indirect), commercial exploitation without fair benefit-sharing, <strong>loss of sacred/community context</strong>, unsafe self-medication and exaggerated health claims, <strong>reduced strategic leverage of CSIR</strong> (conditions in access agreements; Himalaya/water leverage analogy), invasive-species risk.</li>
+    <li><strong>Other steps:</strong> <strong>Section 3(p)</strong> of the Patents Act 1970 (as amended 2005) bars patents on inventions that are, in effect, traditional knowledge; <strong>Biodiversity Act 2002</strong>: NBA (Chennai) approval and ABS needed before using Indian biological material or associated knowledge, <strong>before</strong> patent filing; <strong>AYUSH SOFT portal</strong> (Ayurvedic texts into an authentic knowledge repository; tools such as Ayur-Vigyan, as stated); institutions: <strong>NEIAFMR (Pasighat, Arunachal Pradesh)</strong> documenting folk medicine (Pasighat), <strong>National Institute of Ayurveda</strong> (Jaipur), <strong>CCRAS</strong>, <strong>CCRS (Siddha)</strong>, <strong>CSIR-TKDL unit</strong> (third-party observations and pre-grant opposition), digitised manuscripts; <strong>Global Centre for Traditional Medicine</strong> (WHO, Jamnagar, 2022).</li>
+    <li><strong>WHO facts:</strong> about <strong>88% of 194 member states</strong> use traditional medicine (as stated); about <strong>40%</strong> of popular modern (allopathic) drugs derive from natural products. Geopolitically, traditional medicine is a <strong>soft-power</strong> tool (and China promotes TCM at WHO).</li>
+    <li><strong>Scheduling:</strong> next: patent ecosystem, merits/demerits of the Indian Patents Act, low commercialisation, way forward; then earthquake/tsunami and energy.</li>
+  </ul></div>
+</section>
+
+<section id="lit">
+  <h2>Why IPR is a source of litigation <span class="timestamp">0:00 – 48:00</span></h2>
+  <ul>
+    <li><strong>Trend:</strong> about 567–570 GIs now (as stated), still rising. Patent filings in India exceed 1–2 lakh a year; earlier the majority was multinational; in the last two years Indians have overtaken foreigners (about 60:40). Elsewhere (South Korea, China) 70–80% are domestic. Universities: LPU filed 2,300+ patents in a year (as stated). Patents and GIs grew sharply (captions say 180% and 380%; see verify).</li>
+    <li><strong>Global IP is uneven:</strong> a cheap chappal sold ₹5,000 abroad and ₹400 here; if rights were global the artisan would gain; IP absent in some markets leads to cheap copies (China iPhone anecdote; first iPhone 2005, China joined WTO 2001).</li>
+    <li><strong>More technology = more patents per product:</strong> products integrate AI/chips; a car with 100 patents goes to 200; every added feature is a possible lawsuit; phone makers pay royalties per device; processors (A17/A18) may be "not good enough" claims.</li>
+    <li><strong>Compulsory licence:</strong> Indian Patents Act 1970 allows it after <strong>3 years</strong> where the patented drug is not available at an affordable price; a cancer drug may cost ₹1 lakh–₹8 lakh a month; the company invested years of R&amp;D and sues; even if the licence is granted, litigation follows.</li>
+    <li><strong>Lawyers and incentives:</strong> litigation is attractive now; patent attorneys earn heavily; the "right to know your rights" (awareness) is rising.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="162" height="96" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="89.0" y="52.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">MORE FILINGS</text><text x="89.0" y="65.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">lakhs/yr; Indians now</text><text x="89.0" y="78.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">ahead of foreigners</text><text x="89.0" y="91.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">(~60:40)</text><rect x="182" y="20" width="162" height="96" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="263.0" y="52.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">MORE COMPLEX</text><text x="263.0" y="65.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">PRODUCTS</text><text x="263.0" y="78.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">100 -&gt; 200 patents</text><text x="263.0" y="91.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">per car/phone</text><rect x="356" y="20" width="162" height="96" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="437.0" y="52.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">COMPULSORY</text><text x="437.0" y="65.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">LICENCE</text><text x="437.0" y="78.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">after 3 years;</text><text x="437.0" y="91.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">cancer drugs</text><rect x="530" y="20" width="162" height="96" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="611.0" y="65.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">LITIGATION</text><text x="611.0" y="78.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">RISES</text><line x1="170" y1="68" x2="182" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="344" y1="68" x2="356" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="518" y1="68" x2="530" y2="68" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="150" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Also: uneven global IP, cheap copies, rising IP awareness, patent attorneys</text><text x="350" y="178" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Litigation is a sign of awareness, but costs time and lives (drug access)</text><text x="350" y="204" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Use as the &quot;why litigation&quot; half of the answer</text></svg><figcaption>Fig. 1 - Why IPR leads to litigation</figcaption></figure>
+</section>
+
+<section id="s3d">
+  <h2>Section 3(d), Novartis and evergreening <span class="timestamp">48:00 – 1:00:30</span></h2>
+  <ul>
+    <li><strong>Setup:</strong> a patent lasts <strong>20 years</strong> (global norm). On expiry, generic makers (Indian pharma) produce the drug: a ₹1,000 drug falls to ~₹100. Firms try to extend: just before expiry they file a new patent on a tweak (a new salt/polymorph/catalyst) — <strong>evergreening</strong>.</li>
+    <li><strong>India's answer:</strong> <strong>Section 3(d)</strong>, inserted in the 2005 amendment: new forms of a known substance are not an invention unless they show <strong>significantly enhanced efficacy</strong>. The patent office said "fine for the first drug, 20 years done" and refused the tweak.</li>
+    <li><strong>Case:</strong> <strong>Novartis v. Union of India (2013)</strong> — Supreme Court upheld refusal of the patent for <strong>Glivec</strong> (imatinib, a blood-cancer drug); the claim was "struck aside" and Section 3(d) was upheld; it became a model for the Global South. "Be proud of your law."</li>
+    <li><strong>Prelims keywords:</strong> 3(d), evergreening, 2013 SC, 20-year term, generic pre-expiry preparation.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="210" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="113.0" y="45.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">PATENT 20 YEARS</text><text x="113.0" y="58.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">new drug, then generics</text><text x="113.0" y="71.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">(Rs 1000 -&gt; Rs 100)</text><rect x="244" y="20" width="210" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="349.0" y="45.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">EVERGREENING</text><text x="349.0" y="58.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">tweak salt/form/catalyst</text><text x="349.0" y="71.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">file new patent</text><rect x="480" y="20" width="212" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="586.0" y="45.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">SECTION 3(d) (2005)</text><text x="586.0" y="58.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">no patent unless</text><text x="586.0" y="71.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">enhanced efficacy</text><line x1="218" y1="55" x2="244" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="454" y1="55" x2="480" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="100" y="120" width="500" height="60" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="146.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">NOVARTIS (GLIVEC) v. UNION OF INDIA, 2013</text><text x="350.0" y="160.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">Supreme Court upholds refusal</text><text x="350" y="214" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Keywords: evergreening, enhanced efficacy, generics, pharmacy of the world</text><text x="350" y="240" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">TRIPS-plus in FTAs (EU, US) seeks to dilute this clause</text></svg><figcaption>Fig. 2 - Evergreening and Section 3(d)</figcaption></figure>
+</section>
+
+<section id="tripsplus">
+  <h2>TRIPS-plus through FTAs <span class="timestamp">1:00:30 – 1:14:00</span></h2>
+  <ul>
+    <li>Developed countries now seek <strong>TRIPS-plus commitments in FTAs</strong>: extend patents beyond 20 years, dilute 3(d), data exclusivity. India signed or is negotiating FTAs with EU, UK, EFTA; the EU deal must be approved by <strong>all 27 members</strong>.</li>
+    <li>Trade deals as leverage: an FTA cuts tariffs (wine, ₹1 crore cars falling to ~₹60 lakh) but the "hidden agenda" is IP, agriculture and procurement (the US asking China to buy Boeing; EU took 20 years on an FTA).</li>
+    <li>US change of government in 2028 may alter the response; India has held its framework (praised since 2005 and 2013; new rules in 2024, as stated).</li>
+    <li>Model answer line: India balances <strong>innovation vs access</strong>; any dilution of 3(d) would hit generics, "pharmacy of the world".</li>
+  </ul>
+</section>
+
+<section id="tk">
+  <h2>Traditional knowledge, WHO facts, biopiracy <span class="timestamp">1:14:00 – 2:05:00</span></h2>
+  <ul>
+    <li><strong>Examples of traditional knowledge:</strong> turmeric milk (haldi doodh), tulsi, ashwagandha, neem, nutmeg; Unani, Ayurveda, Siddha practices.</li>
+    <li><strong>Geopolitics:</strong> traditional medicine can be a "weapon" (China promotes TCM at the WHO). India hosted the <strong>first Global Centre for Traditional Medicine</strong> at <strong>Jamnagar in 2022</strong> (WHO). <strong>88%</strong> of WHO's 194 members use traditional medicine (as stated); WHO gives facts such as <strong>~40% of drugs from natural products</strong>.</li>
+    <li><strong>Why biopiracy happens:</strong> ancient texts (Sushruta Samhita, Charaka Samhita; ~1st century CE) are in Sanskrit/regional languages that foreign examiners cannot read; the West takes a compound (neem antifungal, turmeric wound healing, nutmeg) and patents the extracted formulation; litigation abroad costs years and crores. The Indian response began in 2001 (CSIR) when it decided to <strong>document knowledge in a form examiners can read</strong>.</li>
+    <li><strong>Why TRIPS flexibility:</strong> TRIPS does not give full property rights to traditional knowledge and did not require disclosure of source of genetic resources; India used TRIPS flexibility to bar such patents (Patents Act ss 3(d), 3(p)). The lecturer warned that leaving the WTO would be "the stupidest advice" — India would need FTAs and MFN clauses with every country.</li>
+    <li><strong>Brand vs patent:</strong> a firm can sell a neem-based product as a brand but cannot patent the antifungal property; India does not patent TK, it <strong>prevents others from doing so (defensive approach)</strong>.</li>
+  </ul>
+</section>
+
+<section id="tkdl">
+  <h2>TKDL: what it is and how it works <span class="timestamp">2:05:00 – 2:26:00</span></h2>
+  <ul>
+    <li><strong>Definition:</strong> Traditional Knowledge Digital Library, started <strong>2001</strong> by <strong>CSIR</strong> and the <strong>Ministry of AYUSH</strong> (as stated). <strong>Purpose:</strong> prevent wrong grant of patents on Indian traditional medicine.</li>
+    <li><strong>What it converts:</strong> traditional medicinal formulations from <strong>Ayurveda, Unani, Siddha (+ Sowa-Rigpa)</strong>, plus <strong>yoga</strong> practices and techniques, ingredients and therapeutic use, into a <strong>searchable, patent-examiner format</strong>, in <strong>English, French, German, Japanese and Spanish</strong>.</li>
+    <li><strong>Size and result:</strong> about <strong>5.2 lakh formulations and practices</strong> (to be memorised, as asked in Mains); about <strong>375</strong> patent applications rejected (PIB; as stated); signed with <strong>18</strong> countries' patent offices (the latest being Australia, as stated).</li>
+    <li><strong>Process (lecturer's example):</strong> an Australian company files for a patent in Australia (can also file in India, but India's examiner will refuse as everyone knows neem). The Australian office checks <strong>prior art</strong> — existing knowledge available in TKDL. If the formulation is found, the patent is rejected. This is the technical term to use: <strong>prior art</strong>.</li>
+    <li><strong>Who can access:</strong> (1) patent offices — full access under an access agreement with CSIR; (2) businesses, research and educational institutions, practitioners — via paid subscription (like a ChatGPT-style plan, ~₹2,000/month, as stated). The government may open it in phases.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="10" width="200" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="108.0" y="35.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">TRADITIONAL KNOWLEDGE</text><text x="108.0" y="48.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">neem, turmeric, nutmeg</text><rect x="250" y="10" width="200" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="35.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">TKDL (CSIR, 2001)</text><text x="350.0" y="48.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">5.2 lakh formulations</text><rect x="492" y="10" width="200" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="592.0" y="35.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">5 LANGUAGES</text><text x="592.0" y="48.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">EN FR DE JA ES</text><line x1="208" y1="38" x2="250" y2="38" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="450" y1="38" x2="492" y2="38" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="100" width="300" height="60" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="158.0" y="127.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">FIRM FILES PATENT</text><text x="158.0" y="140.0" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">(e.g. Australia)</text><rect x="392" y="100" width="300" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="542.0" y="127.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">EXAMINER SEARCHES TKDL</text><text x="542.0" y="140.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">(access agreement; 18 offices)</text><line x1="308" y1="130" x2="392" y2="130" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="196" width="300" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="158.0" y="223.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">FOUND = PRIOR ART</text><text x="158.0" y="236.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">novelty fails</text><rect x="392" y="196" width="300" height="60" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="542.0" y="223.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">PATENT REJECTED</text><text x="542.0" y="236.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">(~375 stated)</text><line x1="308" y1="226" x2="392" y2="226" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="292" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Defensive approach: India does not patent TK; it stops others</text><text x="350" y="318" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Keyword: prior art</text></svg><figcaption>Fig. 3 - How TKDL blocks a wrongful patent</figcaption></figure>
+</section>
+
+<section id="access">
+  <h2>Opening TKDL: pros and cons <span class="timestamp">2:26:00 – 3:05:00</span></h2>
+  <h3>Pros of making TKDL openly accessible</h3>
+  <ol>
+    <li><strong>Patent protection:</strong> easier for examiners, researchers and public-interest groups to find prior art and block wrongful patents. Today only about 14–18 offices have access; a Malaysian firm could get a patent where the office has no access, inviting India's wrath and a TRIPS dispute.</li>
+    <li><strong>Research and innovation:</strong> prior art becomes a <strong>starting point for new medicines</strong>, wellness products and research; startups can use it (e.g. amla has ~17× more vitamin C than an orange; Kapiva/Apiva-like brands from Pratapgarh, Rajasthan, as stated). Wellness products need no patent; they need an <strong>ABS</strong> share to farmers.</li>
+    <li><strong>Education and preservation of cultural/traditional knowledge</strong>, cultural confidence (India is heterogeneous, a strength in a globalised world vs homogeneous Western societies).</li>
+    <li><strong>Global visibility and soft power</strong> (yoga, Ayurveda; "land of yogis and sages").</li>
+    <li><strong>Public-health benefit:</strong> open knowledge encourages <strong>affordable, tradition-based health research</strong> (for universities lacking journal subscriptions). Open knowledge is not "Telegram leakage": TK is open; generated knowledge (an individual's invention) still needs IP rights.</li>
+  </ol>
+  <h3>Cons</h3>
+  <ol>
+    <li><strong>Cultural misappropriation:</strong> firms make slight modifications to create patentable products around TK (indirect misappropriation).</li>
+    <li><strong>Commercial exploitation without fair benefit sharing</strong> (a wellness product sells but farmers get little).</li>
+    <li><strong>Disruption of cultural sensitivities:</strong> sacred or community knowledge becomes <strong>decontextualised and simplified</strong>; historically held by communities across generations; "cannot say mine; it is everyone's for centuries".</li>
+    <li><strong>Unsafe self-medication and exaggerated health claims:</strong> overuse of amla/moringa (vitamin A) hurts; highly processed "healthy" snacks; incremental change is the rule.</li>
+    <li><strong>Invasive species risk:</strong> introducing a plant (e.g. turmeric) abroad may become invasive.</li>
+    <li><strong>Weakening strategic purpose:</strong> full openness reduces <strong>CSIR's leverage</strong> in access agreements — conditions it can impose on who gets access and on patent approvals; analogy: Himalaya as strategic lever (rivers to Pakistan/Bangladesh). Once fully open, CSIR loses influence; developed nations could also misappropriate.</li>
+  </ol>
+  <p><em>Net:</em> a phased opening, prioritising domestic research, is the likely path; weigh the dimension in the answer as <strong>benefits (patent protection, R&amp;D, wellness, education, soft power) vs costs (misappropriation, sensitivities, safety, strategic leverage)</strong>.</p>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="340" height="34" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="178.0" y="26.85" text-anchor="middle" font-size="11" fill="#1f4d37" font-weight="bold">PROS OF OPENING TKDL</text><rect x="352" y="6" width="340" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="522.0" y="26.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">CONS OF OPENING TKDL</text><rect x="8" y="50" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="178.0" y="73.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Patent protection (prior art)</text><rect x="352" y="50" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="522.0" y="73.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Cultural misappropriation</text><rect x="8" y="96" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="178.0" y="119.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">R&amp;D, startups, wellness</text><rect x="352" y="96" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="522.0" y="119.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Exploitation w/o benefit share</text><rect x="8" y="142" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="178.0" y="165.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Education, preservation</text><rect x="352" y="142" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="522.0" y="165.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Loss of sacred context</text><rect x="8" y="188" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="178.0" y="211.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Soft power, visibility</text><rect x="352" y="188" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="522.0" y="211.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Unsafe self-medication</text><rect x="8" y="234" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="178.0" y="257.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Affordable public health</text><rect x="352" y="234" width="340" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="522.0" y="257.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Lower CSIR leverage; invasives</text><text x="350" y="300" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Likely route: phased opening, domestic research first</text><text x="350" y="324" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Judge each side with an example</text></svg><figcaption>Fig. 4 - Pros and cons of opening TKDL</figcaption></figure>
+</section>
+
+<section id="steps">
+  <h2>Other steps to protect traditional knowledge <span class="timestamp">3:07:00 – 3:33:10</span></h2>
+  <ul>
+    <li><strong>Section 3(p), Patents Act 1970/2005:</strong> bars patent if the invention is, in effect, traditional knowledge or an aggregation of known properties (different from TKDL, which is documentation). The lesson of the 2001 neem/turmeric disputes was written into the 2005 amendment.</li>
+    <li><strong>Biodiversity Act 2002:</strong> use of Indian biological material and associated knowledge needs approval of the <strong>National Biodiversity Authority (NBA), Chennai</strong>, <strong>before</strong> a patent is filed; benefit sharing with local people. A patent application is separate; the first step is access permission. Prior art alone is not enough; the invention must go <strong>beyond</strong> it.</li>
+    <li><strong>AYUSH SOFT portal:</strong> converts Ayurvedic texts into an authentic knowledge repository with tools such as <em>Ayur-Vigyan</em> (as stated).</li>
+    <li><strong>Institutions for documentation:</strong>
+      <ul>
+        <li><strong>North Eastern Institute of Ayurveda and Folk Medicine Research (NEIAFMR), Pasighat</strong>, Arunachal Pradesh — documents healing practices and folk medicinal claims of tribes. Other tribal examples: <strong>Garo, Khasi, Jaintia</strong> (Meghalaya), who include <strong>traditional bone-setters (TBS)</strong>.</li>
+        <li><strong>National Institute of Ayurveda</strong>, <strong>Jaipur</strong>.</li>
+        <li><strong>Central Council for Research in Ayurvedic Sciences (CCRAS)</strong> and <strong>Central Council for Research in Siddha (CCRS)</strong> — digitise and preserve historical manuscripts.</li>
+        <li><strong>CSIR-TKDL unit</strong> — maintains the database; files <strong>third-party observations and pre-grant opposition</strong> to patent applications touching TK, because the Controller General of Patents, Designs and Trade Marks (CGPDTM) keeps applications open to opposition. NGOs, civil society and even competitors can oppose; a separate unit scrutinises, so applicants cannot evade.</li>
+      </ul>
+    </li>
+    <li><strong>Recent:</strong> <strong>Global Centre for Traditional Medicine</strong>, WHO, <strong>Jamnagar</strong>, 2022 (the lecturer corrects himself on location after a quiz).</li>
+    <li><strong>Sources:</strong> PIB update and the reply by the MoS (AYUSH) to Parliament in mid-March (Budget session); Yearbook; use "safeguards under the Patents Act 2005" as heading in the answer.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">STEPS TO PROTECT TRADITIONAL KNOWLEDGE</text><rect x="8" y="54" width="224" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="120.0" y="80.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">LAW</text><text x="120.0" y="93.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Sec 3(p) Patents Act</text><text x="120.0" y="105.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Biodiversity Act 2002</text><text x="120.0" y="118.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">(NBA Chennai, ABS)</text><rect x="238" y="54" width="224" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="80.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">DATABASE</text><text x="350.0" y="93.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">TKDL (CSIR)</text><text x="350.0" y="105.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">AYUSH SOFT portal</text><text x="350.0" y="118.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">digitised manuscripts</text><rect x="468" y="54" width="224" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="580.0" y="80.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">OPPOSITION</text><text x="580.0" y="93.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">third-party observations,</text><text x="580.0" y="105.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">pre-grant opposition,</text><text x="580.0" y="118.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">TKDL unit</text><rect x="8" y="154" width="224" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="120.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">INSTITUTIONS</text><text x="120.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">NEIAFMR Pasighat, NIA Jaipur,</text><text x="120.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">CCRAS, CCRS</text><rect x="238" y="154" width="224" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="180.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">GLOBAL</text><text x="350.0" y="193.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">WHO Global Centre for</text><text x="350.0" y="205.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Traditional Medicine,</text><text x="350.0" y="218.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Jamnagar (2022)</text><rect x="468" y="154" width="224" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="580.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">AGREEMENTS</text><text x="580.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">18 patent offices</text><text x="580.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">(last: Australia)</text><text x="350" y="276" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Use as the &quot;steps taken&quot; half of the answer</text><text x="350" y="302" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Source: PIB; reply of MoS AYUSH in Parliament</text></svg><figcaption>Fig. 5 - Government steps to protect traditional knowledge</figcaption></figure>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Section 3(d) of the Patents Act, 1970 primarily prevents:</div>
+    <div class="options"><div class="option">A. Patents on plant varieties</div><div class="option correct">B. Evergreening — patents on new forms of known substances without enhanced efficacy</div><div class="option">C. Compulsory licensing</div><div class="option">D. Parallel imports</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Added in 2005; the Supreme Court applied it in the Novartis (Glivec) case, 2013.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">The Traditional Knowledge Digital Library (TKDL) is mainly used to:</div>
+    <div class="options"><div class="option">A. Grant patents on traditional medicines</div><div class="option correct">B. Provide prior art so patent offices can reject wrongful patents on Indian traditional knowledge</div><div class="option">C. Register GIs</div><div class="option">D. License folk healers</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> India's approach is defensive: do not patent TK, prevent others from patenting it.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">TKDL was initiated in 2001 by:</div>
+    <div class="options"><div class="option correct">A. CSIR with the (AYUSH) Department/Ministry</div><div class="option">B. ICAR alone</div><div class="option">C. DPIIT alone</div><div class="option">D. The National Biodiversity Authority</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> CSIR hosts the TKDL unit; AYUSH is a partner.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which is NOT a feature of TKDL as taught?</div>
+    <div class="options"><div class="option">A. Information in five international languages</div><div class="option">B. Access agreements with patent offices</div><div class="option correct">C. Free, unrestricted access for all private companies</div><div class="option">D. About 5.2 lakh formulations/practices</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Patent offices have access; others pay or have restricted access (opening is phased).</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Use of Indian biological resources by a foreign firm requires prior approval from:</div>
+    <div class="options"><div class="option">A. Patent Office, Mumbai</div><div class="option correct">B. National Biodiversity Authority, Chennai (Biodiversity Act 2002)</div><div class="option">C. CSIR-TKDL unit</div><div class="option">D. WHO Centre, Jamnagar</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> ABS permission comes before any patent filing.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Evergreening</dt><dd>Extending monopoly via minor tweaks; barred by Section 3(d).</dd></div>
+    <div class="glossary-term"><dt>Compulsory licence</dt><dd>Government permission for others to make a patented product (after 3 years if unavailable/unaffordable).</dd></div>
+    <div class="glossary-term"><dt>Prior art</dt><dd>Existing knowledge that defeats novelty (TKDL entries are prior art).</dd></div>
+    <div class="glossary-term"><dt>TKDL</dt><dd>Traditional Knowledge Digital Library (CSIR, 2001).</dd></div>
+    <div class="glossary-term"><dt>Biopiracy</dt><dd>Taking and patenting biological/TK resources without consent or benefit sharing.</dd></div>
+    <div class="glossary-term"><dt>Defensive approach</dt><dd>Prevent others from patenting TK rather than patenting it.</dd></div>
+    <div class="glossary-term"><dt>ABS</dt><dd>Access and Benefit Sharing under the Biodiversity Act 2002.</dd></div>
+    <div class="glossary-term"><dt>NEIAFMR</dt><dd>North Eastern Institute of Ayurveda and Folk Medicine Research, Pasighat.</dd></div>
+    <div class="glossary-term"><dt>TBS</dt><dd>Traditional bone setters (Garo, Khasi, Jaintia).</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Use fixed answer frames: <strong>pros–cons of TKDL</strong> (patent protection, R&amp;D, education, soft power, public health vs misappropriation, sensitivity, safety, strategic leverage).</li>
+    <li>Memorise numbers asked in Mains: 5.2 lakh formulations, 18 patent offices, ~375 rejections, 2001, 2005, 2013, 2022.</li>
+    <li>Know Section 3(d), 3(p) and the Biodiversity Act's role in one line each.</li>
+    <li>Content base is limited; consolidate each topic into notes, rewrite in 45–60 minutes after class; handwriting matters (cursive practice for 1–2 months).</li>
+    <li>Two months before Mains, practise answers; post-Diwali social pressure and FOMO; balance study and rest.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Patent/GI growth figures: captions say 180% (patents) and 380% (GI), and also "380% in five years" in Class 14; GI count 567–570; 60:40 foreign vs Indian filing; LPU 2,300+ patents.</li>
+      <li>TKDL: 5.2 lakh formulations; "375 patents rejected" (captions read "375 300"); 18 patent-office agreements, last Australia; 14 vs 18 offices with access; languages; ~₹2,000/month subscription; start year 2001; AYUSH ministry vs Department of ISM&amp;H in 2001.</li>
+      <li>WHO: 88% of 194 members; ~40% of drugs from natural products; Global Centre for Traditional Medicine, Jamnagar, 2022.</li>
+      <li>Novartis (Glivec) 2013 details (compound name, case title) and "struck aside" phrasing are my reading of garbled captions; EU FTA needing 27-member approval; 2024 new patent rules; US 2028 reference.</li>
+      <li>Compulsory licence "after 3 years" (Patents Act); Section 3(p) wording; Biodiversity Act 2002 / NBA Chennai.</li>
+      <li>AYUSH SOFT tools ("Ayur Vigyan") and NEIAFMR Pasighat location; NIA Jaipur; CCRAS/CCRS functions.</li>
+      <li>Many asides (UPSC strategy, hand-writing, cut-offs, food and health) are personal claims.</li>
+      <li>Timestamps approximate; ASR errors throughout.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-29_class14-ipr-part1/notes.html">Class 14</a>. Static: <a href="../static/ipr-static.html">IPR</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

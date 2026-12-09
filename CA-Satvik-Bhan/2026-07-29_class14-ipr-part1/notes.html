@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 14: IPR Part 1</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 14 — Issues Related to IPR (Science &amp; Technology) Part 1: Types of IPR, Laws, Significance (Satvik Bhan · 29-07-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "14 Issues related to IPR Science &amp; Technology Part 01 (29-07-2026)", ~3h31m, Hindi–English mix</span> &middot;
+    <span>Class opens GS-3 IPR; patent depth and issues follow after lunch (not in this video)</span> &middot;
+    <span>Track: UPSC GS-3 Science &amp; Technology / Economy</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>Batch logistics</strong> (what is taught vs self-study; brochure is the contract; earthquake/tsunami/energy follow); (2) IPR as an <strong>abstract, hard-to-structure topic</strong>: the <strong>PYQs</strong> (IPR and life materials 2024; <strong>low commercialisation</strong> of patents; <strong>TKDL</strong>; <strong>significance and litigation</strong>; Indian Patents Act) and a <strong>four-strand structure</strong> (issues → steps → low commercialisation → way forward); (3) <strong>definition and types of IPR with laws</strong> — patent, copyright, trademark, GI, industrial design, semiconductor IC layout-design, plant varieties, biodiversity (ABS) and trade secrets; (4) a <strong>timed answer practice</strong> — <em>in a globalised world IPR assumes great significance and is a source of litigation: discuss</em> — with the <strong>keyword–structure–diagram–content</strong> method; and (5) the model <strong>significance answer</strong>: economic, social, political and geopolitical dimensions, plus <strong>TRIPS vs TRIPS-plus</strong>. Patent law depth, issues, TKDL detail and low commercialisation are for the next session.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#logistics">Batch logistics and scope</a></li>
+    <li><a href="#approach">Why IPR is hard; PYQs; topic structure</a></li>
+    <li><a href="#types">Definition and types of IPR, with laws</a></li>
+    <li><a href="#practice">Answer practice: globalised world, significance, litigation</a></li>
+    <li><a href="#method">Method: keyword, structure, two diagrams, content</a></li>
+    <li><a href="#sig">Model answer: significance of IPR</a></li>
+    <li><a href="#tripsplus">Policy debates: TRIPS and TRIPS-plus</a></li>
+    <li><a href="#geo">Geopolitical significance and soft power</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Scope:</strong> IPR sits in Paper 3 (S&amp;T). Questions in S&amp;T cover 4–5 broad areas: <strong>nanotech</strong> (done), <strong>space</strong> (policy, Indian space sector — in the Prelims batch), <strong>biotechnology</strong> (before Prelims), and trivia-type questions (how S&amp;T helps the common man or a farmer). IPR is "one of the toughest areas to teach" because it is abstract.</li>
+    <li><strong>Four PYQ strands:</strong> (a) <strong>2024: IPR and life materials</strong> — how IPR has played out for life materials; (b) <strong>commercialisation of patents is extremely low</strong> — patents are granted but nobody buys them; universities (IITs, NITs, BITS) are "nowhere in the picture"; (c) <strong>TKDL</strong> — Traditional Knowledge Digital Library (neem twig as toothbrush example; misappropriation by agencies; agreement with Australia a month back, as stated); (d) significance of IPR, with <strong>increased litigation</strong> from rising awareness (a landmark law), and the <strong>Indian Patents Act 2005</strong> (merits/demerits). Also a Prelims example: <strong>RTI vs DPDP</strong> (section 8(1)(j) amended; mentioned as an aside).</li>
+    <li><strong>Structure of the topic:</strong> definition/types → significance (and why it leads to litigation) → TKDL → Patents Act 2005 (positives, negatives, other issues) → <strong>issues</strong> → <strong>steps by government</strong> (laws; Ministry of Commerce year-book chapter; <strong>Controller General of Patents, Designs and Trade Marks</strong> annual report) → <strong>low commercialisation / low patent-approval rate</strong> → way forward (same as R&amp;D problems). Three colours = three strands of PYQs.</li>
+    <li><strong>Definition:</strong> IPR = <strong>legal rights over creations of the mind</strong>, guaranteed by law ("statutory"), usually granted for inventions (patent), brands (trademark), books/films/software (copyright), shapes (design), semiconductor layouts, plant varieties, medicines, GIs. IPR gives rights that can be <strong>sold</strong> (commercialised). Write a simple government-sourced definition; do not memorise one.</li>
+    <li><strong>Types and laws (one-line each):</strong> <strong>Patent</strong> — invention that is <strong>novel</strong> (not existing before), has an <strong>inventive step</strong> and is <strong>capable of industrial application</strong> (product or process; e.g. efficiency-boosting device; regenerative braking, auto-transmission); <strong>Indian Patents Act 1970 (amended 2005)</strong> (asked in Prelims 2013). <strong>Copyright</strong> — creators of literary, dramatic, musical works and producers of cinematograph films; a <strong>bundle of rights</strong> (reproduction, communication to the public, adaptation, translation); <strong>Copyright Act 1957</strong>. <strong>Trademark</strong> — a sign capable of graphical representation that <strong>distinguishes goods and services</strong> (words, letters, numerals, logos, symbols, colour combinations, shape of goods like the Coke bottle, sound marks like the MGM lion roar, "TM" label); <strong>Trade Marks Act 1999</strong>. <strong>GI</strong> — agricultural, natural or manufactured goods originating from a territory, held by a group of producers (Basmati, Darjeeling tea, Guntur chilli, Kanchipuram silk, Kashmir saffron, Mysore sandal soap, Pashmina, Kullu shawl, Mithila makhana, Rosogolla dispute); <strong>Geographical Indications of Goods (Registration and Protection) Act 1999</strong>. <strong>Industrial design</strong> — protects <strong>visual features</strong> (shape, configuration, pattern, composition of lines and colours judged by the eye), not function; <strong>Designs Act 2000</strong>; NID Ahmedabad; Goodyear's blimp. <strong>Semiconductor IC layout-design</strong> — protects the <strong>layout/arrangement</strong> of transistors and circuit elements, <strong>not the chip per se</strong> (e.g. a phone maker's arrangement of an Nvidia H200); <strong>Semiconductor Integrated Circuits Layout-Design Act 2000</strong>. <strong>Plant varieties</strong> — <strong>Protection of Plant Varieties and Farmers' Rights Act 2001</strong> (drought/heat resistant varieties). <strong>Biodiversity Act 2002</strong> — not an IPR per se; <strong>Access and Benefit Sharing (ABS)</strong> via the <strong>National Biodiversity Authority (NBA), Chennai</strong>; <strong>Nagoya Protocol</strong>. <strong>Trade secrets</strong> — no separate Indian statute; protected by <strong>contract (Indian Contract Act 1872)</strong> and confidentiality agreements.</li>
+    <li><strong>Why this matters for the answer:</strong> the lecturer's own example — his lectures leaked on Telegram: copyright violation (Copyright Act 1957), the teaching framework/templates are a <strong>trade secret</strong>; notes translation needs permission (translation right).</li>
+    <li><strong>Answer-practice lesson (2:10 window):</strong> the question was "<strong>In a globalised world IPR assumes great significance and is a source of litigation. Discuss</strong>" — do <strong>not</strong> write why it leads to litigation; write <strong>significance in the globalised world</strong>. The keyword is <strong>globalised world</strong>: students wrote "IPRs are legal rights…" (a definition) and missed the link. A model intro: <em>"In a globalised world marked by free flow of funds, ideas, companies, and borderless movement of skilled labour, IPR has grown (increase in IPR allocations in India and the world) and assumed great significance as a legal right for creations of the mind."</em> Examples: <strong>Huawei</strong> holding 1,000–2,000 patents in 5G (stated); growth in patent filings (a claimed <strong>380% growth in five years</strong>); GI numbers; baseline: Mythos-like frontier work is protected IP.</li>
+    <li><strong>Fixed template (apply to every question):</strong> (1) <strong>underline the keyword</strong>; (2) <strong>decide the structure</strong>; (3) <strong>draw 1–2 diagrams</strong>; (4) then give content. "<em>No iteration on the first three.</em>" The lecturer: "Impact/significance/implication → <strong>economic, social, political, individual</strong> (and geopolitical)" — a fixed hypothesis; "the structure gives you points automatically." A table of significance with example heads (e.g. economic growth and innovation, startup culture, FDI) is his own note-making method.</li>
+    <li><strong>Significance — economic:</strong> (1) <strong>economic growth and innovation</strong> (R&amp;D recovers costs; incentivises investment; examples: <strong>gross expenditure on R&amp;D</strong> — India ~0.6% (also quoted 0.64%/3.4% by a student; the lecturer says "0.6%"), US ~3.4%+, China ~2.5–5% as stated, South Korea ~5%, Israel ~6%; **private sector share of R&amp;D** — India ~41%, US ~75%, China ~77%, South Korea ~80%; Economic Survey 2025–26 as source; <em>Chaebols</em> like Samsung, Hyundai); (2) <strong>investment</strong> (FDI; private corporate investment has stagnated recently; FDI in insurance 74%→100% as stated); (3) <strong>predictability</strong> for investors, creators and manufacturers (<strong>Orange economy</strong>/creator economy; WAVES summit); (4) <strong>livelihood security</strong> — GI ensures stable incomes for farmers, artisans and small business (Darjeeling tea, Banarasi saree, Kanchipuram silk, Kashmir saffron, Pashmina, Mysore sandal soap, Khadi); <strong>export potential</strong> (branding of products, new markets, e.g. <strong>makhana</strong> demand in Australia, New Zealand, West Asia; National Makhana Board in Bhagalpur, Budget 2025–26 as stated); <strong>forex gains</strong> in times of <strong>rupee depreciation</strong> and <strong>integration into global supply chains</strong>.</li>
+    <li><strong>Significance — social:</strong> <strong>consumer protection</strong> and <strong>diversity of consumer products</strong>; <strong>prevention of fake goods</strong>; <strong>public safety/health</strong> (Bisleri, Rail Neer as quality examples); <strong>protection of community knowledge/interest</strong> — Indian Patents Act 1970 prevents patents on traditional knowledge; <strong>Section 3(d)</strong> prevents <strong>evergreening</strong>; GI-based collective rights (Kullu shawl made only by weavers of Kullu); <strong>public health vs innovation balance</strong>; <strong>prevents cultural misappropriation and biopiracy</strong>.</li>
+    <li><strong>Significance — political:</strong> <strong>rule-based governance</strong> (FDI flows because of commitment to rule of law and a predictable business environment; McDonald's, KFC, Coca-Cola formula as trade secret, Swiss watches); <strong>public trust</strong> (paper leaks erode trust — as a comparison); <strong>strengthened state capacity</strong> (Patent Office, GI Registry, Trademark Registry, commercial courts); <strong>policy debates</strong> (TRIPS, TRIPS-plus, balancing private profit with public welfare; allowing India to resist western pressure); <strong>cooperative and participatory governance</strong> (coordination among Centre, state, local bodies and producer associations — e.g. makhana, Pashmina, saffron associations); <strong>improved public trust</strong> (counterfeiting, piracy, unfair competition) and <strong>innovation policy</strong> (Startup India, <strong>National IPR Policy 2016</strong>) which in turn creates public trust in government.</li>
+    <li><strong>Geopolitical significance:</strong> IPR strengthens <strong>bargaining power</strong> (public-health space, affordable medicines, "<strong>pharmacy of the world</strong>"); supports <strong>Global South leadership</strong>; protects <strong>traditional knowledge</strong> from foreign misappropriation; builds <strong>technological sovereignty</strong> (semiconductor, defence, space; IIT Madras-incubated <strong>Vikram</strong> launch; Skyroot-type startups; Larsen &amp; Toubro, Tata, Garuda Aerospace drones); <strong>soft power</strong> (yoga, Ayurveda, ashwagandha, panchakarma, GI products; prevent cultural misappropriation and biopiracy); and <strong>African engagement</strong> as a model for LDCs (India–Africa Forum Summits 2008, 2011, 2015; the fourth pending). IPR also helps India <strong>resist pressure from the Global North</strong> (<strong>TRIPS-plus</strong>).</li>
+    <li><strong>TRIPS vs TRIPS-plus:</strong> <strong>TRIPS</strong> (WTO Agreement on Trade-Related Aspects of IPR) is a <strong>bare minimum</strong> standard for all WTO members; India's Patents Act amended in 2005 to comply. <strong>TRIPS-plus</strong> = additional IP rights for innovators demanded by developed countries (EU, UK, Japan, South Korea, Australia, US): <strong>patent term extension</strong> beyond 20 years, <strong>data exclusivity</strong>, curbing generic pre-expiry preparation (the "Bolar" exception — filing for generic approvals before patent expiry), <strong>compulsory licensing</strong> and <strong>evergreening</strong> debates; Novo Nordisk's semaglutide (Ozempic) as the 20-year-term example. India says its framework is "the best balance": innovation vs access (diabetes/cancer capital; Global South leader). A recent <strong>World Trade Organization ministerial</strong> (Cameroon, March 2026, as stated) saw India firm; the <strong>WTO dispute-settlement body</strong> is blocked since 2019 by the US (appointments to the Appellate Body). IP and trade become <strong>economic security</strong>, "the most important pillar in IR".</li>
+    <li><strong>Prelims note:</strong> the <strong>USTR Special 301 report</strong> keeps India on a <strong>Priority Watch List</strong> annually; terms like data exclusivity, patent-term extension, compulsory licensing, evergreening are keyword-targets; the question is about <strong>broad understanding</strong>, not agreement detail.</li>
+    <li><strong>Exam-craft remarks:</strong> expand to the <strong>dimension</strong> in the question (don't define); keep an example for each; never abandon the fixed structure ("no back to square one"); handwriting matters; for essay and interview the same dimensions (economic, social, political, geopolitical) work; the government's own words (current speeches/keywords like <em>technological sovereignty</em>, <em>Global South</em>) are the keywords to use, not self-coined ones (MDGs → SDGs → now fashion has moved on).</li>
+  </ul></div>
+</section>
+
+<section id="logistics">
+  <h2>Batch logistics and scope <span class="timestamp">0:11 – 4:24</span></h2>
+  <ul>
+    <li><strong>Plan:</strong> continue with <strong>earthquake, tsunami and energy</strong> (energy is one of the three heads under GS-3 infrastructure) on Friday/Saturday; class tomorrow is cancelled (family travel); the 2026 batch ends this Sunday; later weeks' lectures continue automatically; queries about content: <strong>whatever is in the brochure is covered</strong>; ignore other lists.</li>
+    <li><strong>Self-study vs taught:</strong> Paper 1 — parts of history, world history, culture, sociology (role of family and tribes), world resource distribution, regionalism/communalism/secularism are self-study; geography — cyclones etc. covered; Paper 2 — current affairs will be covered, governance/social justice/polity as in the brochure; <strong>post-Prelims next year</strong> a complete discussion on <strong>IR</strong> and <strong>polity</strong> (Parliament, judiciary, LSG, Centre–State). "The lecturer promises more than the brochure."</li>
+    <li>Ask before starting: "can I read this topic myself or will you teach it?"; keep the brochure handy. <strong>Notes should be prepared by you</strong>, aided by the structure.</li>
+  </ul>
+</section>
+
+<section id="approach">
+  <h2>Why IPR is hard; PYQs; topic structure <span class="timestamp">4:24 – 25:48</span></h2>
+  <ul>
+    <li><strong>Heading:</strong> <em>Issues related to IPR</em> (it "lies within the framework of S&amp;T, i.e. Paper 3 entirely and core-cum-static, taken by me in class").</li>
+    <li><strong>The four tough strands (PYQs):</strong>
+      <ol>
+        <li><strong>2024:</strong> "<strong>IPR and life materials</strong> — how has IPR played out with respect to life materials?" (the question cannot be answered without knowing the ABS and biodiversity link).</li>
+        <li><strong>R&amp;D commercialisation:</strong> a lab invents (e.g. a better LCD screen with higher battery life), gets a patent, but nobody buys it; <strong>patent approval rates are low</strong> and <strong>commercialisation is extremely low</strong>; universities such as IITs/NITs/BITS "bombard the Controller's office with patent applications" but are not commercialising — an IPR problem and an R&amp;D problem.</li>
+        <li><strong>TKDL</strong> (T = Traditional, K = Knowledge, D = Digital, L = Library): government made an online library listing traditional knowledge so it cannot be re-patented abroad; example neem twig (datun) for gums vs commercial toothpaste; chimpanzees applying leaves on wounds (the lecturer's own aside); knowledge "misappropriated by some agencies"; an agreement with <strong>Australia</strong> a month earlier (as stated). A repeated theme in Paper 3.</li>
+        <li><strong>Significance and litigation:</strong> IPR awareness has grown (analogy: students demanding fee refunds because awareness of rights grew); more patent filers (professors with research papers; an IIT Delhi engineer with more patents than <strong>Thomas Edison</strong> — Sidhu, working with <strong>Micron</strong>, the chipmaker; <strong>India Semiconductor Mission 1.0</strong> (12 plants approved as stated) and <strong>ISM 2.0</strong> launched) → <strong>increased litigation</strong>. UPSC asks why litigation has increased; also the <strong>Indian Patents Act</strong> (merits/demerits).</li>
+      </ol></li>
+    <li><strong>Aside (current affairs):</strong> the <strong>RTI</strong> "spirit" reduced after the <strong>DPDP Act</strong> amended section 8(1)(j) of the RTI Act — a straight "no" to demands for information about a public servant; safeguards no more (to be discussed later). The Indian Patents Act and RTI were both called "landmark laws".</li>
+    <li><strong>Topic plan (three colours for three strands):</strong> What is IPR → types → significance (and "why litigation") → <strong>TKDL</strong> → <strong>Patent Act 2005</strong> (positives, negatives, other issues) → <strong>low commercialisation reasons</strong> → issues → <strong>steps</strong> (laws; <strong>Yearbook</strong> (Commerce &amp; Industry chapter); <strong>Annual Report</strong> of the <strong>Office of Controller General of Patents, Designs and Trade Marks (CGPDTM)</strong>) → way forward (same as R&amp;D). Style: "Take it slow; freshers will get it slowly".</li>
+    <li><strong>Prelims angle:</strong> IPR is part of <strong>static economy</strong> (WTO TRIPS agreement); the depth for Prelims is limited: types, examples, statutory mechanism; "<em>the objective is not to deep-dive into types</em>".</li>
+    <li><strong>The lecturer's note:</strong> he struggled to structure this topic, "maybe because slightly abstract". Practice rule: <strong>always have PYQs ready</strong> for any topic you self-prepare (even optional, ethics).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">IPR TOPIC STRUCTURE (4 PYQ STRANDS)</text><rect x="8" y="56" width="224" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="120.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">DEFINE + TYPES + LAWS</text><text x="120.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">significance in globalised world</text><text x="120.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">(why litigation)</text><rect x="238" y="56" width="224" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">TKDL</text><text x="350.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">traditional knowledge</text><text x="350.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">misappropriation; neem</text><rect x="468" y="56" width="224" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="580.0" y="86.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PATENTS ACT 2005</text><text x="580.0" y="99.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">positives, negatives,</text><text x="580.0" y="111.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">other issues</text><rect x="8" y="156" width="224" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="120.0" y="181.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">LOW COMMERCIALISATION</text><text x="120.0" y="194.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">patents granted, not bought;</text><text x="120.0" y="206.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">low approval rate</text><rect x="238" y="156" width="224" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="181.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">STEPS</text><text x="350.0" y="194.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">laws, Yearbook, CGPDTM</text><text x="350.0" y="206.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">annual report</text><rect x="468" y="156" width="224" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="580.0" y="188.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">WAY FORWARD</text><text x="580.0" y="200.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">same as R&amp;D problems</text><text x="350" y="262" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">2024 PYQ: IPR and life materials (ABS link)</text><text x="350" y="288" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Prelims: static economy; types + laws + examples only</text></svg><figcaption>Fig. 1 - IPR topic structure from the PYQs</figcaption></figure>
+</section>
+
+<section id="types">
+  <h2>Definition and types of IPR, with laws <span class="timestamp">26:06 – 1:32:45</span></h2>
+  <h3>Definition <span class="timestamp">26:06 – 28:45</span></h3>
+  <ul>
+    <li>Students asked to define; the lecturer: definitions must be <strong>simple</strong>, can be self-framed, preferably with a <strong>government source</strong> or an anecdote of how the Government of India looks at the perspective. "<em>Legal rights</em>" is the keyword: IPRs are <strong>legal rights over creations of the mind</strong> guaranteed by law — a statutory framework; given for inventions, brands, etc. Protest is not an IPR right; an unauthorised leak of a class is a <strong>copyright violation</strong>.</li>
+  </ul>
+  <h3>Types and laws <span class="timestamp">28:45 – 1:32:45</span></h3>
+  <table>
+    <tr><th>Type</th><th>What it protects</th><th>Law</th><th>Examples / notes</th></tr>
+    <tr><td>Patent</td><td>Inventions: product or process; novel, inventive step, industrial application</td><td>Indian Patents Act 1970 (amended 2005)</td><td>Efficiency-boosting AC chip; regenerative braking; auto-transmission; medicine for cancer; asked in Prelims 2013; 20-year term; most contentious and "most rewarding for innovation"</td></tr>
+    <tr><td>Copyright</td><td>Literary, dramatic, musical works; cinematograph films (a bundle: reproduction, communication to public, adaptation, translation)</td><td>Copyright Act 1957</td><td>Books, notes, music, films, software; FM stations buy reproduction rights; Dhurandhar-type adaptation needs royalty; Telegram leaks are violation; statutory</td></tr>
+    <tr><td>Trademark</td><td>Sign capable of graphical representation, distinguishing goods and services of one person from another</td><td>Trade Marks Act 1999</td><td>Words, letters, numerals, logos, symbols, colour combination, shape of goods (Coke bottle), sound mark (MGM lion roar); "TM" on McDonald's; coaching-institute logo</td></tr>
+    <tr><td>Geographical Indication (GI)</td><td>Agricultural, natural or manufactured goods originating from a territory; group of producers files</td><td>GI of Goods (Registration and Protection) Act 1999</td><td>Basmati; Darjeeling tea; Guntur chilli; Kanchipuram silk; wooden toys; Ikat sarees; Rosogolla (Odisha–Bengal dispute); ~650 GIs (as stated) — "list is never ending"; lecturer thinks Nagori tea is not a GI</td></tr>
+    <tr><td>Industrial design</td><td>Visual features: shape, configuration, pattern, composition of lines and colours judged by the eye; appearance, not function</td><td>Designs Act 2000</td><td>Shape of a glass (design), compound in it (patent); NID Ahmedabad; Goodyear's blimp (design) vs logo (trademark); can overlap with trademark</td></tr>
+    <tr><td>Semiconductor IC layout-design</td><td>Layout of transistors and circuit elements in an integrated circuit — not the chip per se</td><td>Semiconductor Integrated Circuits Layout-Design Act 2000</td><td>Phone makers' arrangement; transistors made 1954 by Bell Labs; H200 (Nvidia) chip is a patent example; Samsung, Micron</td></tr>
+    <tr><td>Plant varieties</td><td>Scientifically created varieties (drought-/heat-resistant)</td><td>Protection of Plant Varieties and Farmers' Rights Act 2001</td><td>Farmers' Rights Act 2001 (as stated "Farmers Right Act")</td></tr>
+    <tr><td>Biodiversity (not an IPR per se)</td><td>Biological resources and associated traditional knowledge; <strong>Access and Benefit Sharing (ABS)</strong></td><td>Biodiversity Act 2002; Nagoya Protocol</td><td>National Biodiversity Authority HQ <strong>Chennai</strong>; user must take NBA permission and share benefits; ties into patents of derived compounds</td></tr>
+    <tr><td>Trade secrets</td><td>Confidential methods/formulas (Coke formula, teaching framework)</td><td>No separate statute; Indian Contract Act 1872 (confidentiality agreements)</td><td>Cannot be patented; violation by employees is a contract breach</td></tr>
+  </table>
+  <h3>Details worth noting</h3>
+  <ul>
+    <li><strong>Patent test:</strong> "(1) novel (not existing before), (2) has an inventive step, (3) capable of industrial application"; <strong>product or process</strong>; the amended Act of 2005 (Prelims 2013 asked; now amended).</li>
+    <li><strong>Copyright:</strong> film copyright is "a bundle of rights" — reproduction, communication to the public, adaptation (<em>Dhurandhar</em> used old songs, royalty paid), translation (needs permission); class notes are "<strong>literary works</strong>" and the lecturer's statutory right.</li>
+    <li><strong>Trademark vs design vs patent:</strong> shape of a product can be a design; its function a patent; brand value a trademark; "no hard and fast rule; criteria overlap".</li>
+    <li><strong>GI:</strong> for agricultural/natural/manufactured goods <strong>originating from a territory</strong>; filed by a <strong>group of producers</strong>; recent trend: not many GIs asked in Prelims, still taught in economy CA.</li>
+    <li><strong>Layout-design:</strong> "how you arranged the chips" is protected, not the chip.</li>
+    <li><strong>For exam:</strong> know the <strong>name of the law and its year</strong>; for a 15-marker, a <strong>table of types with law and example</strong> yields about 7 marks.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="120" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="23.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">TYPE</text><rect x="134" y="6" width="250" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="259.0" y="23.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">PROTECTS</text><rect x="390" y="6" width="302" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="541.0" y="23.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">LAW</text><rect x="8" y="40" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="59.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Patent</text><rect x="134" y="40" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="59.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">invention: novel, inventive, industrial</text><rect x="390" y="40" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="59.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Patents Act 1970 (am. 2005)</text><rect x="8" y="77" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="96.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Copyright</text><rect x="134" y="77" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="96.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">books, films, music, software</text><rect x="390" y="77" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="96.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Copyright Act 1957</text><rect x="8" y="114" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="133.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Trademark</text><rect x="134" y="114" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="133.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">sign distinguishing goods/services</text><rect x="390" y="114" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="133.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Trade Marks Act 1999</text><rect x="8" y="151" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="170.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">GI</text><rect x="134" y="151" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="170.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">goods from a territory, group</text><rect x="390" y="151" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="170.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">GI Act 1999</text><rect x="8" y="188" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="207.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Design</text><rect x="134" y="188" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="207.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">visual appearance, not function</text><rect x="390" y="188" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="207.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Designs Act 2000</text><rect x="8" y="225" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="244.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">IC layout</text><rect x="134" y="225" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="244.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">circuit arrangement, not chip</text><rect x="390" y="225" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="244.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">SICLD Act 2000</text><rect x="8" y="262" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="281.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Plant var.</text><rect x="134" y="262" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="281.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">new plant varieties, farmers</text><rect x="390" y="262" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="281.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">PPV&amp;FR Act 2001</text><rect x="8" y="299" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="318.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Bio (ABS)</text><rect x="134" y="299" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="318.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">bio-resources benefit sharing</text><rect x="390" y="299" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="318.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Biodiversity Act 2002; NBA</text><rect x="8" y="336" width="120" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="68.0" y="355.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Trade secret</text><rect x="134" y="336" width="250" height="32" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="259.0" y="355.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="bold">confidential formulas</text><rect x="390" y="336" width="302" height="32" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="541.0" y="355.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Contract Act 1872</text></svg><figcaption>Fig. 2 - Types of IPR and their Indian laws</figcaption></figure>
+</section>
+
+<section id="practice">
+  <h2>Answer practice: globalised world, significance, litigation <span class="timestamp">1:32:45 – 1:58:41</span></h2>
+  <ul>
+    <li><strong>Question for practice:</strong> "<strong>In a globalised world, IPR assumes great significance and is a source of litigation: discuss.</strong>" 250 words; 10-minute window; online students to send answers.</li>
+    <li><strong>Instruction:</strong> underline keywords, write exactly as taught ("like a large language model; don't think"). Do <strong>not</strong> write "why it is a source of litigation" — "forget litigation" for this practice; write about <strong>significance in the globalised world</strong>.</li>
+    <li><strong>Feedback:</strong> students wrote the definition ("IPRs are legal rights… given by law") — "this must be woven into the argument, not stated as a standalone" — and many missed <strong>globalised world</strong> (no one in the class wrote it in the intro). The lecturer: "<em>globalisation brings big pharma to India, an inflow of ideas, money; Huawei has 1,000–2,000 patents in 5G; so why does Huawei come to India? Because of globalisation</em>". Fifty years since 1970, what changed? WTO and TRIPS came; IPR became even more important.</li>
+    <li><strong>One strong student intro (read out):</strong> "In the era of globalisation, where the increasing flow of people, technology, knowledge and innovation across borders, it is of great significance to protect innovation by providing them legal rights through IPR."</li>
+    <li><strong>Model line:</strong> <em>"In a globalised world there has been free flow of funds, ideas, companies and border-free movement of skilled labour, which has resulted in an increase in IPR allocation in India and the world; this has increased the significance of IPR, which is a legal right for creations of the mind."</em> Add a concrete fact: GI numbers, patents filed (India claims 380% growth in five years), Basmati demand in US/Saudi/UAE biryani, Darjeeling tea demand in Europe.</li>
+    <li><strong>Diagram:</strong> after the intro, draw a diagram immediately (flow: globalisation → free flow of funds/ideas/companies/skilled labour → increase in IPR filings/grants → significance), or types of IPR in a box. "Rule: every question must show one to two diagrams."</li>
+    <li>The next significance step: <strong>economic, social, political and geopolitical</strong> — "the dimension/template never changes".</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="160" height="80" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="88.0" y="44.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">GLOBALISATION</text><text x="88.0" y="57.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">free flow of funds,</text><text x="88.0" y="69.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">ideas, companies,</text><text x="88.0" y="82.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">skilled labour</text><rect x="190" y="20" width="160" height="80" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="270.0" y="50.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">MORE FDI,</text><text x="270.0" y="63.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">big pharma,</text><text x="270.0" y="75.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">filings, GIs</text><rect x="372" y="20" width="160" height="80" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="452.0" y="50.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">IPR FILINGS</text><text x="452.0" y="63.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">INCREASE</text><text x="452.0" y="75.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">(India: ~380% in 5 yrs, stated)</text><rect x="554" y="20" width="138" height="80" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="623.0" y="57.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">SIGNIFICANCE</text><text x="623.0" y="70.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">OF IPR RISES</text><line x1="168" y1="60" x2="190" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="350" y1="60" x2="372" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="532" y1="60" x2="554" y2="60" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="136" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Intro must carry &quot;globalised world&quot;; do not just define IPR</text><text x="350" y="162" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold" font-style="normal">Examples: Basmati to US/Saudi, Darjeeling tea to Europe, Huawei 5G patents</text><text x="350" y="188" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Draw this diagram right after the intro</text><text x="350" y="214" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Workflow: keyword -&gt; structure -&gt; 1-2 diagrams -&gt; content</text></svg><figcaption>Fig. 3 - Globalisation to significance of IPR</figcaption></figure>
+</section>
+
+<section id="method">
+  <h2>Method: keyword, structure, two diagrams, content <span class="timestamp">1:47:46 – 2:04:17</span></h2>
+  <ul>
+    <li><strong>Fixed workflow</strong> (no iteration on steps 1–3): (1) underline keywords; (2) decide the structure; (3) make 1–2 diagrams; (4) give the content. "The more you deviate from the framework, the more time you waste; incremental gains in civil services; do not go back to square one."</li>
+    <li><strong>Why structure:</strong> "mind cannot memorise every topic's points; the mind catches the structure"; points then <strong>come automatically</strong> when you write the dimension headers. For impact/significance/implication: <strong>economic, social, political, and individual</strong> — a theory-derived template (hypothesis-based impact analysis; applies to anything: a fan, an AC, rain, a long class).</li>
+    <li><strong>Examiner psychology:</strong> "<em>even if a student knows nothing, I'd still get one–two marks more because the evaluator sees structure and the ability to break things down.</em>" Break things; don't complicate.</li>
+    <li><strong>Practice anecdote:</strong> 20 questions at 15 marks each can be answered with fixed templates; "a student who knows nothing but uses the structure will still score".</li>
+    <li><strong>His note-making:</strong> a table with significance points, expanded with examples; <strong>the notes are drawn from the structure and facts from newspapers get slotted</strong> — "otherwise a topic never ends".</li>
+    <li><strong>Interview and essay:</strong> structure works for essays (philosophical essays), interviews ("what is the significance of this law? — broadly economic, social, political"); mock interviews or watching many videos do not substitute; confidence comes from presenting known facts in an argumentative way. About <strong>500 candidates</strong> nationwide get an interview call in every attempt (unreserved; reserved cut-offs differ by 35–40 marks (OBC/EWS) and ~80 (SC/ST), as stated) — "a mastery of GS structure plus optional is what builds that".</li>
+  </ul>
+</section>
+
+<section id="sig">
+  <h2>Model answer: significance of IPR <span class="timestamp">2:04:17 – 3:30:32</span></h2>
+  <p><em>Fixed dimensions: economic · social · political · geopolitical, each tied to "globalisation". Keyword-bundles are written as short points with examples.</em></p>
+  <h3>Economic <span class="timestamp">2:06:37 – 2:27:16</span></h3>
+  <ul>
+    <li><strong>Promotes economic growth and innovation:</strong> IPR encourages universities, academic institutions, startups, scientists and companies to <strong>invest in R&amp;D to recover costs</strong>, so R&amp;D expenditure increases. <strong>Example:</strong> <strong>gross expenditure on R&amp;D (GERD) as % of GDP</strong> from the <strong>Economic Survey 2025–26</strong> — India (~0.6%; a student says 0.64%; also quoted as ~3.4% for some benchmark), US (~3.4%), China (~2.5% as stated, later "approx 5%"), South Korea (~5%), Israel (~6%). <strong>Private-sector share of R&amp;D:</strong> India ~<strong>41%</strong>, US ~<strong>75%</strong>, China ~<strong>77%</strong>, South Korea ~<strong>80%</strong> (<strong>chaebols</strong> such as Samsung and Hyundai) — IPR is not commercialised because India spends little. "Getting a patent doesn't help; how useful is it to the economy?" is the real question.</li>
+    <li><strong>Promotes investment</strong> (FDI; private corporate investment — "has stagnated in the recent 2–3 years"); example <strong>FDI limit in insurance raised from 74% to 100%</strong> (as stated) amid better IPR protection; "foreigners charge for everything".</li>
+    <li><strong>Brand building and commercialisation</strong> — in the light of <strong>One District One Product (ODOP)</strong>: "create a brand".</li>
+    <li><strong>Predictability for investors, creators and manufacturers:</strong> e.g. <strong>WAVES Summit</strong> (Mumbai; held a year or two earlier, as stated), <strong>Orange (creator) economy</strong> — creators of content, YouTubers, live shows; if their content is leaked there is no incentive.</li>
+    <li><strong>Livelihood security:</strong> GI ensures better or stable incomes for farmers, artisans, artists and small businessmen — <strong>Darjeeling tea, Banarasi sarees, Kanchipuram silk</strong> (price higher because of GI); compare US (Californian almonds, prunes), New Zealand kiwi — branding vs Afghanistan dry fruits with poor branding; <strong>Kashmir saffron</strong> (major revenue source; Pashmina shawl; <strong>Mysore sandal soap</strong>, run by Karnataka state government); government brands/PSUs like <strong>Khadi</strong> procure from weavers.</li>
+    <li><strong>Export potential and forex:</strong> IPR/GI gives <strong>legal certainty</strong> → <strong>better exports</strong> → forex gains (in the light of <strong>rupee depreciation</strong>); "<strong>in the present times of global uncertainty IPR has led exports, ensured branding of products and created demand in new markets, integrating India into global supply chains</strong>". Example: <strong>makhana</strong> (health snack; popcorn analogy; demand in Australia, NZ, West Asia; Mithila makhana; National Makhana Board in Bhagalpur, Budget 2025–26).</li>
+  </ul>
+  <h3>Social <span class="timestamp">2:27:16 – 2:36:42</span></h3>
+  <ul>
+    <li><strong>Consumer protection:</strong> globalisation brought more choices (Lay's, Uncle Chips, Haldiram, Gulab…); <strong>diversity of consumer products</strong>; IPR prevents <strong>fake goods</strong>; ensures <strong>public safety and public health</strong> — Bisleri, Rail Neer (PSU) quality guaranteed because of IPR; <strong>public trust</strong>.</li>
+    <li><strong>Protection of community knowledge/interest:</strong> globalisation induced the <strong>influx of global companies</strong> (e.g. pharma); the <strong>Indian Patents Act 1970</strong> has <strong>prevented patents on traditional knowledge</strong>.</li>
+    <li><strong>Economic and community rights:</strong> GI-based protection — <strong>Kullu shawl</strong> can be made only by weavers of Kullu: money, but also the community's right.</li>
+    <li><strong>Public interest and public health:</strong> despite globalisation-induced entry of big foreign capital, <strong>India's IPR framework ensures a balance</strong> between <strong>innovation</strong> and <strong>public health</strong>; example <strong>prevention of evergreening under Section 3(d) of the Indian Patents Act 1970</strong> ("keyword: evergreening").</li>
+    <li><strong>Cultural rights:</strong> prevents <strong>cultural misappropriation</strong>; upholds cultural rights and <strong>community rights</strong>; <strong>prevents biopiracy</strong>.</li>
+  </ul>
+  <h3>Political <span class="timestamp">2:36:42 – 3:05:09</span></h3>
+  <ul>
+    <li><strong>Promotes rule-based governance:</strong> globalisation → inflow of capital in India because of <strong>commitment to the rule of law and a predictable business environment</strong>. Example: <strong>Trade Marks Act 1999</strong>; McDonald's — the M and the clown are trademarks (TM label); KFC's Colonel; <strong>McDonald's burger recipe a trade secret</strong>; <strong>Coca-Cola</strong> (water-intensive, groundwater pollution, but the formula is a trade secret); bottling plants set up because of protection and a rule-based environment; <strong>Kimberly-Clark</strong> reportedly does not file patents in India (six months' delay, theft likely) — "the other side of the coin"; <strong>Swiss watches</strong> (trade secrets); in India "a video will be sent on Telegram".</li>
+    <li><strong>Public trust:</strong> rights guaranteed by strong legal mechanisms build faith in government; <strong>paper leaks</strong> destroy trust in the fairness of exams (economic cost, social stress, political loss of faith).</li>
+    <li><strong>Strengthens state capacity</strong> for enforcement: established <strong>Patent Office, GI Registry, Trademark Registry, commercial courts</strong> — "an opportunity and a challenge: if they don't perform, public trust declines".</li>
+    <li><strong>Policy debates:</strong> led to <strong>focus on balancing private profit with public welfare</strong>; allowed India to <strong>resist pressure from western nations to adopt TRIPS-plus</strong> (see below). Western nations (EU, UK, Japan, South Korea, Australia, US) call India's laws not stringent.</li>
+    <li><strong>Cooperative and participatory governance:</strong> coordination among the <strong>three tiers of the state (Centre, State, local bodies)</strong> and <strong>producer associations</strong> (makhana, Pashmina, saffron associations); local bodies report violations, the state government informs the Patent Office, the GI Registry is involved; statements of association heads appear in <em>The Hindu</em> business section (e.g. Kashmiri saffron demand in the light of the <strong>West Asian war</strong>).</li>
+    <li><strong>Improves public trust</strong> by tackling <strong>counterfeiting, piracy, unfair competition</strong>; <strong>innovation policy</strong> (Startup India, <strong>National IPR Policy 2016</strong>) — "India is the third-largest startup ecosystem because the government brought policies". Example: a rocket-engine startup like <strong>Skyroot</strong> (Vikram) files a patent, gets it, and uses the policy.</li>
+    <li><strong>Template:</strong> "political impact: always a dimension of <strong>rights</strong>, always <strong>governance</strong>, culminating in <strong>trust</strong>."</li>
+  </ul>
+  <h3>Geopolitical <span class="timestamp">3:10:18 – 3:30:32</span></h3>
+  <ul>
+    <li><strong>Improves bargaining power:</strong> "India's strong IPR framework helps protect its <strong>policy space on public health and affordable medicines</strong> and strengthens the <strong>role as pharmacy of the world</strong>." India's geography: Indian Ocean; <strong>neighbourhood with two warring nations (Pakistan and China)</strong> — opportunity and challenge; bargaining position on nuclear deterrence (lecturer's strong aside; "nuclear deterrence is a must").</li>
+    <li><strong>Supports Global South leadership:</strong> as India's IPR framework <strong>protects traditional knowledge from foreign misappropriation</strong>.</li>
+    <li><strong>Technological sovereignty:</strong> strong IPR <strong>promotes the domestic ecosystem in strategic technologies</strong> and <strong>reduces foreign dependence</strong> — e.g. patents in <strong>semiconductors, defence, space</strong>: <strong>Vikram-250</strong> launched about two weeks earlier (as stated; incubated at <strong>IIT Madras</strong> — industry–academia nexus, strong IPR); defence-tech companies (L&amp;T, Tata Advanced Systems, drones such as Garuda Aerospace). R&amp;D is costly, "what you do now was done 10 years back"; "Mythos" frontier AI research reportedly began 2021–22.</li>
+    <li><strong>Soft power:</strong> India's strengths — <strong>yoga</strong> (Pilates comparison; power yoga; promoted by PM), <strong>Ayurveda-linked knowledge</strong> (ashwagandha, moringa, ghee, panchakarma; wellness tourism), <strong>GI and GI handicrafts</strong>; IPR <strong>prevents cultural misappropriation and biopiracy by foreign companies</strong>. <strong>Examples:</strong> protecting yoga; GI products as a collectible/status item.</li>
+    <li><strong>Finally:</strong> India's IPR framework <strong>enabled it to resist pressure from the Global North to adopt TRIPS-plus commitments under WTO</strong> and <strong>indirectly helped traditional knowledge in LDCs, African nations</strong> from misappropriation and biopiracy. <strong>Africa</strong> is "the continent of the future": India–Africa Forum Summits (first 2008, second 2011, third 2015; the fourth pending) — IPR laws (Trade Marks Act, Patents Act) set an example for Africa to replicate and preserve indigenous culture.</li>
+    <li><strong>Break and agenda:</strong> lunch (~45 minutes; meeting again at 2:55); the next stage: IPR significance continued, then <strong>traditional knowledge</strong>, then the <strong>Indian Patents Act</strong> for the exam.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="27.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">SIGNIFICANCE OF IPR: FIXED TEMPLATE</text><rect x="8" y="56" width="340" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="178.0" y="84.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">ECONOMIC</text><text x="178.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">growth + innovation, R&amp;D</text><text x="178.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">FDI, predictability, orange</text><text x="178.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">economy, livelihoods (GI),</text><text x="178.0" y="134.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">exports, forex</text><rect x="356" y="56" width="340" height="100" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="526.0" y="84.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">SOCIAL</text><text x="526.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">consumer protection, fake</text><text x="526.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">goods, public health,</text><text x="526.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">community knowledge,</text><text x="526.0" y="134.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Sec 3(d), biopiracy</text><rect x="8" y="172" width="340" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="178.0" y="200.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">POLITICAL</text><text x="178.0" y="212.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">rule-based governance, trust,</text><text x="178.0" y="225.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">state capacity (Patent Office,</text><text x="178.0" y="237.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">GI registry), policy debates,</text><text x="178.0" y="250.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">participatory governance</text><rect x="356" y="172" width="340" height="100" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="526.0" y="200.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">GEOPOLITICAL</text><text x="526.0" y="212.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">bargaining power, Global South,</text><text x="526.0" y="225.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">technological sovereignty,</text><text x="526.0" y="237.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">soft power (yoga, Ayurveda),</text><text x="526.0" y="250.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">resist TRIPS-plus</text><text x="350" y="304" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Tie each point to globalisation; add a number or example</text><text x="350" y="328" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Same dimensions work for essay and interview</text></svg><figcaption>Fig. 4 - Significance of IPR: four dimensions</figcaption></figure>
+</section>
+
+<section id="tripsplus">
+  <h2>Policy debates: TRIPS and TRIPS-plus <span class="timestamp">2:43:08 – 2:58:30</span></h2>
+  <ul>
+    <li><strong>Indian background:</strong> India historically struck a balance between <strong>cultural rights and the right to innovation</strong>, embedded in society ("not like the West where IPR is appropriated"); joining the <strong>WTO</strong> brought IPR conditions favouring the West.</li>
+    <li><strong>TRIPS</strong> = <strong>Trade-Related Aspects of Intellectual Property Rights</strong> agreement — all WTO members must enforce strict IPR protection; a <strong>bare minimum</strong> standard. India amended the Patents Act in <strong>2005</strong> (TRIPS-compliant). Example: an Indian IT firm (Infosys) investing in the US gets US-law protection; reciprocal protection for Swiss, US and Japanese firms in India.</li>
+    <li><strong>TRIPS-plus:</strong> "added IPR given to the innovator (patentee)" — demanded by the EU, UK, Japan, South Korea, Australia and US, who say India's provisions on <strong>patent-term extension</strong> are too light. <strong>Example:</strong> Novo Nordisk's <strong>semaglutide (Ozempic)</strong> — patents last <strong>20 years</strong>; after expiry Indian generic firms can sell. But under Indian law generic companies may prepare (bioequivalence studies, filing for approval) <strong>before</strong> the 20 years end; the West wants this exception stopped and the term extended (to at least 15, 10 or 5 more years as demanded). Keywords: <strong>data exclusivity, patent term extension, compulsory licensing, evergreening</strong>.</li>
+    <li><strong>India's stance:</strong> its IPR framework is "the best balance in the world": innovation vs access (cancer/diabetes capital; project Global South as a leader). Civil society pushes the government ("<em>government is being pushed by civil society — you did right</em>"); the debate keeps India's laws "best in the world". Recent meeting of the WTO (Ministerial Conference; in the capital of Cameroon, March this year, as stated) — India took on the West; also on climate.</li>
+    <li><strong>WTO crisis:</strong> since 2019 the US has been <strong>blocking appointments</strong> to the <strong>dispute settlement body</strong> (appellate level); disputes (China's anti-dumping on India; EU's phytosanitary allegations) have nowhere to go; the <strong>US has "completely forgotten WTO"</strong>. In this setting, India can use its <strong>IPR model as a geopolitical tool</strong>. Full discussion of WTO later: food security (Paper 3) and IR (Paper 2).</li>
+    <li><strong>Prelims note:</strong> expect one article a year on TRIPS-plus, with terms like <strong>data exclusivity</strong>, <strong>patent term extension</strong>; question style: "Which of the following agreements deal with these keywords?" — broad understanding only; <strong>compulsory licensing</strong> and <strong>evergreening</strong> are to be opened later.</li>
+    <li><strong>Yoga aside:</strong> a patent on asanas cannot be granted in India (traditional knowledge; wrestling/kushti too), though it could be in the US/Brazil via a different route — TKDL's job.</li>
+    <li><strong>The USTR "Special 301 Report":</strong> published every year, keeps India on the <strong>Priority Watch List</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="330" height="90" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="173.0" y="49.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">TRIPS (WTO)</text><text x="173.0" y="62.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">bare minimum IP standard for all</text><text x="173.0" y="75.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">members; India amended Patents</text><text x="173.0" y="88.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Act in 2005</text><rect x="362" y="20" width="330" height="90" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="49.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">TRIPS-PLUS</text><text x="527.0" y="62.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">extra rights demanded by EU, UK,</text><text x="527.0" y="75.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Japan, S. Korea, Australia, US:</text><text x="527.0" y="88.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">term extension, data exclusivity</text><line x1="338" y1="65" x2="362" y2="65" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="130" width="330" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="155.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">INDIA: best balance innovation vs access</text><text x="173.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">(generic pre-expiry filing, Sec 3(d),</text><text x="173.0" y="180.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">pharmacy of the world)</text><rect x="362" y="130" width="330" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="155.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">WTO DSB paralysed since 2019 (US)</text><text x="527.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">IPR model as geopolitical tool;</text><text x="527.0" y="180.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">USTR Special 301 watch list</text><text x="350" y="232" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Keywords: data exclusivity, patent term extension, compulsory licensing, evergreening</text><text x="350" y="258" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Example: semaglutide (Ozempic) 20-year patent</text></svg><figcaption>Fig. 5 - TRIPS vs TRIPS-plus</figcaption></figure>
+</section>
+
+<section id="geo">
+  <h2>Geopolitical significance and soft power <span class="timestamp">42:04 – 48:07 (intro) and 3:10 – 3:30 (answer)</span></h2>
+  <ul>
+    <li><strong>Why IPR matters more now (IR link):</strong> times of <strong>increasing trade uncertainty</strong> and the <strong>declining role of the WTO</strong>; power was once measured by military might, today by <strong>economic security and technological superiority</strong> — quantum, biotech, IPR protection (innovation only if protection exists). "<em>No amount of weapons, tanks or air defence is irrelevant, but this new pillar is emerging.</em>" Economic security is "the most important pillar in IR"; in that pillar, India ensures investments and the rights of public health.</li>
+    <li><strong>India as exporter of a model:</strong> a tool India can export to the LDCs and African nations (a "wisdom of cooperation"): how to draft an IPR law that rewards innovation, keeps the pharma sector happy and also ensures public health. Not just economic: of <strong>great geopolitical significance</strong> (keyword for the intro).</li>
+    <li><strong>Hint for the essay/interview:</strong> use the <strong>government's keywords</strong> (technological sovereignty, Global South, Viksit Bharat…), not self-coined ones; "MDGs → SDGs → now out of fashion".</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which law protects the <em>layout</em> of transistors in an integrated circuit but not the chip itself?</div>
+    <div class="options"><div class="option">A. Indian Patents Act</div><div class="option">B. Designs Act 2000</div><div class="option correct">C. Semiconductor Integrated Circuits Layout-Design Act 2000</div><div class="option">D. Copyright Act 1957</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> The chip itself (e.g. an Nvidia design) can be patented; the arrangement is the layout-design right.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">A mark that includes a sound (e.g. a lion's roar of a film studio) that can be graphically represented falls under:</div>
+    <div class="options"><div class="option">A. Copyright</div><div class="option correct">B. Trademark (Trade Marks Act 1999)</div><div class="option">C. GI</div><div class="option">D. Patent</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> A song sung is copyright; a sound used as a brand identifier is trademark.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">TKDL stands for:</div>
+    <div class="options"><div class="option correct">A. Traditional Knowledge Digital Library</div><div class="option">B. Technical Knowledge Data Ledger</div><div class="option">C. Trade Knowledge Digital Licence</div><div class="option">D. Traditional Know-how Distribution List</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> An online library of India's traditional knowledge to prevent misappropriation and wrong patents.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">TRIPS-plus refers to:</div>
+    <div class="options"><div class="option">A. The minimum TRIPS standard</div><div class="option correct">B. Stronger IP protection than TRIPS demanded by developed countries (e.g. patent-term extension, data exclusivity)</div><div class="option">C. A WTO fund for LDCs</div><div class="option">D. A US export subsidy</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> TRIPS is the bare minimum; India amended its Patents Act in 2005 to comply.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Trade secrets in India are protected mainly through:</div>
+    <div class="options"><div class="option">A. A dedicated Trade Secrets Act</div><div class="option correct">B. Contract law and confidentiality agreements (Indian Contract Act 1872)</div><div class="option">C. The Designs Act</div><div class="option">D. The GI Act</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> There is no separate trade-secrets statute (as taught).</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>IPR</dt><dd>Legal (statutory) rights over creations of the mind.</dd></div>
+    <div class="glossary-term"><dt>Patent</dt><dd>Right for a novel, inventive, industrially applicable invention (product or process).</dd></div>
+    <div class="glossary-term"><dt>Copyright</dt><dd>Right of creators of literary, dramatic, musical works and films (bundle of rights).</dd></div>
+    <div class="glossary-term"><dt>Trademark</dt><dd>Distinguishing sign for goods/services.</dd></div>
+    <div class="glossary-term"><dt>GI</dt><dd>Goods tied to a territory, protected for a group of producers.</dd></div>
+    <div class="glossary-term"><dt>Industrial design</dt><dd>Protection of visual appearance, not function.</dd></div>
+    <div class="glossary-term"><dt>IC layout-design</dt><dd>Protection of circuit arrangement, not the chip.</dd></div>
+    <div class="glossary-term"><dt>PPV&amp;FR Act 2001</dt><dd>Protection of Plant Varieties and Farmers' Rights Act.</dd></div>
+    <div class="glossary-term"><dt>ABS</dt><dd>Access and Benefit Sharing under the Biodiversity Act 2002 and Nagoya Protocol.</dd></div>
+    <div class="glossary-term"><dt>NBA</dt><dd>National Biodiversity Authority (Chennai).</dd></div>
+    <div class="glossary-term"><dt>Trade secret</dt><dd>Confidential business information protected by contract.</dd></div>
+    <div class="glossary-term"><dt>TKDL</dt><dd>Traditional Knowledge Digital Library.</dd></div>
+    <div class="glossary-term"><dt>TRIPS / TRIPS-plus</dt><dd>WTO IP agreement (bare minimum) / stronger protections demanded beyond it.</dd></div>
+    <div class="glossary-term"><dt>Evergreening</dt><dd>Extending patent life through minor changes (curbed by Section 3(d)).</dd></div>
+    <div class="glossary-term"><dt>Data exclusivity</dt><dd>Period during which regulators bar use of an innovator's data for generic approvals.</dd></div>
+    <div class="glossary-term"><dt>Orange economy</dt><dd>Creative and content economy.</dd></div>
+    <div class="glossary-term"><dt>GERD</dt><dd>Gross expenditure on R&amp;D as % of GDP.</dd></div>
+    <div class="glossary-term"><dt>CGPDTM</dt><dd>Controller General of Patents, Designs and Trade Marks.</dd></div>
+    <div class="glossary-term"><dt>USTR Special 301</dt><dd>US annual report listing countries on IP watch lists.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Underline keyword → fix structure → two diagrams → content; never iterate on the first three.</li>
+    <li>Link every point to the question's keyword (here: globalised world). Don't write the definition as the answer.</li>
+    <li>Impact/significance template: economic, social, political, geopolitical (+ individual). Add a number or example in each.</li>
+    <li>Know each IPR type with its law and year; keep a table.</li>
+    <li>Use the government's keywords (technological sovereignty, Global South) and Economic Survey statistics (GERD, private share).</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Laws and years (Patents Act 1970/2005; Copyright Act 1957; Trade Marks Act 1999; GI Act 1999; Designs Act 2000; Semiconductor IC Layout-Design Act 2000; PPV&amp;FR Act 2001; Biodiversity Act 2002; Contract Act 1872) — captions garble some (e.g. "20001", "000"); National IPR Policy 2016.</li>
+      <li>GERD figures (India 0.6%/0.64%; US, China, South Korea, Israel) and private-sector R&amp;D shares (India 41%, US 75%, China 77%, South Korea 80%) — recited from Economic Survey 2025–26 by the lecturer; "0.6% vs 3.4%" is ambiguous in captions.</li>
+      <li>"India's patent filings grew 380% in five years"; "~650 GIs"; "Huawei holds 1,000–2,000 patents in 5G"; "an IIT Delhi engineer with more patents than Edison" (name garbled; captions say "Sidhu" with Micron).</li>
+      <li>India Semiconductor Mission 1.0 (12 plants approved) and 2.0 launched; Micron; Vikram-250 launched "two weeks earlier"; IIT Madras incubation.</li>
+      <li>Indian–Australian TKDL agreement "a month back"; PM's visit to Australia "as last country".</li>
+      <li>FDI in insurance 74%→100%; WAVES summit timing; National Makhana Board in Bhagalpur (Budget 2025–26); Mithila makhana GI; ~₹ figures.</li>
+      <li>WTO Ministerial "March in the capital of Cameroon"; US blocking Appellate Body since 2019; USTR Special 301 Priority Watch List for India.</li>
+      <li>RTI section 8(1)(j) amended by DPDP Act — lecturer's characterisation (political aside).</li>
+      <li>Section 3(d) evergreening reference; semaglutide patent expiry/generic timeline in India; "Nagori tea not GI" (lecturer unsure).</li>
+      <li>Kimberly-Clark/Coca-Cola statements (interview anecdotes); "500 perpetual interview-call candidates" and cut-off differentials are personal claims.</li>
+      <li>Timestamps in writing breaks approximate; ASR errors throughout; class includes many exam-strategy asides.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-07-25_class13-coastal-erosion-eq-part3/notes.html">Class 13</a>. Static: <a href="../static/ipr-static.html">IPR</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
