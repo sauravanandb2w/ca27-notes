@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 18: Earthquakes Part 2</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 18 — Earthquakes Part 2: Hazards and Impacts, Gaps in Preparedness, Government Steps, NDMA Guidelines (Satvik Bhan · 02-08-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "18 EQ TSUNAMI PART 02 02 08 2026", ~3h24m, Hindi–English mix</span> &middot;
+    <span>Continues Class 13 (earthquake basics); tsunami details to follow</span> &middot;
+    <span>Track: UPSC GS-3 Disaster Management / Geography</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>Logistics</strong> and the plan for the day; (2) <strong>earthquake-related hazards</strong> — primary (ground shaking, tectonic deformation) and secondary (soil liquefaction, landslides/mudslides, submarine avalanches, snow avalanches, tsunami); (3) the <strong>impact diagram</strong> drawn in class; (4) <strong>impacts</strong> (primary and secondary); (5) <strong>gaps in India's earthquake preparedness</strong> framed on the <strong>disaster cycle</strong>; (6) <strong>steps by the Government</strong> (NCS, NDMA, NIDM, microzonation, codes, PRITHVI, BhooKamp, insurance, HADR); (7) <strong>NDMA guidelines frame</strong> and recommendations (AI, phone sensors, drones, satellites). The tsunami lecture itself is not in this video; tsunami appears only as a secondary hazard.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#logistics">Logistics</a></li>
+    <li><a href="#hazards">Earthquake hazards: primary and secondary</a></li>
+    <li><a href="#liq">Soil liquefaction, landslides and submarine avalanches</a></li>
+    <li><a href="#impacts">Impacts of earthquakes</a></li>
+    <li><a href="#gaps">Gaps in India's earthquake preparedness</a></li>
+    <li><a href="#steps">Steps by the Government</a></li>
+    <li><a href="#ndma">NDMA guidelines and recommendations</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Frame:</strong> an earthquake is <strong>sudden shaking</strong>; the damage comes from <strong>earthquake-related hazards</strong>. <strong>Primary hazards</strong> occur <strong>during</strong> the quake (ground shaking by seismic waves; <strong>tectonic deformation</strong> — fault rupture and differential ground settlement). <strong>Secondary hazards</strong> follow: <strong>soil liquefaction</strong>, <strong>landslides and mudslides</strong>, <strong>submarine avalanches (turbidity currents)</strong>, <strong>snow avalanches</strong>, <strong>tsunami</strong>. NCERT lists 12 impacts; the IGNOU note (Manoranjan Mishra) is the lecturer's source.</li>
+    <li><strong>Soil liquefaction:</strong> loose, <strong>water-saturated</strong> sediments lose shear strength during shaking and behave like a <strong>liquid</strong>; particles rearrange and settle to a new equilibrium; buildings and poles <strong>tilt or sink</strong>.</li>
+    <li><strong>Submarine avalanche:</strong> shaking triggers sediment slumps on the <strong>continental slope</strong>; <strong>turbidity currents</strong> carry material to the deep sea floor (4–5 km), depositing <strong>submarine alluvial/turbidity fans</strong> graded from boulders to fine silt. Mid-ocean tsunami waves have small amplitude (submarines unaffected); height builds near the coast.</li>
+    <li><strong>Tsunami examples:</strong> <strong>2004 Indian Ocean</strong> (Pondicherry, Andaman, Tamil Nadu — Cuddalore, Ramanathapuram); <strong>2011 Japan</strong> — <strong>Fukushima Daiichi</strong> nuclear plant crisis.</li>
+    <li><strong>Impacts — primary:</strong> collapse of buildings and bridges; rupture of <strong>water and gas pipelines</strong>; changes in <strong>groundwater</strong> sources; <strong>river-course change</strong> (2005 Pakistan quake altered a river's course, as stated); <strong>creation/disappearance of islands</strong>. <strong>Secondary:</strong> death and damage; <strong>fire and explosion</strong> (short circuits, gas leaks); <strong>disease and epidemics</strong>; <strong>floods</strong> (dam failure, tsunami); <strong>pollution</strong> (sewage into groundwater, toxic leaks, saltwater intrusion); <strong>land subsidence forming water bodies</strong> (1819 Kutch/Western India); <strong>hydroelectric projects</strong> affected as rivers shift.</li>
+    <li><strong>Gaps (disaster cycle):</strong> <em>Mitigation/preparedness</em> — weak <strong>enforcement of building codes</strong> (IS 1893, IS 4326), pre-code buildings and hard retrofitting, no <strong>early warning</strong>, <strong>unplanned urbanisation</strong>, outdated <strong>seismic hazard maps/microzonation</strong>, <strong>fragmented institutions</strong>, weak <strong>community involvement</strong>, low <strong>awareness and drills</strong> ("Drop, Cover, Hold On"). <em>Response</em> — delayed, poorly coordinated; no pre-positioned medical teams/mobile hospitals; no identified public shelters. <em>Recovery</em> — no <strong>Build Back Better</strong> (BBB), little attention to secondary impacts (disease, fire, groundwater pollution) and <strong>psychological care (PTSD)</strong>.</li>
+    <li><strong>Government steps:</strong> <strong>National Centre for Seismology (NCS)</strong> (24×7 national network); <strong>NDMA</strong> (PM chairs); <strong>NIDM</strong> (training, research); <strong>microzonation</strong>; <strong>seismic codes (NBC, BIS)</strong> and model bye-laws; <strong>PRITHVI</strong> scheme (MoES); <strong>BhooKamp</strong> app; Doordarshan awareness programme; <strong>insurance/risk transfer</strong>; <strong>international HADR</strong> (Turkey/Syria 2023; Myanmar 2025, Operation Brahma).</li>
+    <li><strong>NDMA-style frame for answers:</strong> (1) <strong>risk assessment and hazard mapping</strong>; (2) <strong>structural safety</strong> (codes, retrofitting); (3) <strong>preparedness and capacity building</strong> (train engineers, architects, masons; awareness; seismic dampers/base isolation); (4) <strong>emergency response planning</strong> (early warning, emergency operation centres); (5) <strong>community participation</strong> (local committees, drills).</li>
+    <li><strong>Extra recommendations:</strong> school-level awareness, civil defence, first responders, Centre–State coordination, mock drills, <strong>AI</strong> for detection and management, <strong>pocket seismic sensors</strong> (phone accelerometers; Android Earthquake Alerts, MyShake), <strong>drones</strong> for rescue and pollution mapping, <strong>satellite remote sensing</strong> for reconstruction.</li>
+  </ul></div>
+</section>
+
+<section id="logistics">
+  <h2>Logistics <span class="timestamp">00:00 – 12:00</span></h2>
+  <ul>
+    <li>The map video will be uploaded in the course; newspaper reading only (no notes); no editorial posts on the Telegram group.</li>
+    <li>Plan: earthquake impacts and gaps, then tsunami after lunch; an optional economy session for the Mains 2026 batch later in the day.</li>
+    <li>Drawing practice: draw diagrams in pencil on A4 paper; diagrams are central to this topic.</li>
+  </ul>
+</section>
+
+<section id="hazards">
+  <h2>Earthquake hazards: primary and secondary <span class="timestamp">12:00 – 45:00</span></h2>
+  <ul>
+    <li><strong>Core idea:</strong> an earthquake is sudden shaking; <strong>impacts arise from earthquake-related hazards</strong>. Split hazards into <strong>primary</strong> (during) and <strong>secondary</strong> (after/induced).</li>
+    <li><strong>Primary hazards:</strong> (1) <strong>Ground shaking</strong> by seismic waves; (2) <strong>Tectonic deformation</strong> — <strong>fault rupture</strong> and <strong>differential ground settlement</strong>. <em>Diagram:</em> 3D block with a fault plane, one block displaced, and a damaged house astride the fault.</li>
+    <li><strong>Secondary hazards:</strong> soil liquefaction; landslides and mudslides; submarine avalanches (turbidity currents); snow avalanches; tsunami.</li>
+    <li><strong>Sources:</strong> NCERT lists <strong>12 impacts</strong>; the IGNOU note by Manoranjan Mishra gives a clear primary/secondary layout (the lecturer suggests this exact organisation in the exam).</li>
+    <li><strong>Seismic belts to name:</strong> the <strong>Ring of Fire</strong>; the <strong>Himalaya–Hindu Kush–Sulaiman–Kirthar–Zagros–Anatolian</strong> belt (Alpine–Himalayan seismic belt) relevant to India's neighbourhood.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="200" y="6" width="300" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">EARTHQUAKE (sudden shaking)</text><line x1="300" y1="38" x2="170" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="400" y1="38" x2="530" y2="70" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="70" width="330" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="90.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">PRIMARY HAZARDS (during)</text><rect x="362" y="70" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="90.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">SECONDARY HAZARDS (after / induced)</text><rect x="8" y="116" width="330" height="50" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="138.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">1 GROUND SHAKING</text><text x="173.0" y="151.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">(seismic waves)</text><rect x="8" y="176" width="330" height="50" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="198.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">2 TECTONIC DEFORMATION</text><text x="173.0" y="211.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">fault rupture; differential settlement</text><rect x="362" y="116" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="136.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Soil liquefaction</text><rect x="362" y="156" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="176.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Landslides / mudslides</text><rect x="362" y="196" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="216.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Submarine avalanche (turbidity)</text><rect x="362" y="236" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="256.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Snow avalanche</text><rect x="362" y="276" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="296.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Tsunami</text><text x="170" y="262" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Fault block + house on the fault (draw 3D)</text><text x="350" y="322" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Impacts arise from hazards, not from the quake itself</text></svg><figcaption>Fig. 1 - Primary and secondary earthquake hazards</figcaption></figure>
+</section>
+
+<section id="liq">
+  <h2>Soil liquefaction, landslides and submarine avalanches <span class="timestamp">45:00 – 1:20:00</span></h2>
+  <ul>
+    <li><strong>Soil liquefaction (three-stage diagram):</strong> <em>before</em> — loose, water-saturated sediment with grains in contact; <em>during</em> — shaking raises pore-water pressure, grains lose contact, <strong>shear strength is lost</strong> and the soil <strong>flows like a liquid</strong>; <em>after</em> — grains <strong>rearrange and settle</strong> into a new equilibrium (denser); structures <strong>tilt, sink or float</strong> (electric poles and buildings leaning). Typical in alluvial plains, reclaimed land and river banks.</li>
+    <li><strong>Landslides and mudslides:</strong> especially in the <strong>Middle Himalaya</strong> (Uttarakhand, Himachal Pradesh); shaking destabilises slopes; blockage of rivers creates <strong>landslide lakes</strong> and flood risk.</li>
+    <li><strong>Submarine avalanches / turbidity currents:</strong> quake triggers slope failure on the <strong>continental slope</strong>; dense sediment-laden water flows downslope into the <strong>abyssal plain</strong> (4–5 km deep) and builds a <strong>submarine alluvial (turbidity) fan</strong> with <strong>graded sediment</strong> (boulders near the slope to fine silt far out). Links: deep-ocean mining — <strong>polymetallic nodules</strong>; India's <strong>ISA</strong> exploration licences in the Indian Ocean; the <strong>Matsya-6000</strong> submersible (Deep Ocean Mission).</li>
+    <li><strong>Snow avalanches:</strong> from the earlier cryosphere class (diagram reused).</li>
+    <li><strong>Tsunami:</strong> triggered by undersea earthquakes; <strong>small amplitude in mid-ocean</strong> (submarines unaffected), amplified near the coast. Examples: <strong>2004 Indian Ocean</strong> — Pondicherry, Andaman and Nicobar, Tamil Nadu (Cuddalore, Ramanathapuram); <strong>2011 Japan</strong> — <strong>Fukushima Daiichi nuclear plant</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><text x="116" y="18" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">BEFORE</text><text x="350" y="18" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">DURING</text><text x="584" y="18" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold" font-style="normal">AFTER</text><rect x="8" y="30" width="216" height="40" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="116.0" y="47.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Water-saturated loose sand</text><text x="116.0" y="59.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">grains in contact</text><rect x="8" y="80" width="216" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="116.0" y="103.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Building upright</text><rect x="242" y="30" width="216" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="47.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">Pore pressure rises; grains lose</text><text x="350.0" y="59.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">contact: soil flows like liquid</text><rect x="242" y="80" width="216" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Shear strength lost; building</text><text x="350.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">tilts / sinks</text><rect x="476" y="30" width="216" height="40" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="584.0" y="47.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Grains rearrange and settle</text><text x="584.0" y="59.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">new (denser) equilibrium</text><rect x="476" y="80" width="216" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="584.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Tilted poles and buildings;</text><text x="584.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">ground settled</text><line x1="224" y1="100" x2="240" y2="100" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="458" y1="100" x2="474" y2="100" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="150" width="684" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="170.675" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">SUBMARINE AVALANCHE: quake -&gt; slope failure on continental slope -&gt; turbidity current</text><rect x="8" y="196" width="220" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="223.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">CONTINENTAL SLOPE</text><text x="118.0" y="236.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">sediment slumps</text><rect x="240" y="196" width="220" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="223.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">TURBIDITY CURRENT</text><text x="350.0" y="236.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">dense flow downslope</text><rect x="472" y="196" width="220" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="582.0" y="223.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">ABYSSAL PLAIN (4-5 km)</text><text x="582.0" y="236.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">submarine fan: boulders to silt</text><line x1="228" y1="226" x2="238" y2="226" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="460" y1="226" x2="470" y2="226" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="288" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Landslides: Middle Himalaya (UK, HP); landslide dams -&gt; lakes -&gt; floods</text><text x="350" y="312" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Tsunami: small amplitude in mid-ocean, large at coast (2004 Indian Ocean; 2011 Fukushima)</text></svg><figcaption>Fig. 2 - Liquefaction and submarine avalanche</figcaption></figure>
+</section>
+
+<section id="impacts">
+  <h2>Impacts of earthquakes <span class="timestamp">1:20:00 – 1:50:00</span></h2>
+  <table>
+    <tr><th>Type</th><th>Impact</th><th>Example / note</th></tr>
+    <tr><td>Primary</td><td>Collapse of buildings, bridges, infrastructure</td><td>Ground shaking and fault rupture</td></tr>
+    <tr><td>Primary</td><td>Rupture of water and gas pipelines</td><td>Leads to fire and shortages</td></tr>
+    <tr><td>Primary</td><td>Change in groundwater sources; hand pumps fail</td><td>Water security impact</td></tr>
+    <tr><td>Primary</td><td>Change in river course</td><td>2005 Pakistan quake (stated)</td></tr>
+    <tr><td>Primary</td><td>Creation/disappearance of islands</td><td>Uplift/subsidence</td></tr>
+    <tr><td>Secondary</td><td>Death, injury, damage; displacement</td><td>Recent Japan quake with mall collapse (stated)</td></tr>
+    <tr><td>Secondary</td><td>Fire and explosion</td><td>Short circuits, gas/methane leaks</td></tr>
+    <tr><td>Secondary</td><td>Disease and epidemics</td><td>Broken sanitation, contaminated water</td></tr>
+    <tr><td>Secondary</td><td>Floods</td><td>Dam failure, landslide dams, tsunami</td></tr>
+    <tr><td>Secondary</td><td>Environmental pollution</td><td>Sewage into groundwater; toxic chemical release; saltwater intrusion (2004 tsunami); Sichuan 2008 (stated)</td></tr>
+    <tr><td>Secondary</td><td>Land subsidence forming new water bodies</td><td>1819 Kutch (Western India) quake</td></tr>
+    <tr><td>Secondary</td><td>Hydroelectric projects affected</td><td>River shifts, dam damage</td></tr>
+  </table>
+  <ul>
+    <li><strong>Class drawing exercise:</strong> sketch an <strong>impact diagram</strong>: fault; river shift; downstream flooding; groundwater/hand-pump disruption; pipeline damage; fire from short-circuiting; dam/HEP; lake formed by land subsidence.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="8" width="330" height="34" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="28.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">PRIMARY IMPACTS</text><rect x="362" y="8" width="330" height="34" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="28.85" text-anchor="middle" font-size="11" fill="#6b4f15" font-weight="bold">SECONDARY IMPACTS</text><rect x="8" y="52" width="330" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="71.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Buildings and bridges collapse</text><rect x="8" y="90" width="330" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Water and gas pipelines rupture</text><rect x="8" y="128" width="330" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="147.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Groundwater sources change; hand pumps fail</text><rect x="8" y="166" width="330" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="185.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">River course changes (2005 Pakistan)</text><rect x="8" y="204" width="330" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="223.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Islands appear or vanish</text><rect x="362" y="52" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="71.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Death, injury, displacement</text><rect x="362" y="90" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Fire and explosion (short circuit, gas leak)</text><rect x="362" y="128" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="147.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Disease and epidemics</text><rect x="362" y="166" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="185.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Floods (dam failure, tsunami, landslide dam)</text><rect x="362" y="204" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="223.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Pollution: sewage, toxics, saltwater intrusion</text><rect x="362" y="242" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="261.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Land subsidence: new lakes (1819 Kutch)</text><rect x="362" y="280" width="330" height="32" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="299.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Hydroelectric projects affected</text><text x="350" y="340" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Chain: pipeline rupture -&gt; short circuit/gas leak -&gt; fire; river shift -&gt; flood downstream</text></svg><figcaption>Fig. 3 - Impacts of earthquakes</figcaption></figure>
+</section>
+
+<section id="gaps">
+  <h2>Gaps in India's earthquake preparedness <span class="timestamp">1:50:00 – 2:40:00</span></h2>
+  <ul>
+    <li><strong>Frame: the disaster cycle</strong> — preparedness/mitigation → strike → response → rehabilitation/reconstruction/resilience ("Build Back Better"; the Wayanad landslide recovery as an example). Place each gap at its stage.</li>
+    <li><strong>Mitigation and preparedness gaps:</strong>
+      <ul>
+        <li><strong>Poor enforcement of building codes</strong> (IS 1893 seismic design; IS 4326 earthquake-resistant construction): weak implementation at state/municipal level, shortage of trained personnel, no regular audits. Delhi (<strong>Seismic Zone IV</strong>): PG/residential buildings used commercially; fire-safety non-compliance (~99%, as stated).</li>
+        <li><strong>Vulnerable existing/critical structures</strong> built before seismic codes; <strong>retrofitting</strong> is costly and space-constrained (an external fire escape ₹8–10 lakh, as stated).</li>
+        <li><strong>No earthquake early warning and weak monitoring</strong>: quakes cannot be predicted; but <strong>P-wave detection</strong> can send electronic alerts that outrun the destructive waves, giving <strong>seconds to a minute</strong> (Japan, Mexico).</li>
+        <li><strong>Unplanned urbanisation:</strong> master plans not implemented (Delhi MPD 2041), settlements on faults, river beds, unstable slopes; variable depth to bedrock (example locality stated).</li>
+        <li><strong>Outdated hazard mapping and microzonation:</strong> few cities have microzonation; tier-2/3 towns (e.g. Jammu at the foothills) lack micro-level maps.</li>
+        <li><strong>Fragmented institutions:</strong> Delhi has DJB, PWD, MCD, NDMC, DDA (LG chairs); nationally NDMA, NIDM, MoHUA; state SDMA/SDRF; local bodies.</li>
+        <li><strong>Weak community involvement:</strong> <strong>community-based disaster risk reduction</strong> (CBDRR); village/city disaster management committees exist only on paper; civil defence neglected.</li>
+        <li><strong>Limited awareness and drills:</strong> no regular mock drills, little social-media use; the <strong>"Drop, Cover, Hold On"</strong> protocol (reduce exposed surface, cover under a sturdy surface, hold until shaking stops).</li>
+      </ul>
+    </li>
+    <li><strong>Response-stage gaps:</strong> delayed, poorly coordinated response; no pre-positioned medical teams, equipment and mobile hospitals; no identified public shelters for immediate rescue and relief.</li>
+    <li><strong>Recovery-stage gaps:</strong> no systematic <strong>Build Back Better</strong>; neglect of <strong>secondary impacts</strong> (epidemics, fire prevention, groundwater pollution); lack of <strong>psychological assistance for PTSD</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="684" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">GAPS ON THE DISASTER CYCLE</text><rect x="8" y="46" width="220" height="40" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="118.0" y="62.925" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">PREPAREDNESS /</text><text x="118.0" y="76.425" text-anchor="middle" font-size="10.5" fill="#6b2a2a" font-weight="bold">MITIGATION</text><rect x="240" y="46" width="220" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="69.675" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">RESPONSE</text><rect x="472" y="46" width="220" height="40" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="582.0" y="62.925" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">RECOVERY /</text><text x="582.0" y="76.425" text-anchor="middle" font-size="10.5" fill="#0c447c" font-weight="bold">BUILD BACK BETTER</text><line x1="228" y1="66" x2="240" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="460" y1="66" x2="472" y2="66" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="8" y="96" width="220" height="250" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="118.0" y="152.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Weak code enforcement</text><text x="118.0" y="164.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">  (IS 1893, IS 4326)</text><text x="118.0" y="176.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Pre-code buildings;</text><text x="118.0" y="188.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">  retrofit costly</text><text x="118.0" y="200.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- No early warning</text><text x="118.0" y="212.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Unplanned urbanisation</text><text x="118.0" y="224.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Old hazard maps;</text><text x="118.0" y="236.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">  few microzones</text><text x="118.0" y="248.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Fragmented agencies</text><text x="118.0" y="260.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Weak community role</text><text x="118.0" y="272.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">  (CBDRR, civil defence)</text><text x="118.0" y="284.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">- Few drills/awareness</text><text x="118.0" y="296.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="normal">  (Drop, Cover, Hold)</text><rect x="240" y="96" width="220" height="250" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="174.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">- Delayed, poorly</text><text x="350.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  coordinated response</text><text x="350.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">- No pre-positioned</text><text x="350.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  medical teams,</text><text x="350.0" y="224.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  mobile hospitals,</text><text x="350.0" y="236.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  equipment</text><text x="350.0" y="249.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">- No identified public</text><text x="350.0" y="261.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  shelters for rescue</text><text x="350.0" y="274.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="normal">  and relief</text><rect x="472" y="96" width="220" height="250" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="582.0" y="186.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">- No Build Back Better</text><text x="582.0" y="199.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">- Secondary impacts</text><text x="582.0" y="211.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">  ignored: disease, fire</text><text x="582.0" y="224.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">  prevention, groundwater</text><text x="582.0" y="236.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">  pollution</text><text x="582.0" y="249.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">- No psychological aid</text><text x="582.0" y="261.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="normal">  for PTSD</text><text x="350" y="372" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Quakes cannot be predicted; P-wave alerts give seconds to a minute</text><text x="350" y="392" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Example for BBB: Wayanad recovery</text></svg><figcaption>Fig. 4 - Gaps in earthquake preparedness</figcaption></figure>
+</section>
+
+<section id="steps">
+  <h2>Steps by the Government <span class="timestamp">2:40:00 – 3:00:00</span></h2>
+  <p>Source quoted: PIB (March 2025).</p>
+  <table>
+    <tr><th>Step</th><th>Detail</th></tr>
+    <tr><td>NCS (National Centre for Seismology)</td><td>National Seismological Network; 24×7 monitoring; reports earthquakes (16 in June 2026, as stated)</td></tr>
+    <tr><td>NDMA</td><td>PM chairs; coordinates with states; trains officials and first responders; disaster management plans; emergency response</td></tr>
+    <tr><td>NIDM</td><td>Human resource development, training, research, policy</td></tr>
+    <tr><td>Seismic microzonation</td><td>By scientific institutions and universities</td></tr>
+    <tr><td>Earthquake-resistant construction</td><td>National Building Code, BIS seismic codes, model bye-laws; advisories</td></tr>
+    <tr><td>Financial and technical aid</td><td>To states; <strong>PRITHVI</strong> scheme (MoES): seismic network, research, microzonation, capacity building</td></tr>
+    <tr><td>Awareness</td><td><strong>BhooKamp</strong> app (NCS); special Doordarshan programme "Aapda ka Saamna" (March 2025, as stated)</td></tr>
+    <tr><td>Insurance and risk transfer</td><td>System to assess earthquake damage</td></tr>
+    <tr><td>International HADR</td><td>India as first responder (Vasudhaiva Kutumbakam): Turkey/Syria Feb 2023; Myanmar March 2025 (Operation Brahma)</td></tr>
+  </table>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 360" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">STEPS BY THE GOVERNMENT</text><rect x="8" y="52" width="166" height="108" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="91.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">NCS</text><text x="91.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">National Seismological</text><text x="91.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Network, 24x7</text><rect x="182" y="52" width="166" height="108" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="265.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">NDMA</text><text x="265.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">PM chairs; plans;</text><text x="265.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">trains responders</text><rect x="356" y="52" width="166" height="108" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="439.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">NIDM</text><text x="439.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">training, research,</text><text x="439.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">policy</text><rect x="530" y="52" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MICROZONATION</text><text x="613.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">by institutions,</text><text x="613.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">universities</text><rect x="8" y="172" width="166" height="108" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="91.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">CODES</text><text x="91.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">NBC, BIS seismic codes,</text><text x="91.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">model bye-laws</text><rect x="182" y="172" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="265.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PRITHVI (MoES)</text><text x="265.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">network, research,</text><text x="265.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">capacity building</text><rect x="356" y="172" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="439.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">AWARENESS</text><text x="439.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">BhooKamp app;</text><text x="439.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">DD &quot;Aapda ka Saamna&quot;</text><rect x="530" y="172" width="166" height="108" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="613.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">INSURANCE / HADR</text><text x="613.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">risk transfer; Turkey 2023;</text><text x="613.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Myanmar 2025 (Op Brahma)</text><text x="350" y="310" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Source: PIB (March 2025) as quoted</text><text x="350" y="336" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Include HADR for &quot;India as first responder&quot; (Vasudhaiva Kutumbakam)</text></svg><figcaption>Fig. 5 - Government steps</figcaption></figure>
+</section>
+
+<section id="ndma">
+  <h2>NDMA guidelines and recommendations <span class="timestamp">3:00:00 – 3:24:00</span></h2>
+  <ul>
+    <li><strong>1. Risk assessment and hazard mapping:</strong> seismic zonation, vulnerability analysis.</li>
+    <li><strong>2. Structural safety:</strong> implement building codes; retrofit.</li>
+    <li><strong>3. Preparedness and capacity building:</strong> train engineers, architects, masons; awareness (Drop-Cover-Hold); advanced engineering such as <strong>seismic dampers and base isolation</strong> (Taipei-101 style tuned mass dampers as the example).</li>
+    <li><strong>4. Emergency response planning:</strong> early warning systems; <strong>emergency operation centres</strong> at national/state/district levels.</li>
+    <li><strong>5. Community participation:</strong> local disaster management committees; regular drills and simulations.</li>
+    <li><strong>Additional (class-derived) recommendations:</strong> school-level awareness; civil defence; trained first responders; financial assistance; Centre–State coordination; social-media awareness; emergency kits; international best practices; mock drills.</li>
+    <li><strong>Technology:</strong> <strong>AI</strong> for management and earthquake detection (large seismic data, faster than traditional methods); <strong>pocket seismic sensors</strong> (phone accelerometers; <strong>MyShake</strong>; <strong>Android Earthquake Alerts</strong> network, ~98 countries and ~2.5 billion people as stated — useful for low-income countries); <strong>drones</strong> for rescue and groundwater-pollution identification; <strong>satellite mapping/remote sensing</strong> for reconstruction.</li>
+    <li><strong>Career note:</strong> IGNOU one-year disaster management diploma as a CV addition.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">NDMA FRAME + WAY FORWARD</text><rect x="8" y="52" width="220" height="92" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="88.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">1 RISK ASSESSMENT</text><text x="118.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">hazard maps, zonation,</text><text x="118.0" y="113.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">vulnerability analysis</text><rect x="240" y="52" width="220" height="92" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="88.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">2 STRUCTURAL SAFETY</text><text x="350.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">enforce codes;</text><text x="350.0" y="113.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">retrofit</text><rect x="472" y="52" width="220" height="92" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.0" y="82.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 CAPACITY BUILDING</text><text x="582.0" y="95.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">train engineers, architects,</text><text x="582.0" y="107.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">masons; dampers,</text><text x="582.0" y="120.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">base isolation</text><rect x="8" y="156" width="220" height="92" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="118.0" y="192.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">4 EMERGENCY PLANNING</text><text x="118.0" y="205.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">early warning; EOCs at</text><text x="118.0" y="217.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">national/state/district</text><rect x="240" y="156" width="220" height="92" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="192.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">5 COMMUNITY</text><text x="350.0" y="205.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">local DM committees;</text><text x="350.0" y="217.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">drills, simulations</text><rect x="472" y="156" width="220" height="92" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="582.0" y="186.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">6 TECHNOLOGY</text><text x="582.0" y="199.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">AI detection; phone</text><text x="582.0" y="211.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">sensors (MyShake, Android);</text><text x="582.0" y="224.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">drones; satellites</text><rect x="8" y="264" width="684" height="44" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="289.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Also: school awareness, civil defence, first responders, Centre-State coordination, kits, mock drills</text><text x="350" y="340" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Phone accelerometers form a crowd-sourced network: useful for low-income countries</text><text x="350" y="366" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Drones: rescue and groundwater-pollution mapping; satellites: reconstruction</text></svg><figcaption>Fig. 6 - NDMA frame and recommendations</figcaption></figure>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which is a primary earthquake hazard?</div>
+    <div class="options"><div class="option">A. Soil liquefaction</div><div class="option">B. Tsunami</div><div class="option correct">C. Ground shaking and tectonic deformation</div><div class="option">D. Landslide</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Liquefaction, landslides, tsunami, avalanches are secondary hazards.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Soil liquefaction occurs when:</div>
+    <div class="options"><div class="option">A. Dry rock cracks</div><div class="option correct">B. Loose, water-saturated sediment loses shear strength during shaking</div><div class="option">C. Permafrost melts</div><div class="option">D. Lava enters groundwater</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The soil behaves like a liquid, then resettles; buildings tilt or sink.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">Earthquake early warning systems generally rely on:</div>
+    <div class="options"><div class="option">A. Predicting the exact time of a quake</div><div class="option correct">B. Detecting fast P-waves and sending electronic alerts ahead of damaging waves</div><div class="option">C. Animal behaviour</div><div class="option">D. Barometric pressure</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Earthquakes cannot be predicted; warnings give seconds to a minute.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">The BhooKamp app is associated with:</div>
+    <div class="options"><div class="option correct">A. National Centre for Seismology</div><div class="option">B. ISRO</div><div class="option">C. NIDM</div><div class="option">D. IMD cyclone division</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> NCS runs the national seismological network and the app.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Turbidity currents following a submarine earthquake deposit sediment as:</div>
+    <div class="options"><div class="option">A. Coral reefs</div><div class="option correct">B. Submarine fans on the deep-sea floor, graded from coarse to fine</div><div class="option">C. Mid-ocean ridges</div><div class="option">D. Guyots</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> They run from the continental slope to the abyssal plain.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Liquefaction</dt><dd>Loss of soil strength in saturated sediments under shaking.</dd></div>
+    <div class="glossary-term"><dt>Turbidity current</dt><dd>Sediment-laden underwater flow down a slope.</dd></div>
+    <div class="glossary-term"><dt>Microzonation</dt><dd>City-scale seismic hazard mapping using local soil and geology.</dd></div>
+    <div class="glossary-term"><dt>BBB</dt><dd>Build Back Better: reconstruction that reduces future risk.</dd></div>
+    <div class="glossary-term"><dt>CBDRR</dt><dd>Community-based disaster risk reduction.</dd></div>
+    <div class="glossary-term"><dt>NCS</dt><dd>National Centre for Seismology (MoES).</dd></div>
+    <div class="glossary-term"><dt>HADR</dt><dd>Humanitarian assistance and disaster relief.</dd></div>
+    <div class="glossary-term"><dt>Base isolation</dt><dd>Decoupling a building from ground motion with flexible bearings.</dd></div>
+    <div class="glossary-term"><dt>IS 1893 / IS 4326</dt><dd>BIS codes for seismic design / earthquake-resistant construction.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Use the disaster cycle as the skeleton for gap answers; give a "way forward" using technology.</li>
+    <li>Draw: fault block, liquefaction (3 stages), submarine fan, impact diagram.</li>
+    <li>Keep fixed keyword lists for answers (strategic, tactical, geopolitical, geoeconomic, technological sovereignty and so on).</li>
+    <li>Newspaper: read only; do not make notes from editorials; attempt count does not matter; do not fake hobbies; the IGNOU diploma is a useful add-on.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>2005 Pakistan quake changing a river course; the 1819 Kutch event; Sichuan 2008; the recent Japan quake (~2,025 deaths) and mall collapse; Fukushima details.</li>
+      <li>IS 1893 / IS 4326 as the relevant codes; Delhi in Zone IV; 99% fire non-compliance; ₹8–10 lakh fire escape cost; MPD 2041.</li>
+      <li>NCS 16 quakes in June 2026; PRITHVI scheme scope; BhooKamp; "Aapda ka Saamna" programme; Operation Brahma (Myanmar 2025); Turkey/Syria 2023.</li>
+      <li>Android Earthquake Alerts (~98 countries, ~2.5 billion users); MyShake; Taipei-101 damper example.</li>
+      <li>Garbled ASR; many strategy asides (Delhi PG buildings, Supreme Court remarks, UPSC strategy) omitted; timestamps approximate.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-08-01_class17-ipr-part4/notes.html">Class 17</a>. Static: <a href="../static/earthquakes-static.html">Earthquakes</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

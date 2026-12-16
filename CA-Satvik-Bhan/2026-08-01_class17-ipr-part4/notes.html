@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 17: IPR Part 4</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 17 — Issues Related to IPR (Science &amp; Technology) Part 4: Demerits of the Patents Act, Low Commercialisation, Government Steps, Way Forward (Satvik Bhan · 01-08-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "17 IPR PART 4 01 08 2026", ~3h16m, Hindi–English mix</span> &middot;
+    <span>Continues Class 16; completes the IPR topic</span> &middot;
+    <span>Track: UPSC GS-3 Science &amp; Technology / Economy</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>Seven issues with the Patents Act 2005</strong> — Section 3(d) (alleged chilling of innovation/FDI), pre-grant opposition delays, thin use of compulsory licensing, working requirements (Section 83, Form 27), litigation cost and the end of the IPAB, AI/software-hardware blur, standard essential patents (SEPs), TRIPS-plus pressure; (2) <strong>other gaps in India's patent regime</strong> — low success rate, <strong>1.59% commercialisation</strong>, filing over deployment, fragmentation, foreign vs resident filers, university domination, regional divide, US Priority Watch List; (3) a <strong>15-mark answer practice</strong> and the model structure; (4) <strong>reasons for low commercialisation</strong> (incentives, weak industry–academia link, weak TTOs, valley of death, poor drafting, regulation, import preference); (5) <strong>steps by the Government</strong> (filing growth, Form 27, fast-tracking, certificate of inventorship, trademarks, GI, modernisation, IP dashboard, IP Sarathi, NIPAM, awards, SIPP); (6) <strong>way forward</strong>.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#demerits">Demerits: issues with the Patents Act 2005</a></li>
+    <li><a href="#litig">Litigation, IPAB and the tribunal story</a></li>
+    <li><a href="#tech">Emerging technologies: AI, software and SEPs</a></li>
+    <li><a href="#gaps">Other gaps in India's patent regime</a></li>
+    <li><a href="#answer">Answer practice: low commercialisation</a></li>
+    <li><a href="#reasons">Reasons for low commercialisation</a></li>
+    <li><a href="#steps">Steps by the Government</a></li>
+    <li><a href="#way">Way forward</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Frame:</strong> after the merits (Class 16) the class gives <strong>demerits/issues</strong>, then <strong>other gaps</strong>, then <strong>steps</strong>, then <strong>way forward</strong>. In every point show the gap and, in brackets, why the government did it (e.g. lower compliance burden).</li>
+    <li><strong>Seven issues with the Patents Act:</strong> (1) <strong>Section 3(d)</strong> — prevents evergreening but is criticised by multinational pharma for discouraging innovation, reducing FDI in pharma and causing litigation; (2) <strong>pre-grant opposition</strong> — a public-interest safeguard but criticised for <strong>delaying approval</strong>; (3) <strong>compulsory licensing</strong> — provision exists (Section 84) but <strong>limited use</strong>: first given in <strong>2012</strong> (Natco, Bayer's cancer drug <em>Nexavar</em>); since then almost none; governments are reluctant as multinationals' home countries retaliate (Vodafone tax dispute used as an example of investor pushback); (4) <strong>working requirement</strong> (Section 83, Form 27) — patents must be worked in India (technology transfer, local development, no import-only monopoly); Form 27 now <strong>once in three years</strong> (2024 Rules, previously yearly) — lower compliance but risk of <strong>misuse/under-reporting</strong>; (5) <strong>litigation cost and delays</strong> — IPAB abolished (2021 Tribunals Reforms), burden shifted to High Courts; (6) <strong>emerging technologies</strong> — AI, software-enabled devices, DPI blur the software/hardware line while computer programmes per se are not patentable; (7) <strong>standard essential patents (SEPs)</strong> — no clear rules on FRAND licensing; (8) <strong>TRIPS-plus pressure</strong> (secondary patents, data exclusivity) from developed countries.</li>
+    <li><strong>Litigation:</strong> patent litigation is <strong>costly</strong>, needs legal expertise, and cases are delayed. The <strong>IPAB</strong> (Intellectual Property Appellate Board) was <strong>abolished in 2021</strong> (Tribunals Reforms Act via Finance-Act style route); work moved to High Courts, whose judges lack IP expertise (except the <strong>Delhi High Court IP Division</strong>, India's first; Madras High Court second; not all of 24 High Courts). Background: Finance Act 2017/2018–2021 changes to tribunals; <strong>Madras Bar Association</strong> cases (the lecturer says six); <strong>November 2025</strong> Supreme Court bench led by CJI B.R. Gavai struck down the 2021 law/ordinance as repeating earlier invalidated provisions. Example: <strong>Lee Pharma v AstraZeneca (2016)</strong> — compulsory licence application for <em>saxagliptin</em> (diabetes drug) rejected by the Delhi High Court as the applicant could not prove public-health need and capability; shows misuse of the provision.</li>
+    <li><strong>Emerging technologies:</strong> <strong>computer programmes per se</strong> are not patentable (Section 3(k)) — Microsoft Word cannot be patented; software gets <strong>copyright</strong>. But <strong>AI + software-enabled devices</strong> and <strong>AI chips</strong> blur software/hardware, and <strong>DPI</strong> (digital public infrastructure) adds a new boundary question. <strong>Standard essential patents (SEPs):</strong> patents necessary to follow a technical (telecom) standard, e.g. <strong>Bluetooth</strong>, 4G/5G; every device must license them; patentees can charge heavy royalty. India needs clearer rules on <strong>FRAND</strong> — <em>fair, reasonable and non-discriminatory</em> licensing (uniform price across licensees). India's <strong>indigenous 4G stack</strong> makes it one of <strong>five</strong> countries with its own 4G stack (stated), exportable to the Global South at low cost.</li>
+    <li><strong>Gaps:</strong> <strong>low success rate</strong> (0–3% for major academic filers; e.g. LPU 2,200 filed → about 22–66 granted); <strong>low commercialisation: 1.59%</strong> of ~<strong>2,30,480 patents in force</strong> (as of 1 April 2025) commercialised (the lecturer says "2 lakh 30,480"; the printed text says "2 lakh 2,480" — ambiguous); system encourages <strong>filing over deployment</strong>; <strong>marginal inventions</strong> are patented, causing <strong>fragmentation of IPR</strong>, higher cost of accessing knowledge and lower R&amp;D spending; India rewards <strong>quantity</strong>, developed countries reward <strong>quality</strong>.</li>
+    <li><strong>Who files:</strong> <strong>resident share ~55–56%</strong> in India vs <strong>88% in China (2022)</strong>, ~75% in Japan/Korea, ~50% in the US; <strong>R&amp;D % of GDP</strong>: India ~0.67%, Korea 4–5%, Israel ~6%, US ~2.4%. <strong>Grant ratio</strong>: educational institutions &lt;1% vs enterprises ~40%. <strong>Regional divide</strong>: Tamil Nadu and Maharashtra dominate; <strong>per-capita</strong> filings highest in <strong>Bengaluru</strong> (Karnataka). <strong>US Trade Representative (USTR)</strong> keeps India on the <strong>Priority Watch List</strong> for weak IP protection (with Chile, Venezuela, Argentina, Russia, Indonesia and China as stated); the lecturer's view: the real concern is India's strong provisions (3(d), CL).</li>
+    <li><strong>Steps (PIB/Controller General report):</strong> IPR filings up <strong>~44%</strong> (4.77 lakh to 6.89 lakh, FY21 to FY25; a "180%" rise for patents); <strong>Form 27</strong> every 3 years; <strong>examination time</strong> cut from <strong>48 to 31 months</strong>; <strong>prima facie case</strong> needed for pre-grant opposition to proceed; <strong>certificate of inventorship</strong>; <strong>fee reduction</strong> for online filing; <strong>trademarks</strong>: 74 forms replaced by 8; well-known mark determination process; <strong>GI</strong>: simpler authorised-user registration, fee concession for startups, MSMEs, educational institutions; <strong>modernisation</strong>: 95% of patent and trademark filings online, real-time tracking, <strong>AI-powered trademark search</strong>, <strong>IP Dashboard</strong>, <strong>IP Sarathi</strong> chatbot, <strong>NIPAM</strong> (National Intellectual Property Awareness Mission, DPIIT), <strong>CGPDTM</strong> (Controller General of Patents, Designs and Trade Marks; an IAS officer), <strong>National IP Awards</strong>, <strong>IP internship</strong> (4 weeks), <strong>SIPP</strong> (Scheme for Facilitating Start-ups IPR Protection, 2016: government pays the facilitator's professional fee).</li>
+    <li><strong>Way forward:</strong> industry–academia linkage (hub-and-spoke), higher private R&amp;D, <strong>deep-tech funding</strong> for the "valley of death", international collaboration and <strong>IPR diplomacy</strong>, specialised IP benches and tribunal, IPR education in universities, <strong>high-impact journals</strong>, higher approval standards (better examiners, benchmarking), <strong>higher filing cost</strong> against speculative filings, <strong>minimum disclosure</strong>, <strong>third-party observations</strong>, link approvals to technological impact and market utility.</li>
+  </ul></div>
+</section>
+
+<section id="demerits">
+  <h2>Demerits: issues with the Patents Act 2005 <span class="timestamp">00:00 – 25:00</span></h2>
+  <ul>
+    <li><strong>Frame (write as "Issues related to the Patents Act 2005"):</strong> after the merits, list the demerits and concerns; the structure is the one the class has practised.</li>
+    <li><strong>1. Concerns against Section 3(d):</strong> prevents <strong>evergreening</strong> but multinational pharma companies criticise it for <strong>discouraging innovation</strong>, and it also leads to <strong>litigation</strong> (Glivec/Novartis is the classic case).</li>
+    <li><strong>2. Pre-grant opposition:</strong> a <strong>public-interest safeguard</strong> but criticised for <strong>causing delay in patent approval</strong>.</li>
+    <li><strong>3. Compulsory licensing (Sections 83–84):</strong> the provision exists; the issue is <strong>limited use</strong>. First compulsory licence: <strong>2012, Natco for Bayer's cancer drug (Nexavar)</strong>; in the last ~14–15 years almost none given. Example: Glivec (Novartis) is an <em>evergreening</em> example, not a CL example — do not confuse. Governments hesitate because of <strong>investment retaliation</strong> by countries of origin (Denmark's CEOs travel with the PM; the Vodafone tax dispute is the lecturer's illustration; Boeing/Airbus power examples).</li>
+    <li><strong>Lecturer's rationale:</strong> capitalist economies (Denmark, Netherlands, US, Germany, Japan, South Korea, Italy) show <strong>corporate nationalism</strong>; offend one multinational and the home government and peers pull investments. India's economy is a <strong>mixed</strong> one; the CL is "a weapon and a disgrace" as far as investment is concerned.</li>
+    <li><strong>4. Concerns against working requirements (Section 83):</strong> patents should <strong>encourage inventions to be worked in India</strong> — technology transfer, domestic development, prevention of monopolies and protection of public health. <strong>Form 27 (2024 amendment)</strong> reduced the frequency of the <strong>working statement</strong> from yearly to <strong>once in three years</strong> (lower compliance burden) but raises the concern of <strong>misuse</strong>. Rule: for every gap give the government's objective in brackets ("to lower compliance burden").</li>
+    <li>Related aside: the <strong>Jan Vishwas Act</strong> (decriminalisation) and labour reforms are analogous — "ease of doing business" vs risk of misuse; trade unions object that inspection becomes "facilitation".</li>
+    <li><strong>5. Litigation</strong> — see next section.</li>
+    <li><strong>6. Emerging technologies</strong> and <strong>7. SEPs</strong> and <strong>8. TRIPS-plus</strong> — see below. (The class writes <strong>seven</strong> main points for the Act: 3(d), pre-grant opposition, CL, working requirement, litigation, emerging technologies/SEP, TRIPS-plus.)</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">ISSUES WITH THE PATENTS ACT 2005 (DEMERITS)</text><rect x="8" y="52" width="166" height="108" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">1 SEC 3(d)</text><text x="91.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">chills innovation/FDI;</text><text x="91.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">litigation</text><rect x="182" y="52" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="265.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">2 PRE-GRANT</text><text x="265.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">OPPOSITION</text><text x="265.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">delays approval</text><rect x="356" y="52" width="166" height="108" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="439.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">3 COMPULSORY LICENCE</text><text x="439.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">limited use</text><text x="439.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(1st: 2012 Natco)</text><rect x="530" y="52" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="96.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">4 WORKING (S.83)</text><text x="613.0" y="109.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Form 27 every 3 yrs:</text><text x="613.0" y="121.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">misuse risk</text><rect x="8" y="172" width="166" height="108" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">5 LITIGATION</text><text x="91.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">costly; IPAB abolished</text><text x="91.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">2021</text><rect x="182" y="172" width="166" height="108" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="265.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">6 EMERGING TECH</text><text x="265.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">AI blurs software/</text><text x="265.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">hardware</text><rect x="356" y="172" width="166" height="108" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="439.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">7 SEPs</text><text x="439.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">no clear FRAND</text><text x="439.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">rules</text><rect x="530" y="172" width="166" height="108" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="216.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">8 TRIPS-PLUS</text><text x="613.0" y="229.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">pressure: secondary</text><text x="613.0" y="241.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">patents, data excl.</text><text x="350" y="304" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Write each as: gap + (govt objective in brackets)</text></svg><figcaption>Fig. 1 - Issues with the Patents Act 2005</figcaption></figure>
+</section>
+
+<section id="litig">
+  <h2>Litigation, IPAB and the tribunal story <span class="timestamp">25:00 – 40:30</span></h2>
+  <ul>
+    <li><strong>Core point:</strong> the law provides safeguards but <strong>patent litigation is costly</strong>, requires <strong>legal expertise</strong>, and <strong>case disposal is delayed</strong>. Small startups/MSMEs and foreign investors face higher costs.</li>
+    <li><strong>Example:</strong> the <strong>abolition of the IPAB</strong> (Intellectual Property Appellate Board) — it had specialised experts and technical members; after abolition appeals go to <strong>High Courts</strong>, which increases the burden and judges often lack IP expertise (in the lecturer's words, a judge is asked to rule on a point already evaluated by an expert).</li>
+    <li><strong>Tribunal background:</strong> after 2014/2018 the government used the <strong>Finance Act (2017/2018, 2020)</strong> and the <strong>Tribunals Reforms Act (2021)</strong> to unify the rules on appointments and service conditions; the Supreme Court struck provisions in <strong>Madras Bar Association</strong> cases (the lecturer counts six; this was the sixth). In <strong>November 2025</strong>, a bench led by <strong>CJI B.R. Gavai</strong> struck down the 2021 law, noting that earlier observations had been "rejigged" into a new law. Tribunals are quasi-judicial bodies; the court holds they must be independent like courts. (The lecturer will teach tribunals next year after Prelims.)</li>
+    <li><strong>Counter-view:</strong> tribunals were created to reduce court burden; abolishing the IPAB shifts the load back, but <strong>IPAB did not function properly</strong> (pendency), and the government wanted High-Court-level adjudication.</li>
+    <li><strong>Examples to write:</strong> (a) <strong>Delhi High Court</strong> created <strong>India's first IP Division</strong>; <strong>Madras High Court</strong> second; not across all <strong>24 High Courts</strong> (expertise concentrated in Delhi/metros, where IP cases mostly arise); (b) <strong>Lee Pharma v AstraZeneca (2016)</strong> — Delhi High Court rejected Lee's application for a compulsory licence for <strong>saxagliptin</strong>; AstraZeneca is the vaccine maker; the lecturer uses it to show both court competence and misuse of provisions via <strong>privilege petitions</strong>.</li>
+  </ul>
+</section>
+
+<section id="tech">
+  <h2>Emerging technologies: AI, software and SEPs <span class="timestamp">40:30 – 58:30</span></h2>
+  <ul>
+    <li><strong>Concern (emerging technologies like AI):</strong> <strong>computer programmes per se cannot be patented</strong> (Microsoft Word cannot be patented in India); software gets <strong>copyright</strong>. Hardware is patentable (CPU, transistor, LCD screen).</li>
+    <li><strong>Blur:</strong> with <strong>AI + software-enabled devices</strong> and <strong>DPI</strong> the line between <strong>mere software</strong> and <strong>technical invention</strong> is declining; we are developing <strong>AI-enabled chips</strong>, so a product may be both AI (software) and hardware. Calling AI "mere software" is a "foolish thought". Separate topic: <strong>AI and copyright</strong> (to be discussed at the end).</li>
+    <li><strong>Why software is not patentable:</strong> not a <strong>technical invention</strong>; closer to a <strong>creation of mankind like a book/sound recording</strong> — copyrightable. The three tests for a patent under the Act: <strong>novel</strong>, <strong>inventive step</strong>, <strong>capable of industrial application</strong>; Section 3(k) excludes computer programmes per se. (The lecturer says the topic is not heavy for the exam; know the concept.)</li>
+    <li><strong>Standard Essential Patents (SEPs):</strong> patents <strong>necessary to follow technical standards</strong>, such as <strong>telecom standards</strong>. Example: <strong>Bluetooth</strong> (a Swedish inventor's patent; every device must use the standard — an SEP); <strong>Apple AirPlay</strong> (Apple's own patent; Android would have to pay); the <strong>App Store</strong> fee (₹10,000/year plus conditions, vs free Android) as an analogy to platform power. <strong>5G</strong>: equipment makers are Huawei (China), Qualcomm (US), Samsung and few others; India has no 5G stack of its own but now has an indigenous <strong>4G stack</strong> — the fifth country in the world with one (stated) — which can be exported to the Global South as <strong>low-cost, scalable and adaptable</strong>.</li>
+    <li><strong>Issue:</strong> the 2005 Act does not address SEP holders' hold-up power and <strong>royalty-stacking</strong>; MSMEs may pay far more than larger firms. The ask: <strong>clearer rules on SEPs</strong>, with <strong>FRAND</strong> licensing — <strong>F</strong>air, <strong>R</strong>easonable <strong>A</strong>nd <strong>N</strong>on-<strong>D</strong>iscriminatory: a fair amount, a reasonable amount, and a uniform price across licensees. Write "SEPs are patents necessary to follow technical standards such as telecom standards".</li>
+    <li><strong>TRIPS-plus (seventh issue):</strong> developed nations and the Global North want <strong>stronger protection</strong> — inclusion of <strong>TRIPS-plus provisions</strong> in the Act such as <strong>secondary patents</strong> and <strong>data exclusivity</strong> (extra).</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="8" width="220" height="56" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="32.925" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">SEP = patent needed to</text><text x="118.0" y="46.425" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">follow a technical standard</text><rect x="8" y="90" width="100" height="44" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="58.0" y="109.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Bluetooth</text><text x="58.0" y="121.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">(Swedish inventor)</text><rect x="120" y="90" width="108" height="44" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="174.0" y="109.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">4G / 5G</text><text x="174.0" y="121.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">(telecom)</text><rect x="8" y="150" width="220" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="118.0" y="173.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Every device must license it</text><line x1="228" y1="36" x2="280" y2="36" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="284" y="8" width="408" height="56" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="488.0" y="33.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">PROBLEM: holder can charge high royalty;</text><text x="488.0" y="46.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">MSMEs pay more than large firms</text><line x1="488" y1="64" x2="488" y2="90" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><rect x="284" y="90" width="408" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="488.0" y="124.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">FRAND LICENSING (needed in law)</text><text x="488.0" y="137.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">F = Fair   R = Reasonable</text><text x="488.0" y="150.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">A = And   N-D = Non-Discriminatory</text><text x="488.0" y="163.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">uniform price for all licensees</text><text x="350" y="224" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">India: indigenous 4G stack (5th country, as stated); exportable to Global South</text><text x="350" y="250" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Software per se: copyright (not patent, s.3(k)); AI chips = hardware + software blur</text><text x="350" y="276" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Apple AirPlay / App Store fee: platform power analogy</text></svg><figcaption>Fig. 2 - Standard essential patents and FRAND</figcaption></figure>
+</section>
+
+<section id="gaps">
+  <h2>Other gaps in India's patent regime <span class="timestamp">58:30 – 1:34:00</span></h2>
+  <ul>
+    <li><strong>Write:</strong> "Other issues and gaps in India's patent regime".</li>
+    <li><strong>1. Low success rate:</strong> between <strong>0–3%</strong> for <strong>major patent filers/applicants</strong> (educational institutions); e.g. <strong>LPU</strong> filed ~2,200 and about 20 were granted (so ~1 in 100). Three steps: apply, grant, commercialise. The lecturer's phrase: "put in the lottery".</li>
+    <li><strong>2. Low commercialisation rate:</strong> as of <strong>1 April 2025</strong>, about <strong>2.3 lakh patents were in force</strong> (as recited); only about <strong>1.59%</strong> commercialised — "a huge gap in India's R&amp;D ecosystem". The Economic Survey 2024-25 highlighted the rise in filings, but the number of patents filed is not the key metric; the <strong>commercialisation percentage</strong> is.</li>
+    <li><strong>3. System encourages filing more than deployment</strong> — patenting for the sake of obtaining as many patents as wanted.</li>
+    <li><strong>4. Obtaining patents for marginal inventions</strong> — leads to <strong>fragmentation of IPR</strong>, <strong>increases the cost of accessing knowledge</strong> and <strong>reduces expenditure on R&amp;D</strong>. Explanation: in the US/Europe/Switzerland/Australia applicants patent only things "worth a patent"; if they use existing knowledge they pay royalty only for truly novel patents. India grants patents on <strong>quantity</strong> (even poor-quality ones), so incremental research requires paying many holders; India's patent regime <strong>rewards quantity</strong>, developed regimes <strong>reward quality</strong>.</li>
+    <li><strong>5. Domination of foreign entities</strong> — <strong>China</strong>: in 2022, <strong>88%</strong> of patents were by <strong>residents</strong>; <strong>India ~55–56%</strong>; Japan and South Korea ~<strong>75%</strong>; US ~<strong>50%</strong>. Caveat: the US share is lower because it is an open, capital-rich market where foreigners file easily; China is a closed economy and not the best example. India's position is similar to Asian economies. R&amp;D spend as % of GDP: South Korea ~4–5%, India ~0.67%, US ~2.4%, Israel ~6%.</li>
+    <li><strong>6. Patents and recent technologies/education:</strong> <strong>educational institutions</strong> have a <strong>grant ratio below 1%</strong> but <strong>enterprises ~40%</strong> (a company filing 10 gets ~4). The 68,000 application number masks this gap.</li>
+    <li><strong>7. Regional divide in R&amp;D and patent filing:</strong> <strong>Tamil Nadu, Maharashtra</strong> dominate (industrial base) versus UP, Bihar, Rajasthan, Telangana, northern states; <strong>per-capita</strong> filings highest in <strong>Bengaluru</strong> (Karnataka).</li>
+    <li><strong>8. Global challenges:</strong> the <strong>USTR</strong> has kept India on the <strong>Priority Watch List</strong> for poor IPR protection; the others named: <strong>Chile, Venezuela, Argentina, Russia, Indonesia, China</strong>. The lecturer's reading: India's strengths (compulsory licensing, anti-evergreening) are what they dislike; Indonesia signed a one-sided FTA with the US (2025); Vietnam trades with Europe.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="8" width="684" height="34" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="29.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">OTHER GAPS IN INDIA&#x27;S PATENT REGIME</text><rect x="8" y="56" width="166" height="106" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="100.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">LOW SUCCESS</text><text x="91.0" y="112.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">0-3% (LPU 2,200 filed,</text><text x="91.0" y="124.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">~20 granted)</text><rect x="182" y="56" width="166" height="106" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="265.0" y="100.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">1.59% COMMERCIALISED</text><text x="265.0" y="112.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">of ~2.3 lakh patents</text><text x="265.0" y="124.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">in force (1 Apr 2025)</text><rect x="356" y="56" width="166" height="106" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="439.0" y="100.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">FILING &gt; DEPLOYMENT</text><text x="439.0" y="112.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">marginal inventions,</text><text x="439.0" y="124.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">fragmentation</text><rect x="530" y="56" width="166" height="106" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="100.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">QUANTITY, NOT QUALITY</text><text x="613.0" y="112.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">cost of knowledge up,</text><text x="613.0" y="124.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">R&amp;D spend down</text><rect x="8" y="174" width="166" height="106" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="91.0" y="218.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">RESIDENT SHARE</text><text x="91.0" y="230.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">India ~55% | China 88%</text><text x="91.0" y="242.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Japan/Korea ~75% | US ~50%</text><rect x="182" y="174" width="166" height="106" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="265.0" y="218.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">GRANT RATIO</text><text x="265.0" y="230.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">universities &lt;1%</text><text x="265.0" y="242.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">enterprises ~40%</text><rect x="356" y="174" width="166" height="106" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="439.0" y="218.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">REGIONAL DIVIDE</text><text x="439.0" y="230.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">TN, Maharashtra lead;</text><text x="439.0" y="242.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">per capita: Bengaluru</text><rect x="530" y="174" width="166" height="106" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="613.0" y="218.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">USTR PRIORITY</text><text x="613.0" y="230.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">WATCH LIST</text><text x="613.0" y="242.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">(poor IP protection)</text><text x="350" y="310" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">R&amp;D % GDP: India 0.67 | US 2.4 | Korea 4-5 | Israel ~6</text><text x="350" y="330" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Educational institutions ~60% of filings, &lt;1% grant ratio</text></svg><figcaption>Fig. 3 - Other gaps and statistics</figcaption></figure>
+</section>
+
+<section id="answer">
+  <h2>Answer practice: low commercialisation (15 marks) <span class="timestamp">1:34:00 – 2:04:00</span></h2>
+  <ul>
+    <li><strong>Question (PYQ; "came as a 5-marker, two parts of 10 total; can be a 15-marker"):</strong> <em>"India is second in the world to file patents. Still, only a few have been commercialised. Explain the reasons."</em></li>
+    <li><strong>Method:</strong> keep aside the four–five heads: (1) <strong>keywords</strong>; (2) <strong>break into the demand of the question</strong>; (3) <strong>intro – body – conclusion</strong>; (4) handwriting, structure. The topic is a <strong>pure science and technology</strong> issue, so write <strong>science and tech points</strong>, not social/economic/political ones.</li>
+    <li><strong>Introduction (3 lines, ~30 words):</strong> state facts — <strong>68,000+ applications</strong> (a rise of 180%), allotments, commercialisation <strong>1.59%</strong>. A <strong>diagram</strong> scores: patent cycle <strong>Application → Approval → Commercialisation</strong>, with educational institutions leading applications, approvals very low, and commercialisation lower still.</li>
+    <li><strong>Feedback on student answers:</strong> good points (university focus on promotions; ease of obtaining patents; weak academia-industry linkage; litigation). Weak points: too short; <strong>not substantiated with facts</strong>; arrows and crossing-out; social points in a science-and-tech question; not answering "why not bought by industry".</li>
+    <li><strong>Main point:</strong> patents are filed by <strong>universities</strong>, whose focus is on <strong>getting patents</strong> (for academic promotion/NAAC rankings), not on commercialisation.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="20" width="200" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="108.0" y="45.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">APPLICATION</text><text x="108.0" y="58.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">68,176 (2024-25)</text><text x="108.0" y="71.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">largely universities</text><rect x="250" y="20" width="200" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="45.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">APPROVAL</text><text x="350.0" y="58.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">very low for</text><text x="350.0" y="71.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">universities (&lt;1%)</text><rect x="492" y="20" width="200" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="592.0" y="52.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">COMMERCIALISATION</text><text x="592.0" y="65.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">1.59% only</text><line x1="208" y1="55" x2="248" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><line x1="450" y1="55" x2="490" y2="55" stroke="#57606a" stroke-width="1.6" marker-end="url(#ar)"/><text x="350" y="125" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Patent cycle: each stage narrower than the one before</text><rect x="8" y="150" width="684" height="36" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="171.675" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="bold">Universities file for rankings/promotion; industry wants market-ready solutions</text><text x="350" y="220" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Intro (3 lines) with these facts + this diagram scores in the exam</text></svg><figcaption>Fig. 4 - Patent cycle: application, approval, commercialisation</figcaption></figure>
+</section>
+
+<section id="reasons">
+  <h2>Reasons for low commercialisation <span class="timestamp">2:04:00 – 2:24:00</span></h2>
+  <ul>
+    <li><strong>1. Major patent filing by academic institutions</strong> whose <strong>objective is academic and institutional targets</strong>: <strong>patents improve rankings, NAAC/accreditation scores, research profiles</strong>; such patents are <strong>not linked to market demand</strong>. (India: research is for ranking; US: for commercial use.)</li>
+    <li><strong>2. Weak industry–academia linkage:</strong> universities work from an <strong>academic</strong> perspective; industry wants <strong>scalable, cost-effective, market-ready solutions</strong>.</li>
+    <li><strong>3. Weak technology transfer offices (TTOs):</strong> institutions have IP cells but they focus on <strong>awareness and filing support</strong>. What is needed: a stronger mechanism for <strong>valuation of patents</strong> (right price), <strong>finding industry partners</strong>, <strong>negotiating licences</strong>, <strong>drafting contracts</strong>; a separate vertical for commercialisation, as a coaching institute needs separate verticals for teaching, advertising and attracting the best students.</li>
+    <li><strong>4. Funding gap — the "valley of death":</strong> between <strong>invention</strong> (proof of concept in the lab) and <strong>commercialisation</strong>, funding is needed to scale; it is <strong>patient capital / deep-tech capital</strong> that is <strong>low in India</strong> for startups and high-risk innovation. The government says it will provide deep-tech funding.</li>
+    <li><strong>5. Low private-sector R&amp;D</strong> (stats table: R&amp;D % of GDP; private share; India vs China vs South Korea).</li>
+    <li><strong>6. Poor drafting of patents:</strong> weak research, <strong>marginal/incremental</strong> inventions, misaligned with market demand — granted but not commercialised.</li>
+    <li><strong>7. Regulation and certification barriers:</strong> medical devices need approval/certification; agro-biotech needs <strong>biosafety clearance</strong>.</li>
+    <li><strong>8. Preference for imported technology:</strong> Indian firms prefer <strong>certified, scalable, market-tested</strong> foreign technology (the "iPhone vs Indian phone" analogy; people choose legacy coaching brands). A student's closing line: the decision to buy lies with firms like Mahindra, Tata or Mercedes.</li>
+    <li><strong>Also (student points to include):</strong> patent system <strong>encourages filing over deployment</strong>; <strong>ease of obtaining patents for marginal invention</strong>; <strong>private colleges without proper due diligence</strong> (private patents lower in quality); incubators and IP cells with limited function.</li>
+    <li><strong>Structure to remember:</strong> impact is broken into economic/social/political for general topics, but for core <strong>science and tech</strong> issues write <strong>technical/structural</strong> causes.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">WHY COMMERCIALISATION IS LOW</text><rect x="8" y="52" width="166" height="102" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="91.0" y="93.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">1 ACADEMIC TARGETS</text><text x="91.0" y="106.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">rankings, NAAC;</text><text x="91.0" y="118.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">not market-linked</text><rect x="182" y="52" width="166" height="102" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="265.0" y="100.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">2 WEAK INDUSTRY-</text><text x="265.0" y="112.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ACADEMIA LINK</text><rect x="356" y="52" width="166" height="102" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="439.0" y="93.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">3 WEAK TTOs</text><text x="439.0" y="106.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">valuation, partners,</text><text x="439.0" y="118.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">licences, contracts</text><rect x="530" y="52" width="166" height="102" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="613.0" y="93.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">4 VALLEY OF DEATH</text><text x="613.0" y="106.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">patient/deep-tech</text><text x="613.0" y="118.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">capital lacking</text><rect x="8" y="168" width="166" height="102" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="91.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">5 LOW PRIVATE R&amp;D</text><rect x="182" y="168" width="166" height="102" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="265.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">6 POOR DRAFTING</text><text x="265.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">marginal, weak</text><text x="265.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">research</text><rect x="356" y="168" width="166" height="102" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="439.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">7 REGULATION</text><text x="439.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">medical devices; agro-</text><text x="439.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">biotech biosafety</text><rect x="530" y="168" width="166" height="102" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="613.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">8 IMPORT PREFERENCE</text><text x="613.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">certified, scalable,</text><text x="613.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">market-tested</text><text x="350" y="300" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Invention -&gt; (valley of death) -&gt; commercialisation</text><text x="350" y="322" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Write technical/structural causes; avoid social points in S&amp;T questions</text></svg><figcaption>Fig. 5 - Reasons for low commercialisation</figcaption></figure>
+</section>
+
+<section id="steps">
+  <h2>Steps by the Government <span class="timestamp">2:24:00 – 2:55:30</span></h2>
+  <ul>
+    <li><strong>Note:</strong> UPSC rarely asks "steps" for IPR; steps are asked more in disaster management and internal security. The steps here come from the <strong>PIB</strong>/<strong>Controller General's Annual Report</strong>, as the Government answers in Parliament through reports.</li>
+    <li><strong>Growth in filings (FY21 → FY25):</strong> IPR applications (all types) from <strong>4.77 lakh to 6.89 lakh (+44%)</strong>; patents alone rose <strong>~180%</strong> (the lecturer's chart). <strong>Absolute numbers: trademarks highest</strong> (~5.38 lakh in FY25, as recited); <strong>GI</strong> shows the highest growth (<strong>~380%</strong>). IPR here includes patents, designs, trademarks, copyright, GI, and semiconductor layout designs.</li>
+    <li><strong>Streamlining:</strong> (1) streamline processing of IP applications; (2) eliminate irregularities; (3) increase use of IT/digital technology.</li>
+    <li><strong>Patents:</strong> (a) timelines fixed and streamlined; (b) <strong>electronic filing</strong> of documents mandatory; (c) <strong>Form 27</strong> simplified — working statement once in three years; (d) <strong>fast-tracking</strong> of examination: from <strong>48 months to 31 months</strong>; (e) <strong>pre-grant opposition</strong> needs a <strong>prima facie case</strong> to proceed; (f) <strong>Certificate of Inventorship</strong> introduced to formally recognise inventors' efforts (like a degree); (g) <strong>fee reduction</strong> for online filing.</li>
+    <li><strong>Trademarks:</strong> simplification (74 forms replaced by <strong>8</strong>); a <strong>process for determination of well-known marks</strong> laid down.</li>
+    <li><strong>GI:</strong> process for registration of <strong>authorised users</strong> simplified; <strong>fee concessions</strong> for <strong>startups, MSMEs and educational institutions</strong>.</li>
+    <li><strong>Modernisation of IP offices:</strong> <strong>95%</strong> of patent and trademark filings online; <strong>real-time tracking</strong>; <strong>AI-powered trademark search</strong>; <strong>IP Dashboard</strong> (a public "Wikipedia-like" dashboard on IP); <strong>IP Sarathi</strong> chatbot (assists doubts, like a delivery-app chatbot).</li>
+    <li><strong>NIPAM — National Intellectual Property Awareness Mission</strong> (implemented by <strong>DPIIT</strong>, a department within the Commerce and Industry Ministry; launched 2021 as the lecturer reads; "CGPDTM": Controller General of <strong>P</strong>atents, <strong>D</strong>esigns and <strong>T</strong>rade <strong>M</strong>arks — normally an IAS officer).</li>
+    <li><strong>National IP Awards</strong> (to top achievers); <strong>IP Internship programme</strong> (four weeks with the CGPDTM); <strong>SIPP</strong> (Startups Intellectual Property Protection scheme, 2016): startups don't bear costs of professional fees to facilitators for filing patents, trademarks and designs; the government reimburses the facilitator's fee.</li>
+    <li><strong>Note on the test pattern:</strong> mnemonics C-G-P-D-T-M. The sequence in an answer: streamline → patents → trademarks → GI → modernisation → awareness/awards/internship → SIPP.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 390" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="684" height="40" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="29.675" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold">GOVT STEPS: IPR filings 4.77 lakh -&gt; 6.89 lakh (+44%, FY21-25); GI +380%; patents +180%</text><rect x="8" y="60" width="220" height="150" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="118.0" y="100.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">PATENTS</text><text x="118.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">timelines fixed; e-filing;</text><text x="118.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Form 27 every 3 yrs;</text><text x="118.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">exam 48 -&gt; 31 months;</text><text x="118.0" y="150.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">prima facie for pre-grant;</text><text x="118.0" y="163.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Certificate of Inventorship;</text><text x="118.0" y="175.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">online fee cut</text><rect x="240" y="60" width="220" height="150" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="119.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">TRADEMARKS</text><text x="350.0" y="132.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">74 forms -&gt; 8;</text><text x="350.0" y="144.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">well-known mark</text><text x="350.0" y="157.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">process laid out</text><rect x="472" y="60" width="220" height="150" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.0" y="113.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">GI</text><text x="582.0" y="125.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">authorised-user</text><text x="582.0" y="138.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">registration simplified;</text><text x="582.0" y="150.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">fee concession: startups,</text><text x="582.0" y="163.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MSMEs, edu institutions</text><rect x="8" y="224" width="684" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="251.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">MODERNISATION: 95% filings online; real-time tracking; AI trademark search;</text><text x="350.0" y="264.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">IP Dashboard (public); IP Sarathi chatbot</text><rect x="8" y="296" width="340" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="178.0" y="323.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">AWARENESS: NIPAM (DPIIT); National IP Awards;</text><text x="178.0" y="335.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">IP internship (4 weeks, CGPDTM)</text><rect x="358" y="296" width="334" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="525.0" y="323.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">SIPP (2016): govt pays facilitator fee</text><text x="525.0" y="335.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">for startup patents, trademarks, designs</text><text x="350" y="380" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">CGPDTM = Controller General of Patents, Designs and Trade Marks (IAS officer)</text></svg><figcaption>Fig. 6 - Steps taken by the Government</figcaption></figure>
+</section>
+
+<section id="way">
+  <h2>Way forward <span class="timestamp">2:55:30 – 3:15:00</span></h2>
+  <ul>
+    <li><strong>Recap of the topic:</strong> types of IP → law → significance and litigation → <strong>TKDL</strong> (issues, role) → the <strong>Patents Act</strong> (merits: balance between innovation and public health/agriculture/domestic firms; Bolar, CL, anti-evergreening, export CL to third countries) → concerns (limited staff, poor patent quality, few approvals, lower commercialisation, low R&amp;D) → government steps → way forward.</li>
+    <li><strong>Student-derived way forward (write as points):</strong>
+      <ul>
+        <li><strong>Develop strong industry–academia linkage</strong> for commercialisation (a <strong>hub-and-spoke model</strong>: large industries hand-hold big universities — IITs, IISc, state universities — to direct research towards market needs; IP cells, incubators, academia).</li>
+        <li><strong>Increase private-sector R&amp;D</strong>; <strong>deep-tech funding</strong> (R&amp;D expenditure).</li>
+        <li><strong>Foster international collaboration</strong>: research papers have many authors (Chinese papers often 12–15 authors), so use <strong>inter-university exchange</strong> and <strong>IPR diplomacy</strong> (engage with patent offices of other nations).</li>
+        <li><strong>Improve patent litigation:</strong> <strong>separate IP divisions in High Courts</strong>; <strong>statutory tribunal</strong> to adjudicate.</li>
+        <li><strong>Promote IPR education</strong> in universities (a mandatory paper, law-school collaboration, trained teachers).</li>
+        <li><strong>Improve the quality of research</strong> by promoting publication in <strong>high-tier, high-impact journals</strong> (and AI tools used responsibly; plagiarism software exists).</li>
+        <li><strong>High standards of patent approval:</strong> improve recruitment of <strong>patent examiners</strong>, digital processing, <strong>benchmarking against global practices</strong>.</li>
+        <li><strong>Increase the filing cost</strong> to prevent speculative filings; introduce <strong>minimum disclosure requirements</strong> (applications must include comprehensive technical details and demonstrate novelty).</li>
+        <li><strong>Create incentives for third-party observation</strong>, leveraging external expertise.</li>
+        <li><strong>Link patent approval to technological impact and market utility.</strong></li>
+        <li>Also mentioned: functional IP cells, IP sales, incubators; <strong>interdisciplinary</strong> research (e.g. top doctors rarely get time for research; <strong>CAR-T</strong> therapy in India at about half the US cost as an example of translational work, as stated).</li>
+      </ul>
+    </li>
+    <li><strong>Not suggested by the lecturer:</strong> copying Western welfare-dependent models (the West has strong social support); this is "debatable".</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="150" y="6" width="400" height="32" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">WAY FORWARD FOR INDIA&#x27;S IPR ECOSYSTEM</text><rect x="8" y="52" width="166" height="102" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="91.0" y="100.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">INDUSTRY-ACADEMIA</text><text x="91.0" y="112.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">linkage; hub and spoke</text><rect x="182" y="52" width="166" height="102" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="265.0" y="100.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">PRIVATE R&amp;D UP;</text><text x="265.0" y="112.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">deep-tech funding</text><rect x="356" y="52" width="166" height="102" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="439.0" y="93.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">INTERNATIONAL</text><text x="439.0" y="106.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">collaboration;</text><text x="439.0" y="118.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">IPR diplomacy</text><rect x="530" y="52" width="166" height="102" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="613.0" y="93.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">LITIGATION:</text><text x="613.0" y="106.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">IP divisions in High Courts;</text><text x="613.0" y="118.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">statutory tribunal</text><rect x="8" y="168" width="166" height="102" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="91.0" y="216.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">IPR EDUCATION</text><text x="91.0" y="228.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">in universities</text><rect x="182" y="168" width="166" height="102" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="265.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">HIGH-IMPACT</text><text x="265.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">JOURNALS;</text><text x="265.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">research quality</text><rect x="356" y="168" width="166" height="102" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="439.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">EXAMINERS:</text><text x="439.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">recruitment, digital</text><text x="439.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">processing, benchmarking</text><rect x="530" y="168" width="166" height="102" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="613.0" y="209.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">HIGHER FILING COST;</text><text x="613.0" y="222.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">minimum disclosure;</text><text x="613.0" y="234.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">third-party observation</text><text x="350" y="300" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Link patent approval to technological impact and market utility</text><text x="350" y="322" text-anchor="middle" font-size="10.5" fill="#1f2328" font-weight="normal" font-style="italic">Quantity to quality: the central shift</text></svg><figcaption>Fig. 7 - Way forward</figcaption></figure>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which statement about India's first compulsory licence is correct (as taught)?</div>
+    <div class="options"><div class="option">A. Granted in 1970 to Cipla</div><div class="option correct">B. Granted in 2012 to Natco Pharma for a cancer drug of Bayer</div><div class="option">C. Granted in 2005 for Glivec</div><div class="option">D. Granted in 2024 to Lee Pharma</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Glivec (Novartis) is an anti-evergreening case under Section 3(d), not a CL case; Lee Pharma's 2016 CL application (saxagliptin) was rejected.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Standard Essential Patents (SEPs) are:</div>
+    <div class="options"><div class="option">A. Patents expiring within five years</div><div class="option correct">B. Patents necessary to implement a technical standard (e.g. telecom), which should be licensed on FRAND terms</div><div class="option">C. Patents on traditional knowledge</div><div class="option">D. Patents only for software</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Bluetooth, 4G and 5G are examples; FRAND = fair, reasonable and non-discriminatory.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">Under the Indian Patents Act, a computer programme per se is:</div>
+    <div class="options"><div class="option">A. Patentable for 20 years</div><div class="option correct">B. Not patentable (Section 3(k)); copyright protects software</div><div class="option">C. Patentable only if open-source</div><div class="option">D. Patentable only if AI-enabled</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> AI-enabled hardware/inventions with technical effect blur the line, but software per se is excluded.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">The 2024 amendment to Form 27 requires the patent working statement:</div>
+    <div class="options"><div class="option">A. Every month</div><div class="option">B. Every year</div><div class="option correct">C. Once in three years</div><div class="option">D. Only at grant</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> Intended to lower compliance burden; concern: misuse and under-reporting.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">The Intellectual Property Appellate Board (IPAB) was:</div>
+    <div class="options"><div class="option">A. Created in 2021</div><div class="option correct">B. Abolished in 2021, shifting appeals to High Courts</div><div class="option">C. Merged with NGT</div><div class="option">D. Made the first IP division</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The Delhi High Court has India's first IP Division; Madras is second.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>SEP</dt><dd>Standard essential patent: needed to comply with a technical standard.</dd></div>
+    <div class="glossary-term"><dt>FRAND</dt><dd>Fair, reasonable and non-discriminatory licensing terms.</dd></div>
+    <div class="glossary-term"><dt>IPAB</dt><dd>Intellectual Property Appellate Board (abolished 2021).</dd></div>
+    <div class="glossary-term"><dt>Valley of death</dt><dd>Funding gap between invention and commercialisation.</dd></div>
+    <div class="glossary-term"><dt>TTO</dt><dd>Technology transfer office in an institution.</dd></div>
+    <div class="glossary-term"><dt>Patent working</dt><dd>Commercial use of a patent in India; reported on Form 27.</dd></div>
+    <div class="glossary-term"><dt>Priority Watch List</dt><dd>USTR Special 301 list of countries with IP concerns.</dd></div>
+    <div class="glossary-term"><dt>CGPDTM</dt><dd>Controller General of Patents, Designs and Trade Marks.</dd></div>
+    <div class="glossary-term"><dt>NIPAM</dt><dd>National Intellectual Property Awareness Mission.</dd></div>
+    <div class="glossary-term"><dt>SIPP</dt><dd>Scheme for Facilitating Start-ups Intellectual Property Protection (2016).</dd></div>
+    <div class="glossary-term"><dt>Hub and spoke</dt><dd>Large institutions mentor smaller ones for focused research.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Handwriting, keywords, structure (break the question; intro-body-conclusion) before content; in S&amp;T issues write technical causes, not social ones.</li>
+    <li>Points of 2–3 lines; give the government's objective in brackets for each gap (extreme precision, practised after Prelims).</li>
+    <li>Draw the patent cycle diagram (application, approval, commercialisation) and the R&amp;D table (India, China, South Korea; private R&amp;D).</li>
+    <li>Memorise: 1.59%; 2.3 lakh patents in force; 0–3% success; 55% resident; 88% China; 48 to 31 months; 4.77 to 6.89 lakh; Form 27 every 3 years.</li>
+    <li>Consistency: about eight hours daily for a year; health, one hour of workouts; read the newspaper daily; the lecturer's claim that one-year preparation is a myth.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Numbers: 1.59% commercialisation; 2,30,480 (or 2,02,480) patents in force on 1 April 2025; LPU 2,200 filed / ~20 granted; 0–3% success; 88% China, ~55–56% India, ~75% Japan/Korea, ~50% US; R&amp;D % of GDP (India 0.67, Korea 4–5, Israel 6, US 2.4); grant ratio &lt;1% vs 40%.</li>
+      <li>Government steps: 4.77 → 6.89 lakh filings (+44%); 180% patents; GI 380%; trademarks 5.38 lakh; 48 → 31 months; 74 forms to 8; 95% online; NIPAM launch year (captions garbled); SIPP 2016.</li>
+      <li>Legal: IPAB abolition year (2021) and Tribunals Reforms Act; Madras Bar Association case count; Nov 2025 Supreme Court ruling and its details; Lee Pharma v AstraZeneca (2016); first CL 2012 (Natco/Bayer); Section 3(k).</li>
+      <li>USTR Priority Watch List membership; India as fifth country with 4G stack; Indonesia–US FTA; Boeing/Airbus/Vodafone anecdotes; CAR-T cost claims.</li>
+      <li>Garbled captions; numerous asides on strategy, the economic survey's "AI detox", and Delhi High Court details; timestamps approximate.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-08-01_class16-ipr-part3/notes.html">Class 16</a>. Static: <a href="../static/ipr-static.html">IPR</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
