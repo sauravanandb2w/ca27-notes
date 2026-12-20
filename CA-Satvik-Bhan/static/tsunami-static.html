@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tsunami — Static Reference</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #faf9f6; color: #1f2328; margin: 0; padding: 30px 20px 80px; line-height: 1.55; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { border-bottom: 3px solid #2f2f6b; padding-bottom: 14px; margin-bottom: 22px; }
+  header h1 { font-size: 1.6em; margin: 0 0 4px; color: #2f2f6b; }
+  header .meta { color: #57606a; font-size: 0.9em; font-family: Arial, sans-serif; }
+  h2 { font-size: 1.2em; color: #2f2f6b; border-left: 4px solid #2f2f6b; padding-left: 10px; margin: 30px 0 10px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.93em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef0fb; font-family: Arial, sans-serif; font-size: 0.85em; }
+  ul { padding-left: 22px; } li { margin-bottom: 4px; }
+  .note { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 10px 14px; font-size: 0.9em; margin: 10px 0; }
+  .toc { background: #fff; border: 1px solid #e2ddd4; border-radius: 8px; padding: 12px 18px; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .toc a { color: #2f2f6b; text-decoration: none; margin-right: 14px; display: inline-block; }
+  footer { margin-top: 40px; border-top: 1px solid #e2ddd4; padding-top: 12px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  @media print { body { padding: 8px; font-size: 10pt; } h2 { break-after: avoid; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Tsunami — Static Reference</h1>
+  <div class="meta">Static layer for GS-1/GS-3 Disaster Management. From Class 19. ★ = from the lecture, verify before use. <a href="../index.html" style="color:#2f2f6b;">← Series index</a></div>
+</header>
+<div class="toc"><a href="#def">Definition</a><a href="#pyq">PYQs</a><a href="#causes">Causes</a><a href="#char">Characteristics</a><a href="#dist">Distribution</a><a href="#cons">Consequences</a><a href="#steps">Government steps</a><a href="#ndma">NDMA frame</a></div>
+
+<h2 id="def">1. Definition</h2>
+<p>Japanese <em>tsu</em> (harbour) + <em>nami</em> (wave). Series of huge waves caused by sudden displacement of a large volume (the whole water column) of an ocean, sea or lake. Not a wind wave.</p>
+
+<h2 id="pyq">2. PYQs</h2>
+<table>
+<tr><th>Year</th><th>Question</th></tr>
+<tr><td>2025</td><td>What is a tsunami? How and where formed? Consequences, with examples</td></tr>
+<tr><td>2017</td><td>Factors responsible for tsunamis; NDMA guidelines and mechanism for preparedness</td></tr>
+</table>
+<p><strong>Structure:</strong> definition → causes → effects → gaps → NDMA guidelines → steps → way forward.</p>
+
+<h2 id="causes">3. Causes ★</h2>
+<table>
+<tr><th>Cause</th><th>Share (NOAA/NCEI ★)</th><th>Notes</th></tr>
+<tr><td>Earthquake</td><td>~77%</td><td>Convergent/subduction boundaries; vertical sea-floor displacement</td></tr>
+<tr><td>Volcanic eruption</td><td>~6%</td><td>Caribbean, Italy, Aleutians, Kurils, Philippines, Indonesia</td></tr>
+<tr><td>Landslide (incl. submarine)</td><td>~3%</td><td>Grand Banks 1929; fjords; Alaska; Greenland</td></tr>
+<tr><td>Meteorological</td><td>~4%</td><td>Storms, hurricanes, typhoons</td></tr>
+<tr><td>Other / unknown</td><td>~10%</td><td>Glacier calving; meteorite impact</td></tr>
+</table>
+
+<h2 id="char">4. Characteristics ★</h2>
+<table>
+<tr><th>Zone</th><th>Wavelength</th><th>Height / speed</th></tr>
+<tr><td>Deep ocean (4 km)</td><td>~356–500 km</td><td>1–2 m; ~800 km/h</td></tr>
+<tr><td>Shelf (200 m)</td><td>~80 km</td><td>Speed falls</td></tr>
+<tr><td>Shore (10 m)</td><td>~18 km</td><td>30–40 m (shoaling)</td></tr>
+</table>
+<p>Wave train follows; sea may recede first; affects an entire ocean basin. Severity = trigger magnitude + water depth.</p>
+
+<h2 id="dist">5. Distribution ★</h2>
+<table>
+<tr><th>Region</th><th>Notes</th></tr>
+<tr><td>Pacific (~75%)</td><td>Ring of Fire; 2011 Tohoku (Fukushima); 1960 Chile</td></tr>
+<tr><td>Indian Ocean</td><td>2004 (M9.1; ~2.3–2.5 lakh dead); Banda Aceh epicentre; Indira Point subsided</td></tr>
+<tr><td>Atlantic</td><td>1755 Lisbon; 1929 Grand Banks (landslide)</td></tr>
+<tr><td>Mediterranean</td><td>Frequent small events (Italy, Greece, Turkey)</td></tr>
+<tr><td>Polar</td><td>Rare, rising; 2023 Greenland</td></tr>
+<tr><td>India</td><td>East coast + Andaman &amp; Nicobar (Sunda trench); west coast via Makran zone</td></tr>
+</table>
+
+<h2 id="cons">6. Consequences ★</h2>
+<table>
+<tr><th>Theme</th><th>Points</th></tr>
+<tr><td>Environmental</td><td>Salinisation; inundation (Katchal; Indira Point); erosion; mangrove, reef, crop damage; debris pollution</td></tr>
+<tr><td>Social</td><td>Casualties; displacement; vulnerable groups; health; PTSD; lost fishing rights</td></tr>
+<tr><td>Economic</td><td>Infrastructure (Fukushima); tourism; fisheries; agriculture</td></tr>
+<tr><td>Governance</td><td>Preparedness gaps; relief and rehabilitation challenges</td></tr>
+<tr><td>Strategic</td><td>Quad origin; HADR; DM Act 2005; disaster diplomacy</td></tr>
+</table>
+
+<h2 id="steps">7. Government steps ★</h2>
+<table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Law and bodies</td><td>DM Act 2005; NDMA; NDMA tsunami guidelines 2010; NDRF</td></tr>
+<tr><td>ITEWC</td><td>2007, INCOIS Hyderabad: detection (seismic, bottom pressure, tide gauges) → warning (modelling, maps) → dissemination (SMS, email, Samudra app)</td></tr>
+<tr><td>Drills</td><td>2017 multi-state; IOWave23; IOWave25</td></tr>
+<tr><td>Community</td><td>Tsunami Ready: Venkatraipur, Noliasahi (Odisha)</td></tr>
+<tr><td>Regional</td><td>Tsunami service provider for the Indian Ocean; IORA, BIMSTEC</td></tr>
+</table>
+
+<h2 id="ndma">8. NDMA frame and best practices ★</h2>
+<table>
+<tr><th>Element</th><th>Detail</th></tr>
+<tr><td>1–3</td><td>Risk and inundation mapping (SoI, MoES, NRSC, states); early warning; last-mile alerts (towers, colour codes)</td></tr>
+<tr><td>4–5</td><td>Awareness; evacuation planning (horizontal and vertical) and shelters</td></tr>
+<tr><td>6–8</td><td>Land-use regulation; bio-shields (mangroves, dunes, shelterbelts); emergency and medical preparedness</td></tr>
+<tr><td>Examples</td><td>Japan zoning; Indonesia/Thailand mangroves; US USGS maps; Maldives; coral reefs</td></tr>
+</table>
+
+<footer>Static page from Class 19 · <a href="../2026-08-02_class19-tsunami-part3/notes.html">notes 19</a> · <a href="earthquakes-static.html">Earthquakes static</a> · <a href="../index.html">Series index</a></footer>
+</div>
+</body></html>
