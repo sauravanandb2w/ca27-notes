@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 25: Local self-government</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 25 — Local Self-Government: Merits, Issues (Elections, F-Cube, Functionality), Steps, Way Forward, RLB–ULB Merger (Satvik Bhan · 23 &amp; 29-08-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "32 LSG Part 1" and "33 LSG Part 2" (23-08-2026) and "34 LSG Part 3" (29-08-2026), merged into one note; Hindi–English mix with garbled numerals</span> &middot;
+    <span>Core topic for GS-2 Paper 2 and Course-2 Current Affairs; static basics (73rd/74th Amendments) are assumed from Laxmikanth</span> &middot;
+    <span>Track: UPSC GS-2</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) PYQ strands and the <strong>static base</strong> (73rd/74th Amendments, 11th/12th Schedules, SEC, SFC, DPC); key numbers; (2) <strong>merits</strong> of local self-government; (3) <strong>issues</strong>: <strong>elections</strong> (delay, delimitation, reservation, mayors, anti-defection), <strong>functions</strong> (DBT, parallel agencies, activity mapping), <strong>functionaries</strong>, <strong>finances</strong> (own-source revenue, property tax, grants, SFC) and <strong>functionality</strong> (meetings, accounts, transparency); PRI-specific and ULB-specific concerns; (4) <strong>way forward</strong>; (5) <strong>steps taken by the Government of India</strong> (73rd/74th, PESA, FC grants, RGSA, e-Gram Swaraj, PAI, Devolution Index, Samarth, SVAMITVA, AMRUT 2.0, Swachh Survekshan, Bhashini, SabhaSaar); (6) the 2026 mains PYQ on <strong>merging RLBs with ULBs</strong>. The three videos are one topic, so one set of notes.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#frame">PYQ strands, static base, key numbers</a></li>
+    <li><a href="#merits">Merits of local self-government</a></li>
+    <li><a href="#elections">Issues: elections</a></li>
+    <li><a href="#functions">Issues: functions and functionaries</a></li>
+    <li><a href="#finances">Issues: finances</a></li>
+    <li><a href="#functionality">Issues: functionality, PRI-specific, ULB-specific</a></li>
+    <li><a href="#way">Way forward</a></li>
+    <li><a href="#steps">Steps taken by the Government of India</a></li>
+    <li><a href="#merger">PYQ 2026: merging RLBs with ULBs</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>PYQ strands:</strong> role of local bodies in good governance / democratic decentralisation; the <strong>F-cube</strong> (funds, functions, functionaries) and the newest, <strong>functionality</strong>; and the 2026 question on <strong>merging RLBs with ULBs</strong>. Static basics (73rd/74th Amendments, 29 + 18 subjects, SEC, SFC, DPC) are prelims-level.</li>
+    <li><strong>Numbers:</strong> ~31.5 lakh elected representatives in PRIs (women ~46%, ~14 lakh); ~6.5 lakh villages; ~2.65 lakh gram panchayats; ~64% of population rural; ULBs ~4,800 (~5,000); urban population ~40%.</li>
+    <li><strong>Merits:</strong> democratic decentralisation, efficiency, participatory governance, last-mile delivery, social and gender justice, Gandhi's Gram Swaraj.</li>
+    <li><strong>Election issues:</strong> <strong>CAG 2024</strong>: ~60% ULBs held polls late; delimitation is done by state governments; only 8 of 34 SECs have both delimitation and reservation-determination powers (<strong>Jan Aagraha 2025</strong>: 24 lack delimitation); first council meeting delayed (Karnataka ~11 months); weak, indirectly elected mayors; no anti-defection law at the third tier (Kerala exception).</li>
+    <li><strong>Functions and functionaries:</strong> only ~4 of 18 functions fully devolved (CAG 2024); DBT/JAM bypasses gram sabhas; mayor depends on a state-appointed municipal commissioner; parallel agencies (DDA, Delhi Jal Board, BDO under DM); "hourglass" fear of states; no <strong>activity mapping</strong>; thin and state-controlled staff, one gram sachiv for 4–5 GPs, weak training.</li>
+    <li><strong>Finances:</strong> own-source revenue ~<strong>1%</strong> of panchayat revenue (RBI 2022-23); ULBs ~32% own revenue (CAG 2024); property tax is under-utilised (only <strong>56%</strong> of demand realised); grants rose from ~₹87,000 crore (13th FC) to ~₹2.87 lakh crore (14th), ~₹4.36 lakh crore (15th) and ~₹7–8 lakh crore (16th) but are <strong>tied</strong> (50% of basic grant to solid-waste and water management), only <strong>63%</strong> of recommended grants were released to ULBs in the 15th FC period, and <strong>SFCs</strong> are late (average lag <strong>412 days</strong>; only 10 of 18 states set one up regularly).</li>
+    <li><strong>Functionality:</strong> meetings not held (council budgets passed in ~30 minutes), poor bookkeeping and audits, balance sheets not public, GPDP not uploaded; gram sabhas too large, held on paper; sarpanch-pati; digital divide; peri-urban merger and ULB challenges (climate events, informal livelihoods, gig work, housing, environment).</li>
+    <li><strong>Way forward:</strong> shift focus from F-cube to functionality: anti-defection law and delimitation power for SECs, collegium appointment of SECs; add school education, public health, traffic, urban environment and heritage to the 12th Schedule; separate panchayat cadre and training; SFC law, objective devolution norms; municipal bonds; GIS and digital payment for property tax; ward sabhas; zero hour, question hour and full budget debates.</li>
+    <li><strong>Steps:</strong> constitutional and legal (73rd/74th, PESA); FC grants; <strong>RGSA</strong>; <strong>e-Gram Swaraj</strong> + PFMS; <strong>PAI</strong> and <strong>Devolution Index</strong> (Karnataka first); <strong>Samarth</strong>, <strong>SVAMITVA</strong>; AMRUT 2.0, credit ratings and municipal bonds; <strong>Swachh Survekshan</strong>; <strong>Bhashini</strong>; <strong>SabhaSaar</strong> (14 Aug 2025).</li>
+    <li><strong>Merger (PYQ 2026):</strong> pros: integrated planning, better services, financial capacity, equity between core and periphery; cons: higher costs, loss of rural schemes, weaker participation, revenue resentment, municipal gigantism, premature merger. Conclude: merge only with planning.</li>
+  </ul></div>
+</section>
+
+<section id="frame">
+  <h2>PYQ strands, static base, key numbers <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>PYQ strands:</strong> (a) role of local bodies in <strong>good governance</strong> and <strong>democratic decentralisation</strong>; (b) the classic problem of <strong>F-cube</strong>: funds, functions, functionaries; (c) the newest dimension, <strong>functionality</strong>: even with F-cube, can the bodies perform?; (d) the 2026 question on <strong>merging RLBs with ULBs</strong> (Todapur-type peri-urban villages).</li>
+    <li><strong>Static base (prelims):</strong> <strong>73rd (PRIs) and 74th (ULBs) Amendments</strong> in force from 1993; <strong>11th Schedule</strong> (29 subjects), <strong>12th Schedule</strong> (18 subjects); <strong>State Election Commission</strong>, <strong>State Finance Commission</strong>, <strong>District Planning Committee</strong>, regular elections, reservation. Local government is an entry in the <strong>State List</strong>.</li>
+    <li><strong>Key numbers:</strong> ~<strong>31.5 lakh</strong> elected representatives in PRIs; women ~<strong>46%</strong> (~14 lakh); ~<strong>6.5 lakh</strong> villages; ~<strong>2.65 lakh</strong> gram panchayats; ~<strong>64%</strong> population rural; ULBs ~<strong>4,800</strong> (~5,000); urban population ~<strong>40%</strong>; 16th Finance Commission grants ~<strong>₹7.35 lakh crore</strong> with an urbanisation premium grant of ~<strong>₹10,000 crore</strong> (as quoted in Part 1).</li>
+    <li><strong>Exam method:</strong> know the headings (elections, F-cube, functionality, PRI-specific, ULB-specific), carry one or two facts under each, and draw a diagram in every answer.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 440" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">LOCAL SELF-GOVERNMENT: 73rd (PRIs) + 74th (ULBs), 1993</text><rect x="8" y="50" width="220" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="69.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">F-CUBE</text><text x="118.0" y="82.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Funds</text><text x="118.0" y="95.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Functions</text><text x="118.0" y="108.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Functionaries</text><rect x="240" y="50" width="220" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="69.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">NEW 4th F</text><text x="350.0" y="82.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">FUNCTIONALITY</text><text x="350.0" y="95.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">meetings, accounts,</text><text x="350.0" y="108.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">transparency</text><rect x="472" y="50" width="220" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="582.0" y="75.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">ELECTIONS</text><text x="582.0" y="88.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">SEC, delimitation,</text><text x="582.0" y="101.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">reservation, mayors</text><rect x="8" y="140" width="330" height="96" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="172.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">NUMBERS</text><text x="173.0" y="185.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">31.5 lakh reps; women ~46%</text><text x="173.0" y="197.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">6.5 lakh villages; 2.65 lakh GPs</text><text x="173.0" y="210.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">ULBs ~4,800; urban pop ~40%</text><rect x="362" y="140" width="330" height="96" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="172.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">STATIC BASE</text><text x="527.0" y="185.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">11th Sch: 29 subjects</text><text x="527.0" y="197.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">12th Sch: 18 subjects</text><text x="527.0" y="210.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">SEC, SFC, DPC; State List entry</text><rect x="8" y="252" width="684" height="52" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="275.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">CAG 2024: ~60% ULB polls late; ~4 of 18 functions devolved; ~32% ULB own revenue;</text><text x="350.0" y="287.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">RBI 2022-23: ~1% panchayat revenue own-source</text><text x="350" y="330" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Answer template: issues -&gt; steps (in brackets) -&gt; way forward (reverse of issues)</text><text x="350" y="356" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Draw: triangle Union-State-Local, or good-governance pillars</text><text x="350" y="382" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Hourglass syndrome: states fear loss of power; DBT bypasses gram sabha</text></svg><figcaption>Fig. 1 - Frame: F-cube, functionality, elections and key numbers</figcaption></figure>
+</section>
+
+<section id="merits">
+  <h2>Merits of local self-government <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Democratic decentralisation:</strong> a third tier of government elected by the people; deepens democracy at the grassroots.</li>
+    <li><strong>Efficiency in administration:</strong> local decisions are quicker and better informed; less load on the Union and states.</li>
+    <li><strong>Participatory governance:</strong> gram sabha and ward sabha involve citizens in planning, social audit and beneficiary selection.</li>
+    <li><strong>Last-mile service delivery:</strong> schemes reach the household through local institutions.</li>
+    <li><strong>Social justice:</strong> reservation for SC/ST/OBC and women (about 46% women in PRIs).</li>
+    <li><strong>Gender justice and empowerment:</strong> leadership opportunities for women (limited by proxy rule, below).</li>
+    <li><strong>Gandhi's Gram Swaraj:</strong> the 73rd Amendment gave constitutional form to the idea (Article 40 in the Directive Principles).</li>
+    <li><strong>Local planning:</strong> needs differ between villages and cities; decentralised planning (GPDP, DPC) fits the diversity. The same logic applies to malnutrition: scheme design must be local (see Class 26).</li>
+  </ul>
+</section>
+
+<section id="elections">
+  <h2>Issues: elections <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Delayed and irregular polls:</strong> <strong>CAG 2024</strong> found ~60% of ULBs held elections late. Example: Greater Chennai (2022). Courts have intervened; <em>Suresh Mahajan v State of MP</em> was cited on timely polls.</li>
+    <li><strong>Delimitation and reservation by the state government:</strong> the SEC conducts elections but often lacks delimitation power. <strong>Jan Aagraha 2025:</strong> of <strong>34</strong> SECs, <strong>24</strong> lacked delimitation powers and only <strong>8</strong> had both delimitation and reservation-determination powers. A state can therefore time, draw and reserve wards for political advantage.</li>
+    <li><strong>First meeting delay:</strong> the elected council's first sitting is delayed after results (Karnataka: average ~11 months), leaving bodies under state-appointed officers.</li>
+    <li><strong>Mayors:</strong> weak, short and varied tenure (1–5 years), indirect election in many states (Chandigarh mayor election controversy), titular head (NITI Aayog) with real power in the municipal commissioner.</li>
+    <li><strong>No anti-defection law at the third tier</strong> (Kerala has one); defections destabilise councils.</li>
+    <li><strong>Part 3 add-on:</strong> the fix is SEC independence: the Governor should appoint the SEC on the recommendation of a <strong>collegium of CM, Leader of Opposition and Speaker</strong>, as the CEC/EC were appointed after the 2023 law.</li>
+  </ul>
+</section>
+
+<section id="functions">
+  <h2>Issues: functions and functionaries <span class="timestamp">Part 1 &amp; Part 2</span></h2>
+  <ul>
+    <li><strong>Limited devolution of functions:</strong> CAG 2024: on average only ~<strong>4 of 18</strong> municipal functions fully devolved. The <strong>Devolution Index</strong> (MoPR; reported 16 Jul 2026) places Karnataka first, then Kerala, Tamil Nadu, Maharashtra (southern states ahead), with Punjab and northeastern states poor. Parameters: framework, functions, finances, functionaries, capacity building, accountability.</li>
+    <li><strong>Direct benefit transfer (DBT/JAM):</strong> Jan Dhan–Aadhaar–Mobile (e.g. PM-Kisan ₹6,000) reduces the gram sabha's role in identifying beneficiaries, unlike MGNREGA / VB-G RAM G, the Forest Rights Act or mining laws where the gram sabha decides.</li>
+    <li><strong>Mayor's dual role:</strong> no clean separation of legislative and executive functions; the mayor presides but execution lies with the state-appointed municipal commissioner (IAS).</li>
+    <li><strong>Parallel agencies:</strong> Delhi shows MCD vs Delhi Jal Board, DDA (LG as chairman), MoHUA, CPWD, DUSIB, DMRC, DTC and NaMo Bharat; in rural areas the BDO reports to the SDM/DM in parallel with PRIs. Result: confusion and duplication.</li>
+    <li><strong>Hourglass (R-glass) syndrome:</strong> states fear losing power to the third tier and slow-walk devolution; the Centre's direct training and platforms add to this fear (federal friction).</li>
+    <li><strong>No activity mapping:</strong> 11th/12th Schedule entries are not broken into activities and sub-activities (e.g. sanitation), so roles overlap; one of six Devolution Index criteria. Without it, locals become <strong>scheme implementers, not formulators</strong>.</li>
+    <li><strong>Functionaries:</strong> shortage of specialised staff (engineers); one gram sachiv covers 4–5 GPs (~25–30k people); staff controlled by the district administration/collector (<em>"birds of passage"</em>) so loyalty lies with state departments; weak induction, planning and budgeting training; low education of sarpanches in some states (Haryana set qualification criteria); MCD class III/IV staff on its rolls but senior officers on deputation.</li>
+  </ul>
+</section>
+
+<section id="finances">
+  <h2>Issues: finances <span class="timestamp">Part 2</span></h2>
+  <ul>
+    <li><strong>Own-source revenue (OSR):</strong> RBI report on PRI finances 2022-23: ~<strong>1%</strong> of panchayat revenue is own-source, ~99% grants. MoPR: per-capita OSR ₹59–70 a year (Goa ≈ ₹1,640). Reasons: outdated or absent state rules, limited taxation powers, reluctance of elected leaders (fear in elections), citizen non-cooperation, weak enforcement.</li>
+    <li><strong>ULBs:</strong> own revenue ~<strong>32%</strong> of total (CAG 2024); as low as ~15% in Jharkhand, Manipur, Tripura, Uttarakhand. <strong>Over-dependence on property tax</strong>; other sources (parking, commercial conversion charges, user charges) are under-used.</li>
+    <li><strong>Property tax:</strong> CAG: only ~<strong>56%</strong> of demand realised. Causes: <strong>incomplete property data</strong> (limited GIS and technology); <strong>under-valuation</strong> (circle/taxable value far below market; e.g. a ₹12 crore deal registered at ₹4 crore); <strong>political sensitivity</strong> of rate hikes; <strong>exemptions and rebates</strong> (e.g. female-owner rebate); unauthorised floors (Delhi, old Rajendra Nagar PG example); <strong>weak enforcement</strong> and <strong>poor service delivery</strong>. Property tax is ~<strong>0.15% of GDP</strong> in India vs ~0.6% in developing and ~1% in developed countries (the class said "15%, 6%, 1%"; treat as the ratio, verify units).</li>
+    <li><strong>Reluctance to use fiscal powers:</strong> taxes on business, markets, fairs; service and user fees (street lighting, public toilets).</li>
+    <li><strong>Grants (IGT):</strong> dependence on Union and state transfers; <strong>limited flexibility and autonomy</strong> because part of the grant is <strong>tied</strong>. 16th FC: <strong>50% of basic grant</strong> tied to solid-waste and water management. Trend: 13th FC (2010-15) ~₹87,000 crore → 14th (2015-20) ~₹2.87 lakh crore → 15th (2020-26) ~₹4.36 lakh crore → 16th (2026-31) ~₹7–8 lakh crore (class quoted 7.1, 7.15, 7.45, 7.91; verify). Conditions are rising: if not met, grants are withheld.</li>
+    <li><strong>Shortfall of grants:</strong> (1) <strong>delay or non-constitution of SFCs</strong> (grants are conditional on states constituting them); (2) <strong>non-adherence to FC criteria</strong>: in the 15th FC period only ~<strong>63%</strong> of recommended grants were released to ULBs; poor ULB functioning means performance grants are missed.</li>
+    <li><strong>State Finance Commission concerns:</strong> CAG 2024: of 18 states only <strong>10</strong> set up SFCs every five years; average appointment lag <strong>412 days</strong>; some states have not constituted even the 3rd or 4th SFC (after 1993 there should be ~6); SFCs lack office, staff, data and funds, and use poor data on local finances; reports are not tabled; states ignore recommendations. The Centre follows the Union FC (Article 280), though even those are non-binding. The 16th FC (Arvind Panagariya) recommended a <strong>permanent office for SFCs</strong>. The class's analogy: a father (Centre) keeps sending money while the mother (state) does not respond, so the child (local body) faces a revenue shortfall.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 500" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">FINANCES OF LOCAL BODIES</text><rect x="8" y="50" width="330" height="100" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">OWN-SOURCE REVENUE (OSR)</text><text x="173.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Panchayats ~1% (RBI 2022-23)</text><text x="173.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">ULBs ~32% (CAG 2024); ~15% in</text><text x="173.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Jharkhand, Manipur, Tripura, Uttarakhand</text><rect x="362" y="50" width="330" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="84.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PROPERTY TAX</text><text x="527.0" y="97.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">only 56% of demand realised (CAG)</text><text x="527.0" y="109.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">incomplete data, under-valuation,</text><text x="527.0" y="122.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">political sensitivity, exemptions, weak enforcement</text><rect x="8" y="166" width="330" height="100" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="173.0" y="200.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">GRANTS (IGT)</text><text x="173.0" y="213.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">13th FC ~Rs87,000 cr -&gt; 14th ~2.87 lakh cr</text><text x="173.0" y="225.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">-&gt; 15th ~4.36 lakh cr -&gt; 16th ~7-8 lakh cr</text><text x="173.0" y="238.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">50% of basic grant tied: waste + water</text><rect x="362" y="166" width="330" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="527.0" y="200.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">GRANT SHORTFALL</text><text x="527.0" y="213.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">15th FC: only 63% released to ULBs</text><text x="527.0" y="225.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">SFC delay; non-adherence to criteria;</text><text x="527.0" y="238.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">poor ULB functioning</text><rect x="8" y="282" width="684" height="72" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="308.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">STATE FINANCE COMMISSIONS</text><text x="350.0" y="321.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">CAG 2024: 10 of 18 states set up regularly; average lag 412 days;</text><text x="350.0" y="333.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">no office/staff/data; reports not tabled; recommendations not binding</text><rect x="8" y="370" width="684" height="52" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="393.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Father (Centre) keeps giving, mother (State) does not respond -&gt;</text><text x="350.0" y="405.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">child (local body) has a revenue shortfall</text><text x="350" y="450" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Way forward: SFC law, objective devolution norms, municipal bonds, GIS + digital property tax</text><text x="350" y="474" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Municipal bonds: ~17 issues since 2017, ~Rs2,800 crore (SEBI)</text></svg><figcaption>Fig. 2 - Finances: OSR, property tax, grants and SFC</figcaption></figure>
+</section>
+
+<section id="functionality">
+  <h2>Issues: functionality, PRI-specific, ULB-specific <span class="timestamp">Part 2</span></h2>
+  <ul>
+    <li><strong>Meetings are not timely:</strong> councils (e.g. MCD) meet rarely; municipal budgets of crores are passed in ~30 minutes without debate (the Lok Sabha Speaker has made a similar point about the Union budget).</li>
+    <li><strong>Weak financial practice:</strong> poor bookkeeping, delayed audits, weak disclosure, low-quality financial data. <strong>Poor transparency:</strong> RBI notes municipal balance sheets are not public; panchayats fail to upload <strong>Gram Panchayat Development Plans</strong> (GPDP) on the portal (Samarth/e-Gram Swaraj).</li>
+    <li><strong>Gram sabha:</strong> size in some states exceeds 25,000; meetings not held (against four a year; often one or two); held in secrecy or on paper; decisions forged for forest or road approvals.</li>
+    <li><strong>Societal constraints:</strong> low women participation (patriarchy); <strong>dominant-caste domination</strong>; <strong>sarpanch-pati / pati-panchayat</strong> (women as proxy leaders, men decide); weaker voices of backward groups.</li>
+    <li><strong>Digital divide:</strong> poor connectivity, electricity and digital literacy hold back portals.</li>
+    <li><strong>Declining relevance of PRIs:</strong> rising urbanisation; peri-urban villages merged into ULBs (Noida, Gurugram, Jaipur highway belts). Gains: services, higher land value. Losses: higher costs of living and charges.</li>
+    <li><strong>ULB-specific challenges:</strong> <strong>extreme climate events</strong> (flash floods, heat waves); <strong>spatial inequality</strong> (caste segregation weaker, labour-force heterogeneity in cities); <strong>informalisation of livelihoods</strong> (street vendors: Street Vendors Act 2014; e-rickshaws); <strong>growth of gig and platform work</strong>; <strong>urban mobility and housing crisis</strong>; <strong>environmental degradation</strong> (waste, sewage leaks, air-conditioner and energy-intensive lifestyles).</li>
+  </ul>
+</section>
+
+<section id="way">
+  <h2>Way forward <span class="timestamp">Part 2 &amp; Part 3</span></h2>
+  <ul>
+    <li><strong>Elections:</strong> states to enact an <strong>anti-defection law</strong> for local bodies; give <strong>SECs delimitation and reservation powers</strong>; better coordination between SECs and the ECI (meeting held February 2026); appoint SECs through a <strong>collegium</strong> (CM, LoP, Speaker).</li>
+    <li><strong>Functions:</strong> a separate list of local subjects; amend the <strong>12th Schedule</strong> to add <strong>school education, public health, traffic management, urban environment management and heritage</strong> (traffic policing can go to the local body while regular policing stays with the state).</li>
+    <li><strong>Functionaries:</strong> proper training and capacity building; a separate cadre of panchayat officials; hire accounting and tax experts and engineers.</li>
+    <li><strong>Funds:</strong> constitute SFCs on time with a state <strong>law</strong> prescribing qualifications, working and facilities (as the CEC/EC and CAG have statutes); <strong>objective, transparent norms</strong> for devolution tied to backwardness; <strong>municipal bonds</strong> (SEBI: since 2017 only ~17 issues raising ~₹2,800 crore); property tax reform via <strong>GIS mapping</strong>, <strong>digital payment</strong>, <strong>dynamic valuation</strong> and monitoring; boost non-tax revenue (waste fees, parking charges, user charges).</li>
+    <li><strong>Functionality:</strong> ensure a gram sabha of appropriate size; constitute <strong>ward sabhas</strong> in large GPs; in municipal corporations adopt <strong>zero hour</strong>, <strong>question hour</strong>, <strong>extensive budget discussion</strong> and meetings through the day; use <strong>PPPs</strong> (renewable energy, urban transport, waste); adopt <strong>GIS, satellite mapping, drones and AI</strong> for better service delivery.</li>
+    <li><strong>Other sources named:</strong> 2nd ARC (2007), CAG 2024, RBI report, Supreme Court judgments, parliamentary standing committee; shift the focus from F-cube to <strong>functionality</strong>.</li>
+    <li><strong>Competitive federalism:</strong> use indices (PAI, Devolution Index) to rank and create competition among local bodies and states.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Steps taken by the Government of India <span class="timestamp">Part 3</span></h2>
+  <ul>
+    <li><strong>Frame:</strong> local government is a State List entry, yet MoPR (a separate ministry) promotes it. States feel this intrudes (e.g. sarpanches called to Delhi), a centre-state friction point under cooperative federalism.</li>
+    <li><strong>1. Constitutional and legal:</strong> 73rd and 74th Amendments gave <strong>constitutional status</strong> to RLBs and ULBs and a framework (SEC, SFC, DPC, regular elections, reservation); <strong>PESA 1996</strong> extends panchayats to Fifth Schedule areas (revise the difference between Fifth and Sixth Schedules; Ladakh's Sixth Schedule demand; Gorkha movement). The amendment was begun under Rajiv Gandhi and enacted in 1993 under P.V. Narasimha Rao.</li>
+    <li><strong>2. Fiscal devolution through FC grants:</strong> Article 280 recommendations are non-binding, but the Centre has accepted them; grants rose ₹87,000 crore → ₹2.87 lakh crore → ₹4.36 lakh crore → ₹7–8 lakh crore. Against this, own-source revenue is ~1%.</li>
+    <li><strong>3. RGSA (Rashtriya Gram Swaraj Abhiyan):</strong> centrally sponsored scheme to strengthen PRIs; capacity building and training of elected representatives and functionaries; computerisation; exposure visits; support to GPDP; <strong>leadership and management programmes with IITs, IIMs and IRMA</strong> (Institute of Rural Management Anand, Gujarat; the Tribhuvandas Patel cooperative university). Launch year heard as 2018 / 2022-23 (verify).</li>
+    <li><strong>4. For women:</strong> <strong>Sashakt Panchayat-Netri Abhiyan</strong>.</li>
+    <li><strong>5. Digital:</strong> <strong>Digital Panchayat</strong>; <strong>e-Gram Swaraj</strong> (main platform, integrated with <strong>PFMS</strong> for real-time payments to vendors and service providers); by March 2026 ~96% of GPs uploaded GPDP. <strong>Bhashini</strong> (translation platform enabling language interfaces). <strong>SabhaSaar</strong> (launched 14 Aug 2025): AI-enabled voice-to-text summary of gram sabha minutes, supported by the IndiaAI Mission (MeitY); not adopted in Delhi and Chandigarh (all urban); ~1.11 lakh of 2.65 lakh GPs have adopted it.</li>
+    <li><strong>6. Indices:</strong> <strong>Panchayat Advancement Index (PAI)</strong>: multi-dimensional; <strong>localisation of SDGs</strong> across <strong>9 themes</strong> and <strong>144 targets</strong> (poverty-free and enhanced livelihoods; healthy; child-friendly; water-sufficient; clean and green; self-sufficient infrastructure; socially just and secure; good governance; women-friendly). <strong>Devolution Index</strong>: ranks states on framework, functions, finances, functionaries, capacity building and accountability; 2024: Karnataka first, then Kerala, Maharashtra, Tamil Nadu.</li>
+    <li><strong>7. OSR push:</strong> MoPR training modules with <strong>IIM Ahmedabad</strong>; <strong>Samarth</strong> app (tax demand, collection and generation; predictive); <strong>SVAMITVA</strong> (drone survey, property cards in rural inhabited areas: fewer land disputes, credit access, property-based local revenue).</li>
+    <li><strong>8. Urban:</strong> no separate ministry (multiple ownership: DDA chaired by the LG, MoHUA land, SPVs, DMRC, NaMo Bharat); work runs through MoHUA schemes. <strong>Smart Cities</strong> (2015) is ending (~99.99% funds spent). <strong>AMRUT 2.0</strong> (Atal Mission for Rejuvenation and Urban Transformation): water supply, sewerage, <strong>septage management</strong>, <strong>GIS planning</strong>, <strong>user charges</strong>, <strong>non-revenue water reduction</strong>. <strong>Municipal finance reforms:</strong> <strong>credit ratings in ~468 cities</strong> and <strong>municipal bonds</strong>.</li>
+    <li><strong>9. Performance competition and accountability:</strong> <strong>National Panchayat Awards</strong>; <strong>Swachh Survekshan</strong> (accountability tool with citizen feedback).</li>
+    <li><strong>Template for exams:</strong> after each issue write the scheme in brackets (e.g. "weak capacity (RGSA)"); the best format is a three-column table: issue | steps | way forward.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 520" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="8" y="6" width="684" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="23.85" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">STEPS BY THE GOVERNMENT OF INDIA</text><rect x="8" y="46" width="225" height="28" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="120.5" y="63.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">RURAL</text><rect x="8" y="82" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.5" y="108.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">73rd Amendment; PESA 1996</text><rect x="8" y="136" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.5" y="162.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">FC grants (Art. 280)</text><rect x="8" y="190" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.5" y="216.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">RGSA: training, IITs/IIMs/IRMA</text><rect x="8" y="244" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.5" y="270.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Sashakt Panchayat-Netri Abhiyan</text><rect x="8" y="298" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="120.5" y="324.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">e-Gram Swaraj + PFMS; GPDP 96%</text><rect x="235" y="46" width="225" height="28" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="347.5" y="63.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">INDICES / OSR</text><rect x="235" y="82" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.5" y="103.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Panchayat Advancement Index:</text><text x="347.5" y="114.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">9 themes, 144 targets</text><rect x="235" y="136" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.5" y="162.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Devolution Index: Karnataka 1st</text><rect x="235" y="190" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.5" y="216.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Samarth app (tax demand)</text><rect x="235" y="244" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.5" y="270.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">SVAMITVA (drone property cards)</text><rect x="235" y="298" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="347.5" y="324.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">National Panchayat Awards</text><rect x="462" y="46" width="225" height="28" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="574.5" y="63.5" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">URBAN / DIGITAL</text><rect x="462" y="82" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="574.5" y="108.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">74th Amendment</text><rect x="462" y="136" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="574.5" y="157.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">AMRUT 2.0: water, sewerage,</text><text x="574.5" y="168.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">septage, GIS, user charges</text><rect x="462" y="190" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="574.5" y="211.225" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Credit rating ~468 cities;</text><text x="574.5" y="222.725" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">municipal bonds</text><rect x="462" y="244" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="574.5" y="270.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Swachh Survekshan</text><rect x="462" y="298" width="225" height="48" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="574.5" y="324.975" text-anchor="middle" font-size="8.5" fill="#1f2328" font-weight="normal">Bhashini; SabhaSaar (14 Aug 2025)</text><rect x="8" y="358" width="684" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="377.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">SabhaSaar: AI voice-to-text summary of gram sabha minutes (IndiaAI Mission, MeitY);</text><text x="350.0" y="389.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">~1.11 lakh of 2.65 lakh GPs adopted; not in Delhi/Chandigarh (100% urban)</text><text x="350" y="430" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Local government is a State List entry -&gt; Centre acts through MoPR/MoHUA schemes</text><text x="350" y="456" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Friction: states (hourglass) object when Centre trains sarpanches directly</text><text x="350" y="482" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Smart Cities (2015) ending; AMRUT 2.0 is the main urban scheme</text></svg><figcaption>Fig. 3 - Steps taken by the Government of India</figcaption></figure>
+</section>
+
+<section id="merger">
+  <h2>PYQ 2026: merging RLBs with ULBs <span class="timestamp">Part 3</span></h2>
+  <ul>
+    <li><strong>Question (GS-2, 15 marks, 250 words):</strong> analyse the role of local bodies in providing good governance at local level; bring out the pros and cons of merging RLBs with ULBs.</li>
+    <li><strong>Method:</strong> break the question into keywords (local bodies, good governance, pros and cons, merging RLB–ULB); introduction 20–30 words; body ~200 words (about 100 on role, 100 on pros/cons, or a table); conclusion 20–30 words; <strong>always a diagram</strong> (good-governance pillars pentagon or the Union–State–ULB triangle). Cite the articles (73rd/74th) so the examiner sees them. Read The Hindu or Indian Express yourself rather than a ready-made article list.</li>
+    <li><strong>Sample introduction (about 15 words):</strong> 73rd and 74th Amendments constitutionalised local bodies, fulfilling Mahatma Gandhi's Gram Swaraj and anchoring transparency, accountability, citizen delivery and audit.</li>
+    <li><strong>Role in good governance (points):</strong> democratic decentralisation; last-mile service delivery; efficiency; social justice; grassroots democracy. <strong>Issues in a sentence:</strong> F-cube; limited functionality; digital divide; capacity building.</li>
+    <li><strong>Pros of merger:</strong> <strong>integrated planning</strong> for peri-urban sprawl; <strong>better service delivery and infrastructure</strong> (sewerage, piped water, storm drainage, solid-waste, public transport) and <strong>disaster resilience</strong> (flash floods, heat waves); <strong>better financial and overall capacity</strong> (property tax, user charges such as parking; trained engineers and accounting/tax experts); <strong>access to urban programmes</strong> (AMRUT, metro, last-mile connectivity); <strong>better pollution management</strong> and <strong>equity between the core ULB and periphery RLB</strong>; <strong>economies of scale</strong>. A village on a city's edge faces the same problems as the city; mismatched bodies cause lack of an integrated approach (e.g. the Delhi–Sonipat belt).</li>
+    <li><strong>Cons of merger:</strong> <strong>higher cost of services</strong> (property tax, user charges, building-permission fees); <strong>loss of rural scheme access</strong> (MGNREGA/VB-G RAM G) with a transition gap before urban schemes apply; <strong>participatory governance weakens</strong> (gram sabha → ward sabha; diluted local political voice; the sarpanch's status falls to a ward councillor's); loss of the gram panchayat's <strong>social grievance-redressal role</strong>; <strong>limited revenue augmentation</strong> because residents resent new charges while responsibilities rise; <strong>diseconomies of scale</strong> and <strong>municipal gigantism</strong> (bureaucratic distance, slower grievance redress, weak attention to peripheral wards); <strong>poor service in peripheral areas</strong> if merger is unplanned or premature; <strong>political calculations of state governments</strong> in delimitation.</li>
+    <li><strong>Conclusion:</strong> integration is beneficial and leads to good governance, but any merger of RLBs into ULBs must be planned and consider the cons while delimiting. Way forward also: strengthen SEC, SFC, devolve powers, use PAI and the Devolution Index for competition.</li>
+    <li><strong>Evaluation of student answers (in class):</strong> the keyword-first approach plus a structure and diagram earns 2–3 marks even without detailed content; most can attempt ~17–18 of 20 questions, so do not aim for a perfect answer.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 470" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">MERGING RLBs WITH ULBs (GS-2 2026)</text><rect x="8" y="50" width="330" height="28" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="173.0" y="67.85" text-anchor="middle" font-size="11" fill="#1f4d37" font-weight="bold">PROS</text><rect x="362" y="50" width="330" height="28" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="67.85" text-anchor="middle" font-size="11" fill="#6b2a2a" font-weight="bold">CONS</text><rect x="8" y="86" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="112.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Integrated planning of peri-urban sprawl</text><rect x="362" y="86" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="112.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Higher charges and property tax</text><rect x="8" y="138" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Better services + disaster resilience</text><rect x="362" y="138" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="164.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Loss of rural schemes (MGNREGA, VB-G RAM G)</text><rect x="8" y="190" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="216.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Financial and staff capacity</text><rect x="362" y="190" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="216.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Gram sabha -&gt; ward sabha: weaker participation</text><rect x="8" y="242" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="268.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Access to urban programmes (AMRUT, metro)</text><rect x="362" y="242" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="268.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Resentment, limited revenue; municipal gigantism</text><rect x="8" y="294" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="173.0" y="320.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Equity core vs periphery; economies of scale</text><rect x="362" y="294" width="330" height="46" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="527.0" y="320.15" text-anchor="middle" font-size="9" fill="#1f2328" font-weight="normal">Unplanned merger: poor peripheral services</text><rect x="100" y="352" width="500" height="44" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="371.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">Conclusion: integration is beneficial for good governance,</text><text x="350.0" y="384.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">but plan and delimit with the cons in mind</text><text x="350" y="424" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Format: intro 20-30 words, body ~200 words (table), conclusion 20-30 words, diagram</text></svg><figcaption>Fig. 4 - Pros and cons of merging RLBs with ULBs</figcaption></figure>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">With reference to local self-government finances in India, consider the statements: (1) Recommendations of the State Finance Commission are constitutionally binding on the state government. (2) The Union Finance Commission recommends measures to augment the Consolidated Fund of a state to supplement the resources of panchayats on the basis of the SFC's recommendations. Which is/are correct?</div>
+    <div class="options"><div class="option">A. 1 only</div><div class="option correct">B. 2 only</div><div class="option">C. Both 1 and 2</div><div class="option">D. Neither 1 nor 2</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Article 280(3)(bb)/(c): the Union FC recommends on the basis of the SFC's recommendations; SFC recommendations (Art. 243I) are not binding, which is why states ignore them.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">The Panchayat Advancement Index (PAI) is mainly used to assess:</div>
+    <div class="options"><div class="option">A. Revenue collected by panchayats from property tax</div><div class="option correct">B. Localisation of Sustainable Development Goals across nine themes and 144 targets</div><div class="option">C. Number of gram sabha meetings held per year</div><div class="option">D. Devolution of functions among states</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> The Devolution Index (framework, functions, finances, functionaries, capacity building, accountability) ranks states; PAI scores panchayats on SDG localisation.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">SVAMITVA and Samarth are best described as:</div>
+    <div class="options"><div class="option">A. Urban housing schemes under AMRUT 2.0</div><div class="option correct">B. A drone-based rural property-record scheme and a digital application for panchayat tax demand and collection</div><div class="option">C. Credit-rating tools for municipal corporations</div><div class="option">D. Scholarship portals for panchayat women</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> SVAMITVA gives rural property cards (clear ownership, credit, property tax base); Samarth helps panchayats raise own-source revenue.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which of the following is a stated feature of AMRUT 2.0 as discussed in class?</div>
+    <div class="options"><div class="option">A. It is the only scheme that finances rural drinking water</div><div class="option correct">B. It covers water supply, sewerage, septage management, GIS planning, user charges, and municipal finance reforms such as credit ratings and bonds</div><div class="option">C. It replaced the Finance Commission grants to local bodies</div><div class="option">D. It is run by the Ministry of Panchayati Raj</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> AMRUT 2.0 is a MoHUA scheme for urban areas; Smart Cities is ending.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Which of the following is NOT a likely drawback of merging a rural local body into an urban local body?</div>
+    <div class="options"><div class="option">A. Loss of access to rural employment schemes during transition</div><div class="option">B. Higher property tax and user charges for residents</div><div class="option correct">C. Reduction in the number of local bodies in the 11th Schedule</div><div class="option">D. Weakening of gram sabha-based participatory governance</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: C.</span> The class listed A, B, D as cons; the 11th Schedule is not altered by a merger.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>F-cube</dt><dd>Funds, functions, functionaries: the classic devolution problem; the new fourth F is functionality.</dd></div>
+    <div class="glossary-term"><dt>SEC</dt><dd>State Election Commission (Art. 243K for PRIs; 243ZA for ULBs).</dd></div>
+    <div class="glossary-term"><dt>SFC</dt><dd>State Finance Commission (Art. 243I / 243Y): reviews local finances every five years; recommendations non-binding.</dd></div>
+    <div class="glossary-term"><dt>DPC</dt><dd>District Planning Committee consolidating plans of panchayats and municipalities.</dd></div>
+    <div class="glossary-term"><dt>OSR</dt><dd>Own-source revenue: taxes and fees a local body raises itself.</dd></div>
+    <div class="glossary-term"><dt>IGT</dt><dd>Inter-governmental transfers: grants from the Union and state.</dd></div>
+    <div class="glossary-term"><dt>Tied grant</dt><dd>Grant released only for specific activities or on conditions (e.g. waste and water).</dd></div>
+    <div class="glossary-term"><dt>Activity mapping</dt><dd>Splitting a Schedule entry into activities and assigning each to a tier.</dd></div>
+    <div class="glossary-term"><dt>Hourglass (R-glass) syndrome</dt><dd>State fear that devolution shrinks its power, narrowing the middle between Centre and local bodies.</dd></div>
+    <div class="glossary-term"><dt>Sarpanch-pati</dt><dd>Proxy rule where a woman sarpanch's husband takes decisions.</dd></div>
+    <div class="glossary-term"><dt>GPDP</dt><dd>Gram Panchayat Development Plan.</dd></div>
+    <div class="glossary-term"><dt>PESA</dt><dd>Panchayats (Extension to Scheduled Areas) Act, 1996.</dd></div>
+    <div class="glossary-term"><dt>Municipal gigantism</dt><dd>A municipal body grown so large that it loses touch with local needs.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Treat this topic as a <strong>template</strong>: headings (elections, F-cube, functionality, PRI-specific, ULB-specific) + scheme in brackets + way forward as the reverse of issues.</li>
+    <li>Memorise the <strong>facts quoted with each issue</strong> (CAG 2024 and RBI numbers, FC grant series, 412 days, 63%, 56%).</li>
+    <li>Draw a diagram in every answer; in the exam, start by breaking the question into keywords and giving a structure even if content is thin.</li>
+    <li>Read The Hindu or Indian Express yourself; do not follow lists of articles supplied by institutes.</li>
+    <li>Prelims uses the static base: 73rd/74th Amendments, Schedules, SEC, SFC, DPC; steps and indices (Panchayat Advancement Index, Devolution Index, schemes) appear in prelims as well.</li>
+    <li>Next: <strong>malnutrition</strong> (Class 26), then international relations and governance together.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>Finance Commission grant series (₹87,000 crore / ₹2.87 lakh crore / ₹4.36 lakh crore / ₹7.1–7.91 lakh crore; the 16th FC total was heard as 7.35, 7.45, 7.1 and 7.91): confirm against the 16th FC report; also confirm the "50% of basic grant tied to solid waste and water" and "urbanisation premium ₹10,000 crore".</li>
+      <li>CAG 2024 figures (~60% late ULB polls; ~4 of 18 functions; ~32% own revenue; 56% property-tax realisation; 10 of 18 states SFC; 412-day lag; 63% grants released in the 15th FC period), RBI 2022-23 (~1% own-source revenue), Jan Aagraha 2025 (34 SECs; 24 lacking delimitation; 8 with both powers).</li>
+      <li>Property tax as share of GDP (class said 15%, 6%, 1%; likely 0.15%, 0.6%, 1%).</li>
+      <li>Devolution Index release date (16 Jul 2026), rankings (Karnataka, Kerala, TN, Maharashtra; "Jharkhand?" was unclear) and the 2024 vs 2026 editions; MoPR set up in 2004; RGSA launch year; SabhaSaar adoption (1.11 lakh GPs); GPDP uploads 96% (Mar 2026); 468 cities credit-rated; ~17 municipal bonds raising ~₹2,800 crore; Samarth (heard as "Samarth") app details.</li>
+      <li>The lecturer's political asides (Delhi examples, party remarks, hit-rate claims for his test series, scheduling talk) are opinion or marketing, not facts.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-08-19_class24-skill-development/notes.html">Class 24</a>. Static: <a href="../static/local-self-government-static.html">Local self-government</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
