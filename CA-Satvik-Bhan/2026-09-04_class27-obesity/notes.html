@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 27: Obesity</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 27 — Obesity and Over-nutrition: Facts, Reasons, Globalisation, Consequences, Steps, Way Forward (Satvik Bhan · 04-09-2026)</h1>
+  <div class="meta">
+    <span>Source: YouTube "38 Obesity Part 1" and "39 Obesity Part 2" (both 04-09-2026), merged; Hindi–English mix with garbled numerals</span> &middot;
+    <span>GS-2 Social Justice (malnutrition, health, demographic dividend) with GS-1 links (globalisation, urbanisation)</span> &middot;
+    <span>Track: UPSC GS-2 · Continues Class 26 (malnutrition); diaspora follows in Class 28</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) Why obesity must appear in <strong>every</strong> malnutrition answer; the <strong>nutrition bridge</strong> to the demographic dividend; (2) <strong>definition</strong>, BMI, global and Indian <strong>facts</strong> (UNICEF 2025 turning point, NFHS-6 vs 5, urban women, gender, vicious cycle); (3) the <strong>three introduction arguments</strong>; (4) <strong>reasons</strong> (economic, food-system, socio-cultural, governance, media, processing, environmental, awareness); (5) the separate <strong>role of globalisation and urbanisation</strong> (GS-1 link); (6) <strong>consequences</strong> (health, economic, social, governance, international); (7) <strong>steps</strong> ministry-wise (FSSAI, NP-NCD, Fit India, AYUSH, Poshan 2.0, Mission Sehat, Let's Fix Our Food); (8) <strong>way forward</strong> and the <strong>Saudi Arabia model</strong>.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#frame">Exam frame and the nutrition bridge</a></li>
+    <li><a href="#facts">Definition, BMI and facts</a></li>
+    <li><a href="#intro">Three introduction arguments</a></li>
+    <li><a href="#reasons">Reasons for obesity</a></li>
+    <li><a href="#globalisation">Role of globalisation and urbanisation</a></li>
+    <li><a href="#conseq">Consequences</a></li>
+    <li><a href="#steps">Steps by the Government and FSSAI</a></li>
+    <li><a href="#way">Way forward and the Saudi model</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice from the class</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>Exam rule:</strong> any question on malnutrition must also discuss <strong>obesity / over-nutrition</strong>. No direct PYQ yet, but the Economic Survey (2024-25 and 2025-26) flagged the rise of <strong>ultra-processed food (UPF)</strong> and the claim "India is undergoing a <strong>nutritional transition</strong>" fits every dividend answer. A GS-1 PYQ on factors behind the growing <strong>fast-food industry</strong> despite rising health consciousness is answered through the same reasons.</li>
+    <li><strong>Nutrition is a bridge:</strong> it links education and skill development to <strong>utilisation of the demographic dividend</strong>; the economy gains nothing from an over-nourished or under-nourished workforce.</li>
+    <li><strong>Global turning point (UNICEF, 2025):</strong> for the first time, obesity among school-age children and adolescents (5–19) <strong>exceeded underweight</strong>; obesity is now the most prevalent form of malnutrition in this group. India is the <strong>second-most obese nation for children</strong> (World Obesity Atlas, released on World Obesity Day, 4 March: China first, India second, US third; verify).</li>
+    <li><strong>Definition and BMI:</strong> overnutrition = energy intake above expenditure because of poor-quality diet and sedentary life, leading to obesity and metabolic disorders. <strong>BMI = weight (kg) / height (m)²</strong>; ≥25 overweight; ≥30 obese (WHO); NFHS treats BMI ≥25 as one overweight/obese category.</li>
+    <li><strong>NFHS-6 vs 5 (15–49):</strong> women overweight/obese <strong>24% → 30.7%</strong>; men ~22.9% → ~27%; <strong>urban women ~43%</strong>, urban men ~36%, rural men ~23%; underweight also rose (men 16.2% → 19.7%; women ~19%). About <strong>51% of women</strong> are under- or over-nourished, which depresses <strong>female labour-force participation</strong> (~41% vs China 60%). Only about half the working-age population has a normal weight.</li>
+    <li><strong>Vicious cycle for women:</strong> low FLFPR → economic dependence → poor education and health → malnutrition (both kinds) → poor cognition and productivity → low wages → poverty. Fix nutrition before pushing participation.</li>
+    <li><strong>Reasons:</strong> <strong>supply side</strong> (agriculture and food system, globalisation, urbanisation, legal–administrative) and <strong>demand side</strong> (socio-behavioural-cultural). Economic: rising incomes and servicification, jobless growth and NEET; food system: monoculture, UPF explosion (UPF sales +~150% in 2009–23), e-commerce; socio-cultural: sedentary life, urban ease of access, eating-out culture, food as comfort or status; governance: no HFSS law or health tax, weak FSSAI, fragmented ministries; others: media and influencers, food processing, climate, pollution, pesticides, low nutrition literacy.</li>
+    <li><strong>Consequences:</strong> health (insulin resistance and type 2 diabetes — NFHS-6 high blood sugar women 13.5% → ~18%, men 15.6% → ~21%; heart disease, hypertension, metabolic syndrome, stroke, some cancers, joint disorders, premature death; pregnancy complications, C-section, infertility; child obesity); economic (fiscal burden, out-of-pocket cost, poverty, lost dividend; World Obesity Federation: ~1% of GDP in 2019 → ~1.57% by 2030 → ~2.47% by 2060); social (stigma, bullying, mental health, a new inequality and gender divide); governance (double and triple burden, PHC capacity, convergence); international (SDGs, competitiveness, tech sovereignty, Global South leadership).</li>
+    <li><strong>Steps:</strong> <strong>whole of government and whole of society</strong>; Health: <strong>NP-NCD</strong>, screening in Ayushman Arogya Mandirs; <strong>FSSAI</strong>: Eat Right India, proposed front-of-pack red warning label, "Aaj se thoda kam", Safe Food and Balanced Diets for Children in School Regulations 2020 (no HFSS within 50 m of schools), labelling and display rules; Youth Affairs and Sports: Fit India, Khelo India; AYUSH: community yoga; WCD: Poshan 2.0 (life-cycle, double-burden); <strong>Mission Sehat</strong> (ICAR + ICMR, May 2026); <strong>Let's Fix Our Food</strong> (ICMR-NIN).</li>
+    <li><strong>Way forward:</strong> intersectoral governance, nutrition education, label literacy, PHC nutrition counselling, apps and AI, <strong>health tax</strong>, a stringent obesity law, <strong>front-of-pack labelling</strong> (tobacco pictorial-warning analogy), <strong>Saudi Arabia (Vision 2030)</strong>: calorie labels in restaurants, 50% excise on sugar-sweetened drinks, 100% tax on energy drinks, sodium limits; WHO: at least ~133 countries have introduced or raised health taxes since 2017 (verify).</li>
+  </ul></div>
+</section>
+
+<section id="frame">
+  <h2>Exam frame and the nutrition bridge <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Include obesity in every malnutrition answer.</strong> The class repeats: whenever "malnutrition" is asked, both under-nutrition and over-nutrition, with the NFHS-6 vs 5 numbers, must appear; the question's real core is the <strong>demographic dividend</strong>.</li>
+    <li><strong>Why it can be asked:</strong> no direct PYQ on obesity, but the Economic Survey 2024-25 and 2025-26 discussed the <strong>rise of UPF</strong>, and the GS-1 2026 question on the growing <strong>fast-food industry despite health consciousness</strong> is the same reasoning. A government policy push (for example FSSAI labelling, health tax) in 2027–28 could make it direct.</li>
+    <li><strong>Unusual in India:</strong> countries are usually either obese (West) or undernourished (sub-Saharan Africa); India shows <strong>both</strong>, plus the "diabetes capital" tag and a shift of disease burden from communicable to <strong>non-communicable diseases</strong>.</li>
+    <li><strong>Diagram – nutrition as a bridge:</strong> education and skill development lead to the dividend only if <strong>nutrition transition is managed</strong>; the bridge between the two. The economy does not benefit from over-nutrition.</li>
+    <li><strong>Method:</strong> break every question into dimensions (economic, social, political, environmental, international) and diagram it; structure first, points follow. For GS-1 factors questions use economic, social, political, international, legal-administrative. Write in English only in the exam.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 380" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">NUTRITION IS THE BRIDGE</text><rect x="8" y="56" width="200" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="108.0" y="94.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">EDUCATION</text><rect x="250" y="56" width="200" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="87.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">SKILL</text><text x="350.0" y="101.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">DEVELOPMENT</text><rect x="492" y="56" width="200" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="592.0" y="87.925" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">UTILISED</text><text x="592.0" y="101.425" text-anchor="middle" font-size="10.5" fill="#1f4d37" font-weight="bold">DEMOGRAPHIC DIVIDEND</text><rect x="150" y="150" width="400" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="174.925" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">NUTRITION TRANSITION must be managed</text><text x="350.0" y="188.425" text-anchor="middle" font-size="10.5" fill="#6b4f15" font-weight="bold">under-nutrition + over-nutrition</text><rect x="8" y="230" width="330" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="262.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">GLOBAL 2025 TURNING POINT (UNICEF)</text><text x="173.0" y="274.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">obesity of 5-19 year-olds &gt; underweight</text><rect x="362" y="230" width="330" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="527.0" y="255.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">INDIA</text><text x="527.0" y="268.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">second most obese nation for children</text><text x="527.0" y="280.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">(World Obesity Atlas)</text><text x="350" y="336" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Every malnutrition answer = under-nutrition + obesity + NFHS-6 vs 5</text></svg><figcaption>Fig. 1 - Nutrition as a bridge to the dividend</figcaption></figure>
+</section>
+
+<section id="facts">
+  <h2>Definition, BMI and facts <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Definition:</strong> <strong>overnutrition</strong> implies energy intake more than energy expenditure because of <strong>poor-quality diet plus sedentary lifestyle</strong>, leading to <strong>obesity and other metabolic disorders</strong>. Individual metabolism differs, so the same food has different effects.</li>
+    <li><strong>BMI</strong> (body mass index) = weight in kg ÷ (height in m)². <strong>≥25</strong> overweight; <strong>≥30</strong> obese (Western/WHO cut-offs; criticised, especially for Asians). The <strong>NFHS</strong> uses a single category: BMI ≥25 = overweight or obese. Example: 100 kg at 1.8 m gives BMI ≈ 31.</li>
+    <li><strong>Global facts:</strong> in 2025 the global prevalence of obesity among 5–19-year-olds surpassed underweight for the first time (UNICEF; about <strong>188 million obese vs about 184 million underweight</strong>, heard garbled; verify). Obesity exceeds underweight in nearly every region except sub-Saharan Africa and South Asia; it is highest in middle- and high-income settings and lowest in the poorest regions that have not globalised.</li>
+    <li><strong>India's rank:</strong> World Obesity Atlas (released on World Obesity Day, 4 March): <strong>China first, India second, US third</strong> for obese children.</li>
+    <li><strong>NFHS-6 vs NFHS-5 (age 15–49):</strong> women overweight/obese <strong>24% → 30.7%</strong>; men ~22.9% → ~27%; <strong>urban women ~43%</strong> (4 in 10); urban men ~36%; rural men ~23%; rural women lean from field work. Underweight rose too: men 16.2% → 19.7%, women ~18.7% → ~19%. Adding women's overweight (~30.7%) and underweight (~19.7%) gives <strong>~51% malnourished</strong>; across genders only <strong>about 50%</strong> are of normal weight.</li>
+    <li><strong>Gender and socio-cultural reasons for the women's gap:</strong> women cannot easily run or work out outdoors (gaze, restrictions), few public spaces, parks, community gyms or open stations in Indian cities (contrast US community courts and gyms); <strong>double burden</strong> of care and work; <strong>Time Use Survey</strong> (first 2024, second round 2025) shows unpaid domestic work and less leisure for women. Obesity is a <strong>socio-cultural phenomenon</strong>, not just individual choice.</li>
+    <li><strong>Link to the dividend:</strong> India has a young median age yet a large share of its working-age people is under- or over-nourished; the Nepal comparison (a younger nation with high unemployment) shows youth alone does not deliver growth.</li>
+    <li><strong>Vicious cycle (women):</strong> poor nutrition (both kinds) → <strong>low FLFPR (~41% vs China 60%)</strong> → economic dependence on men → poor education and health → malnutrition → poor cognition, productivity, work performance → lower wages → poverty. The government's drive to raise FLFPR through Skill India, PM Vishwakarma and Mudra is fine, but nutrition is a bigger crisis; <strong>break the cycle</strong>.</li>
+    <li><strong>Interview use:</strong> "In the light of the recent NFHS data I would focus on malnutrition (24% → 30% obesity in women); it limits the dividend."</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 420" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">NFHS-6 vs NFHS-5 (AGE 15-49): OVER- AND UNDER-NUTRITION</text><rect x="8" y="46" width="270" height="26" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="143.0" y="62.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">Indicator</text><rect x="284" y="46" width="190" height="26" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="379.0" y="62.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">NFHS-5</text><rect x="480" y="46" width="212" height="26" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="586.0" y="62.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">NFHS-6</text><rect x="8" y="78" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="96.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Women overweight/obese</text><rect x="284" y="78" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="96.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">~24%</text><rect x="480" y="78" width="212" height="30" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="586.0" y="96.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">~30.7%</text><rect x="8" y="114" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="132.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Men overweight/obese</text><rect x="284" y="114" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="132.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">~22.9%</text><rect x="480" y="114" width="212" height="30" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="586.0" y="132.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">~27%</text><rect x="8" y="150" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Urban women obese</text><rect x="284" y="150" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal"></text><rect x="480" y="150" width="212" height="30" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="586.0" y="168.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">~43%</text><rect x="8" y="186" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="204.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Urban men / rural men</text><rect x="284" y="186" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="204.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal"></text><rect x="480" y="186" width="212" height="30" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="586.0" y="204.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">~36% / ~23%</text><rect x="8" y="222" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="240.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Underweight men</text><rect x="284" y="222" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="240.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">16.2%</text><rect x="480" y="222" width="212" height="30" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="586.0" y="240.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">19.7%</text><rect x="8" y="258" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="276.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">High blood sugar: women</text><rect x="284" y="258" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="276.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">13.5%</text><rect x="480" y="258" width="212" height="30" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="586.0" y="276.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">~18%</text><rect x="8" y="294" width="270" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="143.0" y="312.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">High blood sugar: men</text><rect x="284" y="294" width="190" height="30" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="379.0" y="312.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="normal">15.6%</text><rect x="480" y="294" width="212" height="30" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="586.0" y="312.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">~21%</text><text x="350" y="352" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">~51% of women are under- or over-nourished; FLFPR ~41% vs China 60%</text><text x="350" y="378" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Only about half of the 15-49 population has normal weight (verify values)</text></svg><figcaption>Fig. 2 - NFHS-6 vs NFHS-5: overweight, underweight, blood sugar</figcaption></figure>
+</section>
+
+<section id="intro">
+  <h2>Three introduction arguments <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>1. The nutrition bridge:</strong> nutrition transition must be managed for the dividend.</li>
+    <li><strong>2. 2025 turning point:</strong> global obesity among school-age children and adolescents surpassed underweight; the debate is no longer only food security or poverty removal but <strong>nutrition security and equity</strong>; policy must focus on learning while earning and on health, not just schooling.</li>
+    <li><strong>3. NFHS-6 vs 5 and the women's cycle:</strong> ~51% of women malnourished; FLFPR limited; the cycle diagram.</li>
+    <li><strong>Always show</strong> over-nutrition, under-nutrition, obesity and the NFHS-6 vs 5 trend in every malnutrition answer.</li>
+    <li><strong>Fact to quote:</strong> World Obesity Atlas (2025): India the second most obese nation for children.</li>
+  </ul>
+</section>
+
+<section id="reasons">
+  <h2>Reasons for obesity <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Alternative framework:</strong> <strong>supply-side</strong> (agriculture, globalisation, urbanisation, legal–administrative) and <strong>demand-side</strong> (socio-behavioural-cultural). Markets supply; people demand.</li>
+    <li><strong>Economic:</strong> <strong>rising incomes</strong> after liberalisation (GDP growth ~7–8%) raise consumption of UPF, fast food and eating out; <strong>servicification</strong> (services ~55–60% of GDP; bypassing manufacturing) means long hours, work from home, IT jobs, flexible odd hours and <strong>time poverty</strong>; <strong>jobless growth</strong> (agricultural income stagnation, limited corporate investment, skill-oriented service jobs) pushes up <strong>NEET</strong> youth (claimed ~7–8 crore) with low motivation and sedentary life.</li>
+    <li><strong>Food system and agriculture:</strong> limited crop diversification, <strong>rice–wheat monoculture</strong>, weak organic, natural or integrated farming; <strong>institutional factors</strong> (small and marginal farmers, extension, insurance, credit, storage); limited <strong>MSP and price support</strong> for pulses, coarse cereals, fruit, vegetables, eggs, meat, fish, dairy and honey. Growth in agriculture-and-allied (~4.4%) beats crops (~2–3%); Andhra Pradesh shows the allied route (animal husbandry, fish, apiculture), which promotes dietary diversity and non-packaged food.</li>
+    <li><strong>UPF explosion:</strong> UPF means industrially processed food with additives, preservatives and high-temperature treatment that cut nutritional value. <strong>Economic Survey 2025-26:</strong> UPF sales grew about <strong>150%</strong> between 2009 and 2023 (heard "200 23"; verify). Drivers: behavioural change, time scarcity, protein bars and drinks, and <strong>e-commerce and quick commerce</strong> that add convenience and offers.</li>
+    <li><strong>Socio-cultural:</strong> limited workout and <strong>sedentary life</strong> (desk jobs, reduced occupational labour, recreational screen time); <strong>urbanism</strong> (easy food availability, explosion of HFSS items, consumerism, more choice from economic and social empowerment, ready-to-eat); <strong>eating-out and weekend culture</strong>; a <strong>commercial environment</strong>; <strong>cultural shift in the perception of food</strong> from need and preventive medicine (haldi milk, khichdi) to <strong>comfort, celebration and status</strong>; emotional and stress eating, frequent snacking, irregular meals.</li>
+    <li><strong>Legal and governance:</strong> no stringent regulation or <strong>separate law</strong> for HFSS food; no innovative <strong>levy or health tax</strong> (done for cigarettes and liquor, not for food); <strong>limited FSSAI regulation</strong>: weak food-safety audits, limited training and capacity of food inspectors, costly testing (honey needs spectroscopy; milk fat is easy), <strong>no front-of-pack labelling</strong> yet (the Supreme Court in August 2026 directed FSSAI to take adequate steps on HFSS foods); <strong>fragmented policy</strong>: horizontally, Health (healthy), Food Processing (promotes processed food) and Consumer Affairs (consumer rights) pull apart; vertically, the Centre makes law, health is a State subject, and local bodies enforce (street vendors; no self-certification); limited stakeholder and community engagement (train street vendors, avoid reused oil).</li>
+    <li><strong>Role of media:</strong> especially <strong>social media</strong> promotes consumerism and sedentary life (reel culture, screen time), <strong>influencer culture</strong> and <strong>food vlogging</strong> commercialise food (fried and rich items get views; avocado glorified, palm oil demonised).</li>
+    <li><strong>Food processing industry growth:</strong> more variants (chips: kettle, air-popped, air-fried, roasted; milk: toned, almond, oat), many marketed as healthy but still processed.</li>
+    <li><strong>Environmental:</strong> <strong>climate change</strong> and extreme weather limit crop diversification, make yields uncertain, disrupt traditional food systems and raise reliance on ready-to-eat and packaged relief food (the recent Nepal flash floods); disasters also push sedentary living and PTSD (Wayanad); <strong>pollution</strong> (Delhi's ~4.5 months of poor air from October to February blocks outdoor exercise and affects metabolism; air purifiers become another consumer item); <strong>pesticide exposure</strong> (organochlorines) is linked to disrupted metabolism.</li>
+    <li><strong>Awareness:</strong> limited nutrition literacy and culture of nutritional education (few know a good diet).</li>
+    <li><strong>Maternal and intergenerational:</strong> a mother's over-nutrition can pass to the child; genetics is not written but reframed as maternal and intergenerational reasons.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 470" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">REASONS FOR OBESITY: SUPPLY vs DEMAND</text><rect x="8" y="48" width="330" height="30" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="173.0" y="66.85" text-anchor="middle" font-size="11" fill="#0c447c" font-weight="bold">SUPPLY SIDE</text><rect x="362" y="48" width="330" height="30" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="66.85" text-anchor="middle" font-size="11" fill="#1f4d37" font-weight="bold">DEMAND SIDE</text><rect x="8" y="90" width="330" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="122.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">ECONOMIC / AGRI-FOOD</text><text x="173.0" y="135.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">monoculture, UPF +150%,</text><text x="173.0" y="147.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">e-commerce, MSP gaps</text><rect x="8" y="182" width="330" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="173.0" y="214.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">GLOBALISATION</text><text x="173.0" y="227.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">MNCs, FDI, contract farming,</text><text x="173.0" y="239.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">long supply chains</text><rect x="8" y="274" width="330" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="173.0" y="306.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">LEGAL / GOVERNANCE</text><text x="173.0" y="319.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">no HFSS law, no health tax,</text><text x="173.0" y="331.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">weak FSSAI, fragmentation</text><rect x="362" y="90" width="330" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="122.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">SOCIO-CULTURAL</text><text x="527.0" y="135.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">sedentary life, eating out,</text><text x="527.0" y="147.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">food as status, stress eating</text><rect x="362" y="182" width="330" height="84" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="527.0" y="214.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">MEDIA / INFLUENCERS</text><text x="527.0" y="227.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">reels, food vlogging,</text><text x="527.0" y="239.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">screen time</text><rect x="362" y="274" width="330" height="84" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="527.0" y="306.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">ENVIRONMENT / AWARENESS</text><text x="527.0" y="319.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">pollution, climate, pesticides,</text><text x="527.0" y="331.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">low nutrition literacy</text><text x="350" y="376" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Also: rising incomes, servicification, jobless growth / NEET, urban ease of access</text><text x="350" y="402" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Maternal and intergenerational transfer of over-nutrition</text><text x="350" y="436" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">GS-1: same logic explains the growth of the fast-food industry</text></svg><figcaption>Fig. 3 - Reasons: supply side vs demand side</figcaption></figure>
+</section>
+
+<section id="globalisation">
+  <h2>Role of globalisation and urbanisation <span class="timestamp">Part 1</span></h2>
+  <ul>
+    <li><strong>Why separate:</strong> a GS-1 question (500-word style); the same logic explains the fast-food industry PYQ. <strong>Diagram:</strong> person in the centre with <strong>economic, socio-cultural/behavioural, political/governance and technological</strong> impacts around; the structure works for youth, women, elderly or disabled alike.</li>
+    <li><strong>Economic:</strong> rising <strong>disposable income</strong>; <strong>servicification</strong>; <strong>entry of multinationals</strong> (McDonald's, Pizza Hut, KFC) that alter food culture; growth of domestic food-processing MSMEs ("junkification"); <strong>contract farming</strong> (potatoes with the right starch for chips; groundwater for bottling plants) that promotes monoculture and limits crop diversification; <strong>FDI in food processing</strong> raising availability of processed food; <strong>globalisation of food markets</strong> (long-shelf-life, refined, processed items travel; sugar, refined oil, beverages and packaged foods) raising calorie availability; <strong>supermarketisation</strong>, e-commerce and quick commerce with buy-one-get-one offers; a <strong>shift from local fresh food markets and short food chains to long supply chains</strong>.</li>
+    <li><strong>Socio-cultural:</strong> sedentary work and work from home; <strong>homogenisation of diets</strong> ("McDonaldisation", for example the aloo-tikki burger: local identity but processed); <strong>global advertising</strong>; convenience-store culture; the <strong>relative cheapness of unhealthy calories</strong>; fast-food and eating-out culture; <strong>portion-size expansion</strong>; aspirational consumption (a coffee-chain visit as status); rising <strong>opportunity cost of cooking</strong> (time poverty); <strong>celebrity and influencer culture</strong>.</li>
+    <li><strong>Political:</strong> entry of multinationals has made it harder for governments to frame <strong>stringent regulation</strong> (lobbying by large food-processing companies, as with colas); <strong>global food regulations</strong> are shaped by the interests of global food companies (infant-formula and noodle controversies).</li>
+    <li><strong>Technological:</strong> <strong>quick commerce and e-commerce</strong>; latest food-processing technology and equipment (fryers, ovens, air fryers).</li>
+    <li><strong>Balance:</strong> globalisation is not good or bad; it brings choice and also homogenisation. A good answer shows both with examples.</li>
+  </ul>
+</section>
+
+<section id="conseq">
+  <h2>Consequences <span class="timestamp">Part 2</span></h2>
+  <ul>
+    <li><strong>Heads:</strong> health, economic, social, political/governance, international/strategic (strategic = long term; tactical = short term). Child obesity is a specific point; indirect environmental effects (plastic from fast food) are not placed under environment.</li>
+    <li><strong>Health:</strong> <strong>obesity is the mother of non-communicable diseases</strong>: <strong>insulin resistance</strong> and <strong>type 2 diabetes</strong>; <strong>NFHS-6 vs 5 high or very high blood sugar: women 13.5% → ~18%, men 15.6% → ~21%</strong>; <strong>cardiovascular disease</strong> (heart attack), <strong>hypertension</strong>, <strong>metabolic syndrome</strong> and poor metabolism, <strong>stroke</strong>, some <strong>cancers</strong>, <strong>musculoskeletal disorders</strong> (joint loading), <strong>premature mortality</strong> and lost <strong>healthy life years</strong>; chronic diseases need lifelong medicines, monitoring and sometimes surgery. A thin person can also have high cholesterol; test early.</li>
+    <li><strong>Women's reproductive and maternal health:</strong> gestational diabetes, hypertensive disorders, caesarean delivery (also driven by private-sector incentives; in rural areas family pressure can go the other way), neonatal complications, infertility (men also).</li>
+    <li><strong>Child and adolescent:</strong> early onset of disease; childhood obesity raises adult obesity; maternal over-nutrition may pass to the child; screen-time addiction and family food practices.</li>
+    <li><strong>Economic:</strong> high <strong>fiscal burden</strong> and <strong>out-of-pocket expenditure</strong> (medicines, frequent tests) can push households <strong>below the poverty line</strong> (World Bank line about $3 a day; diagram of expenditure rising with time); <strong>poor human-capital formation and poor use of the dividend</strong> via the vicious cycle: obesity → high OOPE and hospital visits → absenteeism and limited skill development (poor concentration, lethargy) → low productivity → limited income → sedentary life, low motivation or self-esteem → more obesity; working years lost. <strong>National cost:</strong> World Obesity Federation put India's obesity impact at about <strong>1% of GDP in 2019</strong>, rising to about <strong>1.57% by 2030</strong> and about <strong>2.47% by 2060</strong> (verify). Presenteeism and absenteeism.</li>
+    <li><strong>Social:</strong> <strong>stigma</strong> and body-shaming (Western body-positivity pushes the other way; brands use plus-size models); <strong>social exclusion</strong> (Hilary Silver, Amartya Sen; Naila Kabeer, Ashwini Deshpande on Indian exclusion); <strong>bullying</strong>; <strong>mental health burden</strong>; a <strong>new form of health inequality</strong>: obesity is an equity issue; cheap calorie-dense food (a fast-food burger can cost less than a local snack) means obesity will move to poorer groups as in the US, while the rich turn health-aware; <strong>gender divide</strong> (women ~30% vs men ~23%, with a double burden).</li>
+    <li><strong>Political/governance:</strong> possible protests and loss of trust in the state; <strong>nutritional governance challenge</strong>: managing double and triple burden (historic focus was under-nutrition, e.g. Anganwadi supplementary nutrition for girls 15–19, but obesity needs a different response; FSSAI is not yet prepared); <strong>fiscal burden</strong> rises (PHCs, Ayushman Arogya Mandirs, tertiary care pressure from NCDs, lifelong primary care; PHCs will need dieticians and nutritionists); <strong>convergence</strong> among Agriculture, Consumer Affairs, Health, WCD, Education, Youth Affairs and Sports, Food Processing; <strong>strong regulatory mechanism</strong>; the dividend window narrows till ~2041, after which India could resemble Italy or Japan with low fertility; limited playgrounds and stadiums (Delhi).</li>
+    <li><strong>International and strategic:</strong> impact on achievement of <strong>SDGs</strong>; lower India's <strong>global competitiveness as a supplier of skilled workforce</strong>; affects <strong>technology sovereignty</strong> (limited productivity and workforce use); weakens its role as <strong>leader of the Global South</strong>.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 440" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">VICIOUS CYCLE OF OBESITY AND THE DIVIDEND</text><rect x="8" y="56" width="216" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="116.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">OBESITY</text><rect x="242" y="56" width="216" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="95.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">HIGH OUT-OF-POCKET COST</text><text x="350.0" y="107.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">frequent hospital visits</text><rect x="476" y="56" width="216" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="584.0" y="88.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">ABSENTEEISM +</text><text x="584.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">LIMITED SKILL</text><text x="584.0" y="113.825" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">(poor concentration)</text><rect x="476" y="170" width="216" height="84" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="584.0" y="209.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">LOW</text><text x="584.0" y="221.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PRODUCTIVITY</text><rect x="242" y="170" width="216" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="215.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">LIMITED INCOME</text><rect x="8" y="170" width="216" height="84" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="116.0" y="209.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">SEDENTARY LIFE,</text><text x="116.0" y="221.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">LOW MOTIVATION</text><rect x="8" y="286" width="684" height="44" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="311.5" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="bold">Result: poor human-capital formation, working years lost, poor use of the dividend</text><rect x="8" y="342" width="684" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="367.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">World Obesity Federation: ~1% of GDP (2019) -&gt; ~1.57% (2030) -&gt; ~2.47% (2060)</text><text x="350" y="414" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">Health: T2 diabetes, CVD, hypertension, stroke, cancers, joints, maternal complications</text></svg><figcaption>Fig. 4 - Consequences: the obesity cycle</figcaption></figure>
+</section>
+
+<section id="steps">
+  <h2>Steps by the Government and FSSAI <span class="timestamp">Part 2</span></h2>
+  <ul>
+    <li><strong>Frame:</strong> write that the government follows a <strong>whole-of-government and whole-of-society</strong> approach; list steps minister-wise (prelims asks which ministry runs which scheme).</li>
+    <li><strong>Ministry of Health and Family Welfare:</strong> <strong>National Programme for Prevention and Control of NCDs (NP-NCD)</strong>: screening, early diagnosis, referral, treatment and awareness on risk factors, delivered through <strong>Ayushman Arogya Mandirs</strong> with large-scale obesity screening.</li>
+    <li><strong>FSSAI (food safety regulator):</strong>
+      <ul>
+        <li><strong>Eat Right India</strong>: changes the food environment and consumer behaviour in public places.</li>
+        <li><strong>Proposed front-of-pack warning label</strong> (a draft before the Supreme Court): a red hexagonal label for foods high in <strong>added sugar, added saturated fat and added salt</strong>; in the first phase shown only if <strong>at least two of three</strong> are high. Criticisms: natural sugar (juice, mango shake) also harms, "sugar is sugar"; loopholes (ghee, Indian sweets may escape); the font may be only one notch larger than the usual back-of-pack font; a star-rating idea was dropped because of poor communication. The affidavit calls warnings western.</li>
+        <li><strong>"Aaj se thoda kam"</strong> campaign: gradually cut salt, sugar and fat; <strong>Stop Obesity / Fight Obesity</strong> campaigns.</li>
+        <li><strong>Safe Food and Balanced Diets for Children in School Regulations 2020:</strong> HFSS food not to be sold in schools or within <strong>50 m</strong> of the school gate (poorly enforced).</li>
+        <li><strong>Labelling and Display Regulations (2020):</strong> nutrition information, trans fat, total and added sugar; action on food adulteration.</li>
+        <li>The Prime Minister's call to cut <strong>edible oil consumption by 10%</strong>.</li>
+      </ul></li>
+    <li><strong>Ministry of Youth Affairs and Sports:</strong> <strong>Fit India Movement</strong> (daily physical activity), <strong>Khelo India</strong> (children and youth).</li>
+    <li><strong>Ministry of AYUSH:</strong> community yoga and preventive wellness; International Day of Yoga.</li>
+    <li><strong>Ministry of Women and Child Development:</strong> <strong>Poshan Abhiyaan / Saksham Anganwadi and Poshan 2.0</strong> now take a <strong>life-cycle</strong> and <strong>double-burden</strong> approach.</li>
+    <li><strong>Current affairs:</strong> <strong>Mission Sehat</strong> (May 2026) by ICAR and ICMR, "Science Excellence for Health and Agri-transformation": convergence of agriculture, health and nutrition, nutrition-sensitive agriculture, diversified diets (millets, pulses), healthier food systems. <strong>Let's Fix Our Food</strong> led by ICMR's <strong>National Institute of Nutrition</strong> (Hyderabad): multi-stakeholder approach for a healthier food environment for adolescents via evidence-based policy, nutrition literacy and campaigning for a regulatory framework. <strong>Crop Diversification Programme</strong> (Agriculture) for pulses and millets.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 460" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="100" y="6" width="500" height="30" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="25.2" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="bold">STEPS: WHOLE OF GOVERNMENT AND SOCIETY</text><rect x="8" y="48" width="220" height="98" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="88.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">HEALTH</text><text x="118.0" y="100.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">NP-NCD, screening at</text><text x="118.0" y="112.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Ayushman Arogya Mandirs</text><rect x="240" y="48" width="220" height="98" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="88.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">FSSAI</text><text x="350.0" y="100.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">Eat Right India, FOPL draft,</text><text x="350.0" y="112.15" text-anchor="middle" font-size="9" fill="#6b2a2a" font-weight="bold">school regs 2020 (50 m)</text><rect x="472" y="48" width="220" height="98" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="582.0" y="94.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">YOUTH + SPORTS</text><text x="582.0" y="106.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Fit India, Khelo India</text><rect x="8" y="156" width="220" height="98" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="118.0" y="196.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">AYUSH</text><text x="118.0" y="208.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">community yoga,</text><text x="118.0" y="220.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">preventive wellness</text><rect x="240" y="156" width="220" height="98" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="196.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">WCD</text><text x="350.0" y="208.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">Poshan 2.0: life-cycle,</text><text x="350.0" y="220.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">double burden</text><rect x="472" y="156" width="220" height="98" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="582.0" y="196.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">ICAR + ICMR</text><text x="582.0" y="208.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Mission Sehat (May 2026)</text><text x="582.0" y="220.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Let&#x27;s Fix Our Food (NIN)</text><rect x="8" y="270" width="684" height="56" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="295.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">FOPL: red hexagon if &gt;= 2 of 3 (added sugar, added saturated fat, added salt) high</text><text x="350.0" y="307.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">&quot;Aaj se thoda kam&quot;; Stop/Fight Obesity; PM: cut edible oil 10%</text><rect x="8" y="338" width="684" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="363.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">SAUDI MODEL (Vision 2030): calorie labels, 50% tax on sugary drinks,</text><text x="350.0" y="375.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">100% on energy drinks, sodium limits; WHO: ~133 countries use health taxes</text><text x="350" y="426" text-anchor="middle" font-size="10.5" fill="#ffffff" font-weight="bold" font-style="normal">Way forward: health tax, obesity law, FOPL, nutrition literacy, PHC dieticians, apps/AI</text></svg><figcaption>Fig. 5 - Steps and international model</figcaption></figure>
+</section>
+
+<section id="way">
+  <h2>Way forward and the Saudi model <span class="timestamp">Part 2</span></h2>
+  <ul>
+    <li><strong>Rule:</strong> the way forward extends the steps already taken; economic causes cannot be "fixed" by making people poorer, so focus on awareness, advocacy, regulation and popularising right food practices; include <strong>international best practices</strong> in brackets.</li>
+    <li><strong>1.</strong> Promote <strong>whole of government and whole of society</strong>; strengthen integrated <strong>intersectoral governance</strong> (networked, decentralised, with civil society and NGOs; include street vendors under the Street Vendors Act).</li>
+    <li><strong>2.</strong> <strong>Nutrition education and literacy</strong> in the school curriculum; <strong>medical education</strong> on nutrition science; promote food diversity, local ingredients, <strong>label reading</strong>, "vocal for local", shorter food chains (locally available food is less processed).</li>
+    <li><strong>3.</strong> Capacity building of <strong>primary health centres</strong> for nutritional counselling (dieticians).</li>
+    <li><strong>4.</strong> <strong>Technology:</strong> apps and AI to promote local and diverse food choices with crops, meal planning and <strong>nutrition reminders in regional languages</strong> to build habits.</li>
+    <li><strong>5.</strong> <strong>Legal:</strong> <strong>health tax</strong>; a <strong>stringent law to regulate obesity</strong>; <strong>front-of-pack marketing/labelling</strong>. Analogy: tobacco warnings covering ~70–85% of the pack make people see the harm; alcohol ads use two small lines; big companies fight such rules.</li>
+    <li><strong>6.</strong> <strong>Agri-food reforms:</strong> crop diversification (pulses and millets), behaviour campaigns that stop treating food as status, media and influencers for advocacy.</li>
+    <li><strong>Saudi Arabia model (Vision 2030):</strong> NCD prevention is embedded in the national policy framework; <strong>calorie labelling in restaurants</strong>; <strong>50% excise tax on sugar-sweetened beverages</strong> (a ₹40 can becomes ~₹70); <strong>100% tax on energy drinks</strong> (Red Bull is Austrian and markets through adventure sports); <strong>sodium limits</strong> in processed food. <strong>WHO:</strong> since 2017 at least ~133 countries have introduced or increased health taxes (heard "80 / 133"; verify). Also mentioned earlier: Chile, China, US and Saudi Arabia as countries with food safety/health warnings.</li>
+    <li><strong>Interlinkage:</strong> the answer for malnutrition as a whole is Class 26 plus this class; obesity is the "other half".</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">As discussed, the NFHS treats a person as overweight or obese when BMI is:</div>
+    <div class="options"><div class="option">A. Below 18.5</div><div class="option correct">B. 25 kg/m² or more (one combined category)</div><div class="option">C. 30 kg/m² or more only</div><div class="option">D. 35 kg/m² or more</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> WHO classes ≥25 as overweight and ≥30 as obese; NFHS uses one category for ≥25.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Which statement about NFHS-6 vs NFHS-5 (15–49 years) from the class is correct?</div>
+    <div class="options"><div class="option">A. Women's overweight/obesity fell from 30% to 24%</div><div class="option correct">B. Women's overweight/obesity rose from ~24% to ~30.7%, and underweight also rose among men</div><div class="option">C. Urban women's obesity is lower than rural men's</div><div class="option">D. Only obesity rose; underweight fell</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> About 51% of women are under- or over-nourished; urban women ~43% obese.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">FSSAI's proposed front-of-pack warning label, as described, is a:</div>
+    <div class="options"><div class="option">A. Green circle for fortified food</div><div class="option correct">B. Red hexagonal warning for foods high in added sugar, saturated fat and salt, shown if at least two of three are high (first phase)</div><div class="option">C. Five-star rating on every product</div><div class="option">D. Black octagon for all processed food</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> A star-rating idea was dropped; the proposal is a draft before the Supreme Court.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Which pairing is correct?</div>
+    <div class="options"><div class="option">A. Fit India — Ministry of AYUSH</div><div class="option correct">B. Khelo India — Ministry of Youth Affairs and Sports</div><div class="option">C. NP-NCD — Ministry of Education</div><div class="option">D. Eat Right India — Ministry of Agriculture</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Fit India and Khelo India sit with Youth Affairs and Sports; AYUSH promotes community yoga; NP-NCD and FSSAI belong to Health.</div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Which measure was cited from Saudi Arabia's Vision 2030 approach to obesity?</div>
+    <div class="options"><div class="option">A. Ban on all fast food</div><div class="option correct">B. 50% excise tax on sugar-sweetened beverages and 100% tax on energy drinks, plus calorie labelling in restaurants</div><div class="option">C. Free gym membership for all citizens</div><div class="option">D. Mandatory yoga in schools</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Sodium limits in processed food were also mentioned.</div></div>
+  <div class="mcq-card"><div class="q-num">Q6</div><div class="q-text">Mission Sehat (May 2026) is a joint effort of:</div>
+    <div class="options"><div class="option">A. FSSAI and the Ministry of Food Processing</div><div class="option correct">B. ICAR and ICMR (agriculture, health and nutrition convergence)</div><div class="option">C. NITI Aayog and the Ministry of Sports</div><div class="option">D. AYUSH and the Ministry of Education</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> "Let's Fix Our Food" is separate and led by ICMR-NIN, Hyderabad.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>Overnutrition</dt><dd>Energy intake above expenditure; leads to overweight, obesity and metabolic disorders.</dd></div>
+    <div class="glossary-term"><dt>BMI</dt><dd>Weight (kg) divided by height (m) squared.</dd></div>
+    <div class="glossary-term"><dt>UPF</dt><dd>Ultra-processed food with additives and preservatives.</dd></div>
+    <div class="glossary-term"><dt>HFSS</dt><dd>High in fat, salt and sugar.</dd></div>
+    <div class="glossary-term"><dt>Nutrition transition</dt><dd>Shift in diet and disease from under-nutrition to over-nutrition and NCDs.</dd></div>
+    <div class="glossary-term"><dt>Presenteeism / absenteeism</dt><dd>Being present but unable to concentrate / not attending.</dd></div>
+    <div class="glossary-term"><dt>FOPL</dt><dd>Front-of-pack labelling.</dd></div>
+    <div class="glossary-term"><dt>NP-NCD</dt><dd>National Programme for Prevention and Control of NCDs.</dd></div>
+    <div class="glossary-term"><dt>Servicification</dt><dd>Rising share of services in the economy and employment.</dd></div>
+    <div class="glossary-term"><dt>Health tax</dt><dd>Levy on unhealthy products (sugar drinks, tobacco).</dd></div>
+    <div class="glossary-term"><dt>Time use survey</dt><dd>Official survey (2024, 2025) of how people spend the day; shows women's unpaid work.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice from the class</h2>
+  <ul>
+    <li>Never write a malnutrition answer without obesity and the NFHS-6 vs 5 figures.</li>
+    <li>Draw a structure first (supply/demand or economic/social/governance) and let points follow.</li>
+    <li>Link every social-justice topic to the <strong>demographic dividend</strong>.</li>
+    <li>Read one newspaper for 30–60 minutes daily; the health pages (Indian Express Monday and Saturday), AIR spotlight and public-speak shows are suggested sources.</li>
+    <li>Use the next two to three months for deep revision; keep a healthy routine (a gentle remark in class).</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><h4>Lecturer statements / garbled captions not independently checked</h4>
+    <ul>
+      <li>UNICEF counts (~188 million obese vs ~184 million underweight), the 2025 turning point; World Obesity Atlas ranks (China, India, US) and release date (4 March).</li>
+      <li>NFHS-6 numbers: women 24% → 30.7%, men 22.9% → ~27%, urban women ~43%, urban men ~36%, rural men ~23%, underweight values, high blood sugar (13.5% → ~18%; 15.6% → ~21%); FLFPR 41% vs China 60%.</li>
+      <li>World Obesity Federation GDP cost (1% in 2019, 1.57% in 2030, 2.47% in 2060); UPF sales growth (~150%, 2009–23); agriculture-and-allied growth (4.4%).</li>
+      <li>FSSAI draft label details and the SC affidavit; the August 2026 Supreme Court direction; 2020 school regulations; "Aaj se thoda kam"; PM's 10% oil appeal.</li>
+      <li>Mission Sehat and Let's Fix Our Food details; WHO ~133 health-tax countries (heard "80/133"); Saudi measures and tax rates; NEET youth count (7–8 crore).</li>
+      <li>Remarks about specific brands, companies or foods and the personal diet advice in class are the lecturer's views.</li>
+    </ul>
+  </div>
+</section>
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-08-29_class26-malnutrition/notes.html">Class 26</a>. Static: <a href="../static/obesity-static.html">Obesity</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
