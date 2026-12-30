@@ -1,4 +1,5 @@
 /** Spark plan (no Blaze): set `false` — text & quiz only; no Storage uploads. */
+/** Soft sync: Firestore blocks (+ Text / + Quiz below). Hard page edits: Export my edits in the inline toolbar. */
 const STORAGE_ENABLED = false;
 const FB = "https://www.gstatic.com/firebasejs/11.2.0";
 

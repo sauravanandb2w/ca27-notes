@@ -231,13 +231,13 @@
   <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
   <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
   <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
-  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
-  <button class="save-btn" id="btn-save">Save</button>
+  <span class="status" id="status-text">Page edits stay in this browser — Export my edits saves a git-friendly overlay file</span>
+  <button class="save-btn" id="btn-save" title="Hard save: download overlay HTML for git (not notes.html). Cloud +Text/+Quiz syncs separately.">Export my edits</button>
 </div>
 
 <div id="fallback-help">
   <strong>Your browser can't save directly</strong>
-  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to download via Export my edits, or Save Page As with a new name (my-notes-*.html).</p>
   <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
 </div>
 
@@ -473,7 +473,7 @@
 
 <!--ANCH-SEC--><section id="note-index" class="my-notes-index">
   <h2>My notes</h2>
-  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use <strong>Export my edits</strong> (toolbar) to save an overlay HTML file for git.</p>
   <div id="note-index-list"></div>
 </section><!--/ANCH-SEC-->
 <footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-08-01_class17-ipr-part4/notes.html">Class 17</a>. Static: <a href="../static/earthquakes-static.html">Earthquakes</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
@@ -508,7 +508,7 @@
   btnNote.addEventListener('click', function() { setMode('note'); });
 
   function markDirty() {
-    statusText.textContent = 'Unsaved changes';
+    statusText.textContent = 'Unsaved page edits (use Export my edits for git)';
     statusText.style.color = '#993c1d';
   }
 
@@ -596,61 +596,102 @@
     fallbackHelp.style.display = 'none';
   });
 
+  // Hard export (this script): local HTML file for git. Soft sync: Firestore + Text/Quiz in user-overlay.js.
   var fileHandle = null;
   var fsaSupported = 'showSaveFilePicker' in window;
-  var THIS_FILENAME = 'notes.html';
+  var MASTER_PAGE_NAMES = { 'notes.html': 1, 'index.html': 1, 'one-pager.html': 1 };
 
-  function buildFullHtml() {
+  function exportBasename() {
+    var slug = (document.body.getAttribute('data-class-slug') || '').replace(/\//g, '__');
+    if (slug) return 'my-notes-' + slug + '.html';
+    var parts = location.pathname.split('/').filter(Boolean);
+    var folder = parts.length >= 2 ? parts[parts.length - 2] : '';
+    if (folder && !/\.html$/i.test(folder)) return 'my-notes-' + folder + '.html';
+    var page = parts.length ? parts[parts.length - 1].replace(/\.html$/i, '') : 'overlay';
+    return 'my-notes-' + page + '.html';
+  }
+
+  function isMasterHtmlFilename(name) {
+    if (!name) return false;
+    var base = String(name).split(/[/\\]/).pop().toLowerCase();
+    return !!MASTER_PAGE_NAMES[base];
+  }
+
+  function buildExportHtml() {
     var doc = document.documentElement.cloneNode(true);
     var liveContentRoot = doc.querySelector('#content-root');
     if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
     return '<!DOCTYPE html>\n' + doc.outerHTML;
   }
 
+  function downloadExport() {
+    var name = exportBasename();
+    var blob = new Blob([buildExportHtml()], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return name;
+  }
+
   async function writeToFile() {
     var writable = await fileHandle.createWritable();
-    await writable.write(buildFullHtml());
+    await writable.write(buildExportHtml());
     await writable.close();
   }
 
   btnSave.addEventListener('click', async function() {
-    statusText.textContent = 'Saving…';
+    var suggested = exportBasename();
+    statusText.textContent = 'Exporting…';
     statusText.style.color = '#57606a';
     if (!fsaSupported) {
-      fallbackHelp.style.display = 'block';
-      statusText.textContent = 'Direct save not supported in this browser';
-      statusText.style.color = '#993c1d';
+      var dl = downloadExport();
+      statusText.textContent = 'Downloaded ' + dl + ' (commit this file; do not overwrite notes.html)';
+      statusText.style.color = '#3b6d11';
       return;
     }
     try {
       if (!fileHandle) {
         fileHandle = await window.showSaveFilePicker({
-          suggestedName: THIS_FILENAME,
-          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+          suggestedName: suggested,
+          types: [{ description: 'Personal notes overlay (HTML)', accept: { 'text/html': ['.html'] } }]
         });
+        if (isMasterHtmlFilename(fileHandle.name)) {
+          alert('Choose a separate overlay file (suggested: ' + suggested + '), not the master notes.html / index.html.');
+          fileHandle = null;
+          statusText.textContent = 'Pick ' + suggested + ' in the lecture folder — not notes.html';
+          statusText.style.color = '#993c1d';
+          return;
+        }
       }
       var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
       if (perm !== 'granted') {
         perm = await fileHandle.requestPermission({ mode: 'readwrite' });
       }
       if (perm !== 'granted') {
-        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.textContent = 'File permission denied — click Export my edits to retry';
         statusText.style.color = '#993c1d';
         fileHandle = null;
         return;
       }
       await writeToFile();
-      statusText.textContent = 'Saved to file just now';
+      statusText.textContent = 'Exported to ' + (fileHandle.name || suggested);
       statusText.style.color = '#3b6d11';
     } catch (err) {
-      console.error('SAVE_ERROR', err.name, err.message, err);
+      console.error('EXPORT_ERROR', err.name, err.message, err);
       if (err.name === 'AbortError') {
-        statusText.textContent = 'Save cancelled';
+        statusText.textContent = 'Export cancelled';
         statusText.style.color = '#57606a';
       } else {
-        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.textContent = 'Export failed: ' + err.name + ' — try again or use download';
         statusText.style.color = '#993c1d';
         fileHandle = null;
+        try { downloadExport(); } catch (e2) {}
       }
     }
   });
