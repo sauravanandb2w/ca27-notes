@@ -33,15 +33,20 @@ def inject_user_overlay(
     """Inject overlay assets/section. static_href is path from notes.html to CA-Satvik-Bhan/static."""
     slug = class_slug if class_slug is not None else folder
     static = static_href.rstrip("/")
-    if 'data-class-slug="' in html:
+    if re.search(r"<body\b[^>]*\sdata-class-slug=", html):
         html = re.sub(
-            r'data-class-slug="[^"]*"',
-            'data-class-slug="%s"' % slug,
+            r"(<body\b[^>]*\s)data-class-slug=\"[^\"]*\"",
+            r'\1data-class-slug="%s"' % slug,
             html,
             count=1,
         )
-    else:
-        html = html.replace("<body>", '<body data-class-slug="%s">' % slug, 1)
+    elif re.search(r"<body\b", html):
+        html = re.sub(
+            r"<body(\b[^>]*)>",
+            r'<body\1 data-class-slug="%s">' % slug,
+            html,
+            count=1,
+        )
     css_href = "%s/user-overlay.css" % static
     if "user-overlay.css" not in html:
         html = html.replace("</head>", '  <link rel="stylesheet" href="%s">\n</head>' % css_href, 1)
