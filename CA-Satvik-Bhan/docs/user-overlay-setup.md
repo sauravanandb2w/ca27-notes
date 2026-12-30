@@ -70,7 +70,9 @@ service firebase.storage {
 
 ## 5. Data layout
 
-- **Firestore:** document `users/{uid}/classes/{classSlug}` with field `blocks` (array).
+- **Firestore:** document `users/{uid}/classes/{classSlug}` with fields:
+  - `blocks` (array) — text/quiz/media blocks in **My additions**
+  - `pageAnnotations` (object, optional) — highlights, underlines, toolbar notes, anchored notes, spacing checkboxes (see below)
 - **Storage** *(optional):* `users/{uid}/classes/{classSlug}/{uuid}.{ext}` for uploads.
 
 **Class slug** (`data-class-slug` on `<body>`) must be a single Firestore document id (no `/`):
@@ -93,6 +95,22 @@ Optional future Satvik slugs: `satvik__<folder>`. Do not rename existing Satvik 
 
 Block `type` values: `text`, `image`, `audio`, `pdf`, `quiz` (`question`, `options[]`, `correctIndex`), `comic` (`imageUrl`, `caption`).
 
+**`pageAnnotations` (v1)** — block-relative overlays; repo `notes.html` body is never overwritten:
+
+```json
+{
+  "version": 1,
+  "updatedAt": 1735570000000,
+  "highlights": [{ "bi": 12, "s": 4, "e": 28, "t": "selected phrase" }],
+  "underlines": [],
+  "boxNotes": [{ "id": "3", "afterBi": 12, "body": "your margin note" }],
+  "anchored": [{ "id": "nabc", "b": 12, "s": 4, "e": 28, "t": "phrase", "n": "anchor note text" }],
+  "spacingChecks": [{ "id": "spacing-0", "checked": true }]
+}
+```
+
+Loaded from `static/page-annotation-utils.js`, `page-annotations-toolbar.js`, `anchored-notes.js` (injected by `pipe.py` / `scripts/patch_central_page_annotations.py`). Signed-in edits debounce to Firestore (~800ms); unsigned uses `localStorage` key `ca27-pageAnnotations:{classSlug}`.
+
 ## 6. Local / GitHub Pages
 
 - Serve the repo over **HTTPS or `http://localhost`** (`python3 -m http.server` from repo root is enough). Opening `notes.html` as **file://** cannot load ES-module cloud scripts; `user-overlay-boot.js` shows a short warning plus greyed **+ Text / + Quiz** buttons until you use GitHub Pages or a local server.
@@ -101,7 +119,9 @@ Block `type` values: `text`, `image`, `audio`, `pdf`, `quiz` (`question`, `optio
 - Satvik: regenerate with `CA-Satvik-Bhan/tools/pipe.py` `build_notes()` so each page includes overlay CSS/JS and `#user-additions`.
 - Dipin: run `python3 scripts/inject_dipin_overlay.py` after adding or regenerating `CA-Mains-2027` notes (or ensure `<!--ANCH-SEC-->` plus overlay injection manually).
 
-Anchored inline notes (`<!--ANCH-JS-->`) keep using `localStorage` / optional `my-notes.json`; cloud blocks are independent but the note index shows a link to **My additions** when you have cloud blocks.
+**Page toolbar** (highlight / underline / note / clear): when signed in, status shows **Annotations synced** after Firestore write. **Export my edits** remains optional for a baked HTML file in git. Unsigned: annotations stay in this browser only.
+
+**Backfill** central scripts on older HTML: `python3 scripts/patch_central_page_annotations.py`.
 
 ## 7. Costs
 

@@ -53,6 +53,14 @@ def inject_user_overlay(
         html = html.replace("</head>", '  <link rel="stylesheet" href="%s">\n</head>' % css_href, 1)
     if 'id="user-additions"' not in html:
         html = html.replace("<!--ANCH-SEC-->", USER_OVERLAY_SEC + "<!--ANCH-SEC-->", 1)
+    annot = (
+        '  <script src="%s/page-annotation-utils.js" defer></script>\n'
+        '  <script src="%s/page-annotations-toolbar.js" defer></script>\n'
+        '  <script src="%s/anchored-notes.js" defer></script>\n'
+        % (static, static, static)
+    )
+    if "page-annotation-utils.js" not in html:
+        html = html.replace("</body>", annot + "</body>", 1)
     boot_href = "%s/user-overlay-boot.js" % static
     js_href = "%s/user-overlay.js" % static
     overlay_scripts = (
@@ -68,6 +76,19 @@ def inject_user_overlay(
             1,
         )
     return html
+
+
+def notes_html_script_tail(static_href: str = "../static") -> str:
+    static = static_href.rstrip("/")
+    return (
+        '\n  <script src="%s/page-annotation-utils.js" defer></script>\n'
+        '  <script src="%s/page-annotations-toolbar.js" defer></script>\n'
+        '  <script src="%s/anchored-notes.js" defer></script>\n'
+        '  <script src="%s/user-overlay-boot.js" defer></script>\n'
+        '  <script type="module" src="%s/user-overlay.js"></script>\n'
+        "</body>\n</html>\n"
+        % (static, static, static, static, static)
+    )
 
 
 def _expand_deep(body: str) -> str:
@@ -101,14 +122,28 @@ def build_notes(n, folder, prev, short, bodyfile, F, static_rel, static_name):
         flags=re.S,
     )
     sec = t[t.index("<!--ANCH-SEC-->") : t.index("<!--/ANCH-SEC-->") + len("<!--/ANCH-SEC-->")]
-    tail = t[t.index("\n<script>\n(function() {\n  var mode") :]
+    if "\n<script>\n(function() {\n  var mode" in t:
+        tail = notes_html_script_tail("../static")
+    else:
+        tail = t[t.index("page-annotation-utils.js") :]
+        if "</html>" not in tail:
+            tail = notes_html_script_tail("../static")
     pn = re.search(r"class(\d+)", prev).group(1)
     footer = (
         '\n<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../%s/notes.html">Class %s</a>. Static: <a href="%s">%s</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a> · <a href="%s" target="_blank" rel="noopener">Mains PYQ</a></footer>\n'
         % (prev, pn, static_rel, static_name, PYQ_APP)
     )
     out_path = BASE / folder / "notes.html"
-    html = head + '<div class="wrap content-target" id="content-root">\n' + body + "\n" + sec + footer + "\n</div>\n" + tail
+    html = (
+        head
+        + '<div class="wrap content-target" id="content-root">\n'
+        + body
+        + "\n"
+        + sec
+        + footer
+        + "\n</div>\n"
+        + tail
+    )
     html = inject_user_overlay(html, folder)
     out_path.write_text(html, encoding="utf-8")
     t = out_path.read_text(encoding="utf-8")
@@ -119,12 +154,16 @@ def build_notes(n, folder, prev, short, bodyfile, F, static_rel, static_name):
     }
     ids = set(re.findall(r'id="([^"]+)"', t))
     chk["missing"] = [a for a in re.findall(r'href="#([^"]+)"', t) if a not in ids]
-    for i, s in enumerate(re.findall(r"<script>(.*?)</script>", t, re.S)):
-        js_path = OUT / ("script_check_%d.js" % i)
-        js_path.write_text(s, encoding="utf-8")
-        r = subprocess.run(["node", "--check", _p(js_path)], capture_output=True, text=True)
-        if r.stderr:
-            chk["js%d" % i] = r.stderr[:200]
+    for name in (
+        "page-annotation-utils.js",
+        "page-annotations-toolbar.js",
+        "anchored-notes.js",
+    ):
+        js_path = BASE / "static" / name
+        if js_path.is_file():
+            r = subprocess.run(["node", "--check", _p(js_path)], capture_output=True, text=True)
+            if r.stderr:
+                chk["js_" + name] = r.stderr[:200]
     print(chk)
 
 

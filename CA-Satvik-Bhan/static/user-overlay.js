@@ -1,5 +1,5 @@
 /** Spark plan (no Blaze): set `false` — text & quiz only; no Storage uploads. */
-/** Soft sync: Firestore blocks (+ Text / + Quiz below). Hard page edits: Export my edits in the inline toolbar. */
+/** Soft sync: Firestore blocks + pageAnnotations. Optional hard export: toolbar “Export my edits”. */
 const STORAGE_ENABLED = false;
 const FB = "https://www.gstatic.com/firebasejs/11.2.0";
 
@@ -16,6 +16,8 @@ let storageMod = null;
 let app, auth, db, storage, uid = null;
 let blocks = [];
 let saving = false;
+let annotSaving = false;
+let annotTimer = null;
 let ui = null;
 
 const classSlug = (document.body.getAttribute("data-class-slug") || "").replace(/\//g, "__");
@@ -43,12 +45,75 @@ function docRef() {
   return fb.doc(db, "users", uid, "classes", classSlug);
 }
 
+function pickPageAnnotations(local, cloud) {
+  if (!cloud) return local;
+  if (!local) return cloud;
+  const lt = local.updatedAt || 0;
+  const ct = cloud.updatedAt || 0;
+  return ct >= lt ? cloud : local;
+}
+
+function applyPageAnnotationsFromCloud(pa) {
+  const U = window.CA27PageAnnotations;
+  if (!U || !pa) return;
+  window.__ca27AnnotApplying = true;
+  try {
+    U.applyPageAnnotations(pa, { merge: false });
+    if (window.__ca27AnchoredBuildIndex) window.__ca27AnchoredBuildIndex();
+  } finally {
+    window.__ca27AnnotApplying = false;
+  }
+}
+
+async function persistPageAnnotations() {
+  const U = window.CA27PageAnnotations;
+  if (!U) return;
+  U.persistLocal();
+  if (!uid || !classSlug || annotSaving || !fb) return;
+  const pa = U.collectPageAnnotations();
+  pa.updatedAt = Date.now();
+  annotSaving = true;
+  try {
+    await fb.setDoc(
+      docRef(),
+      { pageAnnotations: pa, updatedAt: fb.serverTimestamp() },
+      { merge: true }
+    );
+    if (window.__ca27ToolbarMarkSynced) window.__ca27ToolbarMarkSynced("Annotations synced");
+    setStatus("Synced", "#0f766e");
+  } catch (err) {
+    console.error(err);
+    setStatus("Annotation sync failed", "#993c1d");
+  } finally {
+    annotSaving = false;
+  }
+}
+
+function schedulePageAnnotationsPersist() {
+  clearTimeout(annotTimer);
+  annotTimer = setTimeout(() => {
+    persistPageAnnotations();
+  }, 800);
+}
+
 async function loadBlocks() {
   if (!uid || !classSlug || !fb) return;
   const snap = await fb.getDoc(docRef());
-  blocks =
-    snap.exists() && Array.isArray(snap.data().blocks) ? snap.data().blocks : [];
+  const data = snap.exists() ? snap.data() : {};
+  blocks = Array.isArray(data.blocks) ? data.blocks : [];
   renderBlocks();
+  const U = window.CA27PageAnnotations;
+  if (U) {
+    const local = U.loadLocal();
+    const cloud = data.pageAnnotations || null;
+    const merged = pickPageAnnotations(local, cloud);
+    if (merged) {
+      applyPageAnnotationsFromCloud(merged);
+      if (local && merged === local && cloud && (local.updatedAt || 0) > (cloud.updatedAt || 0)) {
+        await persistPageAnnotations();
+      }
+    }
+  }
 }
 
 async function persistBlocks() {
@@ -513,6 +578,7 @@ function buildToolbar(storageOn) {
 function setSignedIn(user, toolbarUi) {
   const enabled = !!user;
   uid = user ? user.uid : null;
+  window.__ca27AnnotCloudEnabled = enabled;
   toolbarUi.signIn.textContent = user ? "Sign out" : "Sign in";
   toolbarUi.myBtn.disabled = !enabled;
   toolbarUi.bar.querySelectorAll(".uo-add").forEach((b) => {
@@ -522,13 +588,18 @@ function setSignedIn(user, toolbarUi) {
   if (uel) uel.textContent = user ? user.email || user.displayName || user.uid : "";
   if (hintEl) {
     hintEl.textContent = user
-      ? "Your blocks sync to Firebase (separate project)."
-      : "Sign in with Google to sync notes across devices (requires HTTPS or localhost).";
+      ? "Your blocks and page annotations sync to Firebase when you edit."
+      : "Sign in with Google to sync highlights and notes across devices (HTTPS or localhost).";
   }
   if (user) loadBlocks();
   else {
     blocks = [];
     renderBlocks();
+    if (window.__ca27RunLocalAnnotBoot) window.__ca27RunLocalAnnotBoot();
+    else if (window.CA27PageAnnotations) {
+      const local = window.CA27PageAnnotations.loadLocal();
+      if (local) applyPageAnnotationsFromCloud(local);
+    }
   }
 }
 
@@ -541,6 +612,10 @@ function showOfflineHint() {
 }
 
 async function boot() {
+  window.addEventListener("ca27-page-annotations-change", () => {
+    schedulePageAnnotationsPersist();
+  });
+
   ui = buildToolbar(false);
 
   try {
@@ -558,6 +633,7 @@ async function boot() {
 
   if (!configured || !firebaseConfig) {
     showOfflineHint();
+    if (window.__ca27RunLocalAnnotBoot) window.__ca27RunLocalAnnotBoot();
     return;
   }
 
