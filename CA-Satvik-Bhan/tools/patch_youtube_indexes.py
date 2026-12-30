@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject YouTube watch links into Satvik indexes; regenerate lecture-index.html."""
+"""Strip watch pills from card indexes; regenerate lecture-index.html with YT links."""
 from __future__ import annotations
 
 import re
@@ -12,18 +12,11 @@ SATVIK = ROOT / "CA-Satvik-Bhan"
 
 sys.path.insert(0, str(TOOLS))
 from lecture_youtube import (  # noqa: E402
-    CLASS_LECTURES,
     LECTURE_INDEX_ROWS,
     fmt_index_yt_links,
-    fmt_watch_pills,
     load_map,
     save_map,
 )
-
-
-def watch_html_for_class(class_no: int, m: dict[int, str], css: str) -> str:
-    lecs = CLASS_LECTURES.get(class_no, [])
-    return fmt_watch_pills(lecs, m, css=css)
 
 
 def strip_existing_watch(html: str) -> str:
@@ -40,81 +33,21 @@ def strip_existing_watch(html: str) -> str:
     return html
 
 
-def patch_series_index(m: dict[int, str]) -> None:
+def strip_series_index_watch() -> None:
+    """Series index cards omit watch pills; use lecture-index.html for YouTube links."""
     p = SATVIK / "index.html"
     html = strip_existing_watch(p.read_text(encoding="utf-8"))
-    if ".watch-yt" not in html:
-        html = html.replace(
-            ".pill { font-family:Arial,sans-serif;",
-            ".pill.watch-yt { background:#fff7e6; border:1px solid #c28a1a; color:#6b4f15; }\n  .pill { font-family:Arial,sans-serif;",
-            1,
-        )
-
-    def repl(card: re.Match) -> str:
-        block = card.group(0)
-        mo = re.search(r'<span class="no">(\d+)</span>', block)
-        if not mo:
-            return block
-        n = int(mo.group(1))
-        watch = watch_html_for_class(n, m, "pill watch-yt")
-        if not watch:
-            return block
-        return re.sub(
-            r'(<a class="pill" href="[^"]+/one-pager\.html">1-pager</a>)',
-            r"\1 " + watch,
-            block,
-            count=1,
-        )
-
-    html = re.sub(
-        r'<div class="card"><span class="no">\d+</span>.*?</div></div>',
-        repl,
-        html,
-        flags=re.S,
-    )
+    html = re.sub(r"\n  \.pill\.watch-yt[^\n]*\n", "\n", html)
     p.write_text(html, encoding="utf-8")
 
 
-def patch_master_index(m: dict[int, str]) -> None:
+def strip_master_index_watch() -> None:
+    """Master index cards omit YouTube watch pills (lecture-index.html keeps YT links)."""
     p = ROOT / "index.html"
     html = strip_existing_watch(p.read_text(encoding="utf-8"))
-    if ".watch-yt" not in html:
-        html = html.replace(
-            ".onepager-link:hover { background: #2f2f6b; color: #fff; }",
-            ".onepager-link:hover { background: #2f2f6b; color: #fff; }\n  .onepager-link.watch-yt { background: #fff7e6; border-color: #c28a1a; color: #6b4f15; }\n  .onepager-link.watch-yt:hover { background: #c28a1a; color: #fff; }",
-            1,
-        )
-
-    track_start = html.find('data-track="satvik"')
-    track_end = html.find('data-track="2027"', track_start)
-    if track_end < 0:
-        track_end = html.find("</details>", track_start)
-    head, satvik, tail = html[:track_start], html[track_start:track_end], html[track_end:]
-
-    def repl_card(card: re.Match) -> str:
-        block = card.group(0)
-        mo = re.search(r'<span class="class-no"[^>]*>(\d+)</span>', block)
-        if not mo:
-            return block
-        n = int(mo.group(1))
-        watch = watch_html_for_class(n, m, "onepager-link watch-yt")
-        if not watch:
-            return block
-        # after first 1-pager link
-        return re.sub(
-            r'(<a href="CA-Satvik-Bhan/[^"]+/one-pager\.html" class="onepager-link">1-pager</a>)',
-            r"\1 " + watch,
-            block,
-            count=1,
-        )
-
-    satvik = re.sub(
-        r'<div class="lecture-card" data-subject="ca">.*?</span>\s*</div>',
-        repl_card,
-        satvik,
-        flags=re.S,
-    )
-    p.write_text(head + satvik + tail, encoding="utf-8")
+    html = re.sub(r"\n  \.onepager-link\.watch-yt[^\n]*\n", "\n", html)
+    html = re.sub(r"\n  \.onepager-link\.watch-yt:hover[^\n]*\n", "\n", html)
+    p.write_text(html, encoding="utf-8")
 
 
 def write_lecture_index(m: dict[int, str]) -> None:
@@ -164,8 +97,8 @@ def coverage_report(m: dict[int, str]) -> tuple[int, list[int]]:
 def main() -> None:
     m = load_map()
     save_map(m)
-    patch_series_index(m)
-    patch_master_index(m)
+    strip_series_index_watch()
+    strip_master_index_watch()
     write_lecture_index(m)
     n, missing = coverage_report(m)
     print(f"YouTube IDs: {n}/86")
