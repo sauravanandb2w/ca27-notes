@@ -13,13 +13,15 @@ import {
   setDoc,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore.js";
-import {
-  getStorage,
-  ref,
-  uploadBytes,
-  getDownloadURL,
-  deleteObject,
-} from "https://www.gstatic.com/firebasejs/11.2.0/firebase-storage.js";
+
+/** Spark plan (no Blaze): set `false` — text & quiz only; no Storage uploads. */
+const STORAGE_ENABLED = false;
+
+function isStorageEnabled(cfg) {
+  if (!STORAGE_ENABLED) return false;
+  const bucket = cfg && cfg.storageBucket;
+  return !!(bucket && bucket !== "YOUR_PROJECT.appspot.com");
+}
 
 let firebaseConfig;
 let isFirebaseConfigured;
@@ -37,7 +39,7 @@ const classSlug = (document.body.getAttribute("data-class-slug") || "").replace(
 const listEl = document.getElementById("user-additions-list");
 const hintEl = document.querySelector("#user-additions .uo-hint");
 
-let app, auth, db, storage, uid = null;
+let app, auth, db, storage, storageMod = null, uid = null;
 let blocks = [];
 let saving = false;
 
@@ -88,6 +90,27 @@ function setStatus(msg, color) {
   }
 }
 
+function toast(msg) {
+  const t = document.createElement("div");
+  t.textContent = msg;
+  t.setAttribute("role", "status");
+  Object.assign(t.style, {
+    position: "fixed",
+    bottom: "72px",
+    right: "16px",
+    zIndex: "10001",
+    background: "#24292f",
+    color: "#fff",
+    padding: "10px 14px",
+    borderRadius: "8px",
+    fontSize: "13px",
+    maxWidth: "280px",
+    boxShadow: "0 4px 12px rgba(0,0,0,.2)",
+  });
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
 function mergeAnchoredIntoIndex() {
   const box = document.getElementById("note-index-list");
   if (!box || !blocks.length) return;
@@ -108,7 +131,9 @@ function renderBlocks() {
     const p = document.createElement("p");
     p.className = "uo-hint";
     p.textContent = uid
-      ? "No cloud blocks yet. Use the toolbar to add text, media, quizzes, or comics."
+      ? storage
+        ? "No cloud blocks yet. Use the toolbar to add text, media, quizzes, or comics."
+        : "No cloud blocks yet. Use the toolbar to add text or quizzes."
       : "Sign in to add and sync personal blocks.";
     listEl.appendChild(p);
     return;
@@ -137,27 +162,48 @@ function renderBlock(b) {
     const p = document.createElement("p");
     p.textContent = b.text || "";
     wrap.append(title, p, del);
-  } else if (b.type === "image" && b.url) {
+  } else if (b.type === "image") {
     title.textContent = "Image";
-    const img = document.createElement("img");
-    img.src = b.url;
-    img.alt = "User image";
-    wrap.append(title, img, del);
-  } else if (b.type === "audio" && b.url) {
+    if (b.url) {
+      const img = document.createElement("img");
+      img.src = b.url;
+      img.alt = "User image";
+      wrap.append(title, img, del);
+    } else {
+      const miss = document.createElement("p");
+      miss.className = "uo-hint";
+      miss.textContent = "Media unavailable";
+      wrap.append(title, miss, del);
+    }
+  } else if (b.type === "audio") {
     title.textContent = "Audio";
-    const aud = document.createElement("audio");
-    aud.controls = true;
-    aud.src = b.url;
-    wrap.append(title, aud, del);
-  } else if (b.type === "pdf" && b.url) {
+    if (b.url) {
+      const aud = document.createElement("audio");
+      aud.controls = true;
+      aud.src = b.url;
+      wrap.append(title, aud, del);
+    } else {
+      const miss = document.createElement("p");
+      miss.className = "uo-hint";
+      miss.textContent = "Media unavailable";
+      wrap.append(title, miss, del);
+    }
+  } else if (b.type === "pdf") {
     title.textContent = "PDF";
-    const a = document.createElement("a");
-    a.className = "uo-pdf-link";
-    a.href = b.url;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.textContent = "Open PDF";
-    wrap.append(title, a, del);
+    if (b.url) {
+      const a = document.createElement("a");
+      a.className = "uo-pdf-link";
+      a.href = b.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Open PDF";
+      wrap.append(title, a, del);
+    } else {
+      const miss = document.createElement("p");
+      miss.className = "uo-hint";
+      miss.textContent = "Media unavailable";
+      wrap.append(title, miss, del);
+    }
   } else if (b.type === "quiz") {
     wrap.classList.add("uo-quiz");
     title.textContent = "Quiz";
@@ -190,6 +236,11 @@ function renderBlock(b) {
       img.src = b.imageUrl;
       img.alt = b.caption || "Comic";
       fig.appendChild(img);
+    } else {
+      const miss = document.createElement("p");
+      miss.className = "uo-hint";
+      miss.textContent = "Media unavailable";
+      fig.appendChild(miss);
     }
     if (b.caption) {
       const cap = document.createElement("figcaption");
@@ -209,10 +260,14 @@ async function storagePath(ext) {
 }
 
 async function uploadFile(file, ext) {
+  if (!storage || !storageMod) {
+    toast("Storage disabled — text & quiz only");
+    throw new Error("storage disabled");
+  }
   const path = await storagePath(ext);
-  const r = ref(storage, path);
-  await uploadBytes(r, file);
-  const url = await getDownloadURL(r);
+  const r = storageMod.ref(storage, path);
+  await storageMod.uploadBytes(r, file);
+  const url = await storageMod.getDownloadURL(r);
   return { path, url };
 }
 
@@ -226,9 +281,9 @@ async function addBlock(block) {
 
 async function removeBlock(id) {
   const b = blocks.find((x) => x.id === id);
-  if (b && b.storagePath && storage) {
+  if (b && b.storagePath && storage && storageMod) {
     try {
-      await deleteObject(ref(storage, b.storagePath));
+      await storageMod.deleteObject(storageMod.ref(storage, b.storagePath));
     } catch (e) {
       /* ponytail: orphan storage ok */
     }
@@ -357,19 +412,22 @@ function startAudioDialog() {
   dialog.querySelector("#uo-dlg-save").style.display = "none";
 }
 
-function buildToolbar() {
+function buildToolbar(storageOn) {
   const bar = document.createElement("div");
   bar.className = "user-overlay-bar";
+  const mediaBtns = storageOn
+    ? '<button type="button" class="uo-add" data-t="image" disabled>+ Image</button>' +
+      '<button type="button" class="uo-add" data-t="audio" disabled>+ Audio</button>' +
+      '<button type="button" class="uo-add" data-t="pdf" disabled>+ PDF</button>' +
+      '<button type="button" class="uo-add" data-t="comic" disabled>+ Comic</button>'
+    : '<span class="uo-label" title="Enable Firebase Storage (Blaze) for uploads">Text &amp; quiz only</span>';
   bar.innerHTML =
     '<span class="uo-label">Cloud</span>' +
     '<button type="button" id="uo-signin" class="uo-primary">Sign in</button>' +
     '<button type="button" id="uo-my" disabled>My additions</button>' +
     '<button type="button" class="uo-add" data-t="text" disabled>+ Text</button>' +
-    '<button type="button" class="uo-add" data-t="image" disabled>+ Image</button>' +
-    '<button type="button" class="uo-add" data-t="audio" disabled>+ Audio</button>' +
-    '<button type="button" class="uo-add" data-t="pdf" disabled>+ PDF</button>' +
+    mediaBtns +
     '<button type="button" class="uo-add" data-t="quiz" disabled>+ Quiz</button>' +
-    '<button type="button" class="uo-add" data-t="comic" disabled>+ Comic</button>' +
     '<span class="uo-user" id="uo-user"></span>' +
     '<span id="uo-status" style="font-size:11px;color:#57606a;"></span>';
   const tb = document.querySelector(".toolbar");
@@ -403,12 +461,6 @@ function buildToolbar() {
       dialog.querySelector("#uo-dlg-save").style.display = "";
       if (t === "text") {
         openDialog("Add text", '<textarea rows="5" placeholder="Your note…"></textarea>', "text");
-      } else if (t === "image") {
-        pickFile("image/*", (f) => addImageFile(f));
-      } else if (t === "pdf") {
-        pickFile("application/pdf,.pdf", (f) => addPdfFile(f));
-      } else if (t === "audio") {
-        startAudioDialog();
       } else if (t === "quiz") {
         openDialog(
           "Add quiz",
@@ -420,13 +472,21 @@ function buildToolbar() {
             '<label>Correct index (0=A, 1=B…)</label><input type="text" data-f="correct" value="0">',
           "quiz"
         );
-      } else if (t === "comic") {
-        openDialog(
-          "Add comic",
-          '<label>Image</label><input type="file" accept="image/*" id="uo-comic-file">' +
-            '<label>Caption</label><input type="text" data-f="caption" placeholder="Optional caption">',
-          "comic"
-        );
+      } else if (t === "image" || t === "pdf" || t === "audio" || t === "comic") {
+        if (!storage) {
+          toast("Storage disabled — text & quiz only");
+          return;
+        }
+        if (t === "image") pickFile("image/*", (f) => addImageFile(f));
+        else if (t === "pdf") pickFile("application/pdf,.pdf", (f) => addPdfFile(f));
+        else if (t === "audio") startAudioDialog();
+        else
+          openDialog(
+            "Add comic",
+            '<label>Image</label><input type="file" accept="image/*" id="uo-comic-file">' +
+              '<label>Caption</label><input type="text" data-f="caption" placeholder="Optional caption">',
+            "comic"
+          );
       }
     });
   });
@@ -457,7 +517,7 @@ function setSignedIn(user, ui) {
 }
 
 function initOffline() {
-  buildToolbar();
+  buildToolbar(false);
   if (hintEl) {
     hintEl.textContent =
       "Copy static/firebase-config.example.js → firebase-config.js and configure Firebase to enable cloud sync.";
@@ -471,7 +531,14 @@ if (!isFirebaseConfigured || !firebaseConfig) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
-  storage = getStorage(app);
-  const ui = buildToolbar();
+  const storageOn = isStorageEnabled(firebaseConfig);
+  if (storageOn) {
+    storageMod = await import(
+      "https://www.gstatic.com/firebasejs/11.2.0/firebase-storage.js"
+    );
+    storage = storageMod.getStorage(app);
+  }
+  const ui = buildToolbar(storageOn);
+  if (!storageOn) setStatus("Text & quiz only (no Storage)", "#57606a");
   onAuthStateChanged(auth, (user) => setSignedIn(user, ui));
 }

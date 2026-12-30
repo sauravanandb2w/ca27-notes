@@ -1,13 +1,23 @@
 # Personal note overlay (Firebase)
 
-**Satvik Bhan** (`CA-Satvik-Bhan/<folder>/notes.html`) and **Dipin Sir** (`CA-Mains-2027/<folder>/notes.html`) both load the same scripts from `CA-Satvik-Bhan/static/`. You can attach **text, images, voice, PDFs, quizzes, and comics** per lecture. One Firebase project holds all teachers; `data-class-slug` on `<body>` namespaces storage so lectures do not collide.
+**Satvik Bhan** (`CA-Satvik-Bhan/<folder>/notes.html`) and **Dipin Sir** (`CA-Mains-2027/<folder>/notes.html`) both load the same scripts from `CA-Satvik-Bhan/static/`. You can attach **text, images, voice, PDFs, quizzes, and comics** per lecture (media uploads need Firebase **Storage**). One Firebase project holds all teachers; `data-class-slug` on `<body>` namespaces data so lectures do not collide.
+
+## Spark-only mode (no Blaze / no Storage)
+
+Firebase **Cloud Storage** requires the **Blaze** plan in many projects. If you stay on **Spark**, the overlay still works with **Google Auth + Firestore only**:
+
+1. **Skip step 1.4** (do not enable Storage in the console).
+2. In `firebase-config.js`, either leave `storageBucket` as the placeholder `YOUR_PROJECT.appspot.com`, or remove/omit `storageBucket` from the object you paste.
+3. This repo ships with `const STORAGE_ENABLED = false;` in `static/user-overlay.js` (text & quiz only; media upload buttons hidden even if a bucket is configured).
+
+On Spark you can **add and sync** `text` and `quiz` blocks. Toolbar shows **Text & quiz only** (no Image / Audio / PDF / Comic). Existing media blocks in Firestore still **display read-only** when their URLs work; otherwise you see **Media unavailable**. Voice recording is disabled without Storage.
 
 ## 1. Create the Firebase project
 
 1. Open [Firebase Console](https://console.firebase.google.com/) → **Add project** (e.g. `ca27-personal-notes`).
 2. **Build → Authentication** → **Get started** → enable **Google** sign-in. Set a support email.
 3. **Build → Firestore Database** → **Create database** → start in **production mode** (you will paste rules below).
-4. **Build → Storage** → **Get started** → use default bucket.
+4. *(Optional, Blaze)* **Build → Storage** → **Get started** → use default bucket. Skip this if you use [Spark-only mode](#spark-only-mode-no-blaze--no-storage).
 
 ## 2. Web app config (no secrets in git)
 
@@ -45,7 +55,7 @@ service cloud.firestore {
 }
 ```
 
-**Storage** (`Rules` tab):
+**Storage** (`Rules` tab) — only if you enabled Storage (step 1.4):
 
 ```
 rules_version = '2';
@@ -61,7 +71,7 @@ service firebase.storage {
 ## 5. Data layout
 
 - **Firestore:** document `users/{uid}/classes/{classSlug}` with field `blocks` (array).
-- **Storage:** `users/{uid}/classes/{classSlug}/{uuid}.{ext}` for uploads.
+- **Storage** *(optional):* `users/{uid}/classes/{classSlug}/{uuid}.{ext}` for uploads.
 
 **Class slug** (`data-class-slug` on `<body>`) must be a single Firestore document id (no `/`):
 
@@ -87,4 +97,4 @@ Anchored inline notes (`<!--ANCH-JS-->`) keep using `localStorage` / optional `m
 
 ## 7. Costs
 
-Firebase free tier is usually enough for personal study notes; monitor usage in the console if you upload large PDFs or many recordings.
+Firestore + Auth fit Spark’s free tier for personal study notes. Storage uploads (images, audio, PDFs) need Blaze for Storage billing; without Storage, only text and quiz data in Firestore counts toward Firestore limits.
