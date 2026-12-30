@@ -95,7 +95,9 @@ Block `type` values: `text`, `image`, `audio`, `pdf`, `quiz` (`question`, `optio
 
 ## 6. Local / GitHub Pages
 
-- Serve the repo over **HTTPS or `http://localhost`** (`python3 -m http.server` from repo root is enough).
+- Serve the repo over **HTTPS or `http://localhost`** (`python3 -m http.server` from repo root is enough). Opening `notes.html` as **file://** cannot load ES-module cloud scripts; `user-overlay-boot.js` shows a short warning plus greyed **+ Text / + Quiz** buttons until you use GitHub Pages or a local server.
+- On GitHub Pages, confirm **Authentication → Authorized domains** includes `sauravanandb2w.github.io` (see §3).
+- `firebase-config.js` is tracked in this repo for Pages deploy; keep real API keys out of public forks if you prefer — use `firebase-config.example.js` locally and gitignore per §2.
 - Satvik: regenerate with `CA-Satvik-Bhan/tools/pipe.py` `build_notes()` so each page includes overlay CSS/JS and `#user-additions`.
 - Dipin: run `python3 scripts/inject_dipin_overlay.py` after adding or regenerating `CA-Mains-2027` notes (or ensure `<!--ANCH-SEC-->` plus overlay injection manually).
 

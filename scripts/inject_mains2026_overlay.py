@@ -26,8 +26,6 @@ def slug_for(folder: str, html: str) -> str:
 
 def patch(path: Path) -> bool:
     html = path.read_text(encoding="utf-8")
-    if "user-overlay.js" in html:
-        return False
     folder = path.parent.name
     new_html = inject_user_overlay(
         html,

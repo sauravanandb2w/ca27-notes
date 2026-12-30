@@ -1,21 +1,6 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.2.0/firebase-app.js";
-import {
-  getAuth,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  GoogleAuthProvider,
-} from "https://www.gstatic.com/firebasejs/11.2.0/firebase-auth.js";
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  serverTimestamp,
-} from "https://www.gstatic.com/firebasejs/11.2.0/firebase-firestore.js";
-
 /** Spark plan (no Blaze): set `false` — text & quiz only; no Storage uploads. */
 const STORAGE_ENABLED = false;
+const FB = "https://www.gstatic.com/firebasejs/11.2.0";
 
 function isStorageEnabled(cfg) {
   if (!STORAGE_ENABLED) return false;
@@ -23,54 +8,55 @@ function isStorageEnabled(cfg) {
   return !!(bucket && bucket !== "YOUR_PROJECT.appspot.com");
 }
 
-let firebaseConfig;
-let isFirebaseConfigured;
-try {
-  const cfg = await import("./firebase-config.js");
-  firebaseConfig = cfg.firebaseConfig;
-  isFirebaseConfigured = cfg.isFirebaseConfigured ? cfg.isFirebaseConfigured() : true;
-} catch (e) {
-  isFirebaseConfigured = false;
-}
+let firebaseConfig = null;
+let configured = false;
+let fb = null;
+let storageMod = null;
+let app, auth, db, storage, uid = null;
+let blocks = [];
+let saving = false;
+let ui = null;
 
-// Firestore/Storage doc id: `data-class-slug` on <body> (no slashes).
-// Dipin: dipin__<folder>; Satvik (new): satvik__<folder>; legacy Satvik: folder name only.
 const classSlug = (document.body.getAttribute("data-class-slug") || "").replace(/\//g, "__");
 const listEl = document.getElementById("user-additions-list");
 const hintEl = document.querySelector("#user-additions .uo-hint");
 
-let app, auth, db, storage, storageMod = null, uid = null;
-let blocks = [];
-let saving = false;
-
-function uuid() {
-  return crypto.randomUUID ? crypto.randomUUID() : "b" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+async function loadFirebaseSdk() {
+  if (fb) return fb;
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(`${FB}/firebase-app.js`),
+    import(`${FB}/firebase-auth.js`),
+    import(`${FB}/firebase-firestore.js`),
+  ]);
+  fb = { ...appMod, ...authMod, ...fsMod };
+  return fb;
 }
 
-function esc(s) {
-  const d = document.createElement("div");
-  d.textContent = s;
-  return d.innerHTML;
+function uuid() {
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : "b" + Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
 function docRef() {
-  return doc(db, "users", uid, "classes", classSlug);
+  return fb.doc(db, "users", uid, "classes", classSlug);
 }
 
 async function loadBlocks() {
-  if (!uid || !classSlug) return;
-  const snap = await getDoc(docRef());
-  blocks = snap.exists() && Array.isArray(snap.data().blocks) ? snap.data().blocks : [];
+  if (!uid || !classSlug || !fb) return;
+  const snap = await fb.getDoc(docRef());
+  blocks =
+    snap.exists() && Array.isArray(snap.data().blocks) ? snap.data().blocks : [];
   renderBlocks();
 }
 
 async function persistBlocks() {
-  if (!uid || !classSlug || saving) return;
+  if (!uid || !classSlug || saving || !fb) return;
   saving = true;
   try {
-    await setDoc(
+    await fb.setDoc(
       docRef(),
-      { blocks, updatedAt: serverTimestamp() },
+      { blocks, updatedAt: fb.serverTimestamp() },
       { merge: true }
     );
     setStatus("Synced", "#0f766e");
@@ -117,7 +103,8 @@ function mergeAnchoredIntoIndex() {
   const hdr = document.createElement("p");
   hdr.className = "ni-empty";
   hdr.style.marginTop = "12px";
-  hdr.innerHTML = "<strong>Cloud additions</strong> — see <a href=\"#user-additions\">My additions</a> section below.";
+  hdr.innerHTML =
+    '<strong>Cloud additions</strong> — see <a href="#user-additions">My additions</a> section below.';
   if (!box.querySelector("[data-uo-merge-hdr]")) {
     hdr.setAttribute("data-uo-merge-hdr", "1");
     box.appendChild(hdr);
@@ -301,7 +288,6 @@ document.body.appendChild(dialog);
 const dlgTitle = dialog.querySelector("#uo-dlg-title");
 const dlgBody = dialog.querySelector("#uo-dlg-body");
 let dlgMode = null;
-let dlgExtras = {};
 
 function openDialog(title, bodyHtml, mode) {
   dlgMode = mode;
@@ -313,7 +299,6 @@ function closeDialog() {
   dialog.classList.remove("open");
   dialog.querySelector("#uo-dlg-save").style.display = "";
   dlgMode = null;
-  dlgExtras = {};
   if (mediaRec && mediaRec.state !== "inactive") {
     try {
       mediaRec.stop();
@@ -333,9 +318,17 @@ dialog.querySelector("#uo-dlg-save").addEventListener("click", async () => {
       if (t) await addBlock({ type: "text", text: t });
     } else if (dlgMode === "quiz") {
       const q = dlgBody.querySelector('[data-f="q"]').value.trim();
-      const opts = [0, 1, 2, 3].map((i) => dlgBody.querySelector('[data-f="o' + i + '"]').value.trim()).filter(Boolean);
+      const opts = [0, 1, 2, 3]
+        .map((i) => dlgBody.querySelector('[data-f="o' + i + '"]').value.trim())
+        .filter(Boolean);
       const ci = parseInt(dlgBody.querySelector('[data-f="correct"]').value, 10) || 0;
-      if (q && opts.length >= 2) await addBlock({ type: "quiz", question: q, options: opts, correctIndex: Math.min(ci, opts.length - 1) });
+      if (q && opts.length >= 2)
+        await addBlock({
+          type: "quiz",
+          question: q,
+          options: opts,
+          correctIndex: Math.min(ci, opts.length - 1),
+        });
     } else if (dlgMode === "comic") {
       const cap = dlgBody.querySelector('[data-f="caption"]').value.trim();
       const finp = dlgBody.querySelector("#uo-comic-file");
@@ -412,7 +405,23 @@ function startAudioDialog() {
   dialog.querySelector("#uo-dlg-save").style.display = "none";
 }
 
+function mountToolbar(bar) {
+  const tb = document.querySelector(".toolbar");
+  if (tb) {
+    tb.appendChild(bar);
+    return;
+  }
+  bar.style.position = "sticky";
+  bar.style.top = "0";
+  bar.style.zIndex = "55";
+  bar.style.background = "#fff";
+  bar.style.padding = "10px 20px";
+  bar.style.borderBottom = "2px solid #1d5b8b";
+  document.body.insertBefore(bar, document.body.firstChild);
+}
+
 function buildToolbar(storageOn) {
+  document.querySelectorAll(".user-overlay-bar").forEach((el) => el.remove());
   const bar = document.createElement("div");
   bar.className = "user-overlay-bar";
   const mediaBtns = storageOn
@@ -430,20 +439,26 @@ function buildToolbar(storageOn) {
     '<button type="button" class="uo-add" data-t="quiz" disabled>+ Quiz</button>' +
     '<span class="uo-user" id="uo-user"></span>' +
     '<span id="uo-status" style="font-size:11px;color:#57606a;"></span>';
-  const tb = document.querySelector(".toolbar");
-  if (tb) tb.appendChild(bar);
+  mountToolbar(bar);
 
   const signIn = bar.querySelector("#uo-signin");
   const myBtn = bar.querySelector("#uo-my");
 
   signIn.addEventListener("click", async () => {
-    if (!auth) return;
+    if (!auth || !fb) {
+      toast(
+        configured
+          ? "Firebase SDK failed to load — check network / ad blockers"
+          : "Add static/firebase-config.js to enable cloud sync"
+      );
+      return;
+    }
     if (uid) {
-      await signOut(auth);
+      await fb.signOut(auth);
       return;
     }
     try {
-      await signInWithPopup(auth, new GoogleAuthProvider());
+      await fb.signInWithPopup(auth, new fb.GoogleAuthProvider());
     } catch (e) {
       setStatus(e.code || "Sign-in failed", "#993c1d");
     }
@@ -494,12 +509,12 @@ function buildToolbar(storageOn) {
   return { signIn, myBtn, bar };
 }
 
-function setSignedIn(user, ui) {
+function setSignedIn(user, toolbarUi) {
   const enabled = !!user;
   uid = user ? user.uid : null;
-  ui.signIn.textContent = user ? "Sign out" : "Sign in";
-  ui.myBtn.disabled = !enabled;
-  ui.bar.querySelectorAll(".uo-add").forEach((b) => {
+  toolbarUi.signIn.textContent = user ? "Sign out" : "Sign in";
+  toolbarUi.myBtn.disabled = !enabled;
+  toolbarUi.bar.querySelectorAll(".uo-add").forEach((b) => {
     b.disabled = !enabled;
   });
   const uel = document.getElementById("uo-user");
@@ -516,8 +531,7 @@ function setSignedIn(user, ui) {
   }
 }
 
-function initOffline() {
-  buildToolbar(false);
+function showOfflineHint() {
   if (hintEl) {
     hintEl.textContent =
       "Copy static/firebase-config.example.js → firebase-config.js and configure Firebase to enable cloud sync.";
@@ -525,20 +539,43 @@ function initOffline() {
   setStatus("Firebase not configured", "#57606a");
 }
 
-if (!isFirebaseConfigured || !firebaseConfig) {
-  initOffline();
-} else {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-  const storageOn = isStorageEnabled(firebaseConfig);
-  if (storageOn) {
-    storageMod = await import(
-      "https://www.gstatic.com/firebasejs/11.2.0/firebase-storage.js"
-    );
-    storage = storageMod.getStorage(app);
+async function boot() {
+  ui = buildToolbar(false);
+
+  try {
+    const cfg = await import("./firebase-config.js");
+    firebaseConfig = cfg.firebaseConfig;
+    configured = cfg.isFirebaseConfigured ? cfg.isFirebaseConfigured() : true;
+  } catch (e) {
+    configured = false;
   }
-  const ui = buildToolbar(storageOn);
-  if (!storageOn) setStatus("Text & quiz only (no Storage)", "#57606a");
-  onAuthStateChanged(auth, (user) => setSignedIn(user, ui));
+
+  const storageOn = configured && firebaseConfig && isStorageEnabled(firebaseConfig);
+  if (storageOn && ui.bar.querySelector('[data-t="text"]')) {
+    ui = buildToolbar(true);
+  }
+
+  if (!configured || !firebaseConfig) {
+    showOfflineHint();
+    return;
+  }
+
+  try {
+    await loadFirebaseSdk();
+    app = fb.initializeApp(firebaseConfig);
+    auth = fb.getAuth(app);
+    db = fb.getFirestore(app);
+    if (storageOn) {
+      storageMod = await import(`${FB}/firebase-storage.js`);
+      storage = storageMod.getStorage(app);
+    }
+    if (!storageOn) setStatus("Text & quiz only (no Storage)", "#57606a");
+    fb.onAuthStateChanged(auth, (user) => setSignedIn(user, ui));
+  } catch (err) {
+    console.error(err);
+    setStatus("Firebase failed to load", "#993c1d");
+    showOfflineHint();
+  }
 }
+
+boot();

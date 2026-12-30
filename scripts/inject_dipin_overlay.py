@@ -19,18 +19,17 @@ def main() -> int:
     skipped = 0
     for path in sorted(MAINS.glob("*/notes.html")):
         html = path.read_text(encoding="utf-8")
-        if "user-overlay.js" in html:
-            skipped += 1
-            continue
         folder = path.parent.name
         slug = "dipin__%s" % folder
         new_html = inject_user_overlay(
             html, folder, static_href=STATIC_HREF, class_slug=slug
         )
-        if new_html != html:
-            path.write_text(new_html, encoding="utf-8")
-            patched += 1
-            print("patched", path.relative_to(ROOT))
+        if new_html == html:
+            skipped += 1
+            continue
+        path.write_text(new_html, encoding="utf-8")
+        patched += 1
+        print("patched", path.relative_to(ROOT))
     print("done: patched=%d skipped=%d" % (patched, skipped))
     return 0
 

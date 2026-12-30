@@ -19,14 +19,17 @@ def main() -> int:
     skipped = 0
     for path in sorted(SATVIK.glob("*/notes.html")):
         html = path.read_text(encoding="utf-8")
-        if "user-overlay.js" in html:
-            skipped += 1
-            continue
         folder = path.parent.name
         if "<!--ANCH-SEC-->" not in html:
             print("skip (no ANCH-SEC):", path.relative_to(ROOT))
             continue
-        new_html = inject_user_overlay(html, folder, static_href=STATIC_HREF)
+        if "user-overlay.js" in html and "user-overlay-boot.js" in html:
+            new_html = inject_user_overlay(html, folder, static_href=STATIC_HREF)
+            if new_html == html:
+                skipped += 1
+                continue
+        else:
+            new_html = inject_user_overlay(html, folder, static_href=STATIC_HREF)
         if new_html != html:
             path.write_text(new_html, encoding="utf-8")
             patched += 1

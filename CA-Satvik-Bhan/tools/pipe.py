@@ -33,18 +33,32 @@ def inject_user_overlay(
     """Inject overlay assets/section. static_href is path from notes.html to CA-Satvik-Bhan/static."""
     slug = class_slug if class_slug is not None else folder
     static = static_href.rstrip("/")
-    if 'data-class-slug="' not in html:
+    if 'data-class-slug="' in html:
+        html = re.sub(
+            r'data-class-slug="[^"]*"',
+            'data-class-slug="%s"' % slug,
+            html,
+            count=1,
+        )
+    else:
         html = html.replace("<body>", '<body data-class-slug="%s">' % slug, 1)
     css_href = "%s/user-overlay.css" % static
     if "user-overlay.css" not in html:
         html = html.replace("</head>", '  <link rel="stylesheet" href="%s">\n</head>' % css_href, 1)
     if 'id="user-additions"' not in html:
         html = html.replace("<!--ANCH-SEC-->", USER_OVERLAY_SEC + "<!--ANCH-SEC-->", 1)
+    boot_href = "%s/user-overlay-boot.js" % static
     js_href = "%s/user-overlay.js" % static
+    overlay_scripts = (
+        '  <script src="%s" defer></script>\n  <script type="module" src="%s"></script>'
+        % (boot_href, js_href)
+    )
     if "user-overlay.js" not in html:
+        html = html.replace("</body>", overlay_scripts + "\n</body>", 1)
+    elif "user-overlay-boot.js" not in html:
         html = html.replace(
-            "</body>",
-            '  <script type="module" src="%s"></script>\n</body>' % js_href,
+            '  <script type="module" src="%s"></script>' % js_href,
+            overlay_scripts,
             1,
         )
     return html
