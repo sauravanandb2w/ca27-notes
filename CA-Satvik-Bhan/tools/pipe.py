@@ -7,6 +7,7 @@ TOOLS = Path(__file__).resolve().parent
 BASE = TOOLS.parent  # CA-Satvik-Bhan/
 ROOT = BASE.parent  # CA27/
 OUT = TOOLS / "build"
+PYQ_APP = "https://sauravanandb2w.github.io/upsc-mains-pyq/"
 
 
 def _p(path: Path) -> str:
@@ -103,8 +104,8 @@ def build_notes(n, folder, prev, short, bodyfile, F, static_rel, static_name):
     tail = t[t.index("\n<script>\n(function() {\n  var mode") :]
     pn = re.search(r"class(\d+)", prev).group(1)
     footer = (
-        '\n<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../%s/notes.html">Class %s</a>. Static: <a href="%s">%s</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>\n'
-        % (prev, pn, static_rel, static_name)
+        '\n<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../%s/notes.html">Class %s</a>. Static: <a href="%s">%s</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a> · <a href="%s" target="_blank" rel="noopener">Mains PYQ</a></footer>\n'
+        % (prev, pn, static_rel, static_name, PYQ_APP)
     )
     out_path = BASE / folder / "notes.html"
     html = head + '<div class="wrap content-target" id="content-root">\n' + body + "\n" + sec + footer + "\n</div>\n" + tail
