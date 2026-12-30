@@ -32,8 +32,8 @@ def main() -> int:
             patched += 1
             print("patched", path.relative_to(ROOT))
     print("done: patched=%d skipped=%d" % (patched, skipped))
-    return patched
+    return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(0 if main() >= 0 else 1)
+    raise SystemExit(main())

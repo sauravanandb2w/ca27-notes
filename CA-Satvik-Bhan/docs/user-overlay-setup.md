@@ -85,7 +85,11 @@ Optional future Satvik slugs: `satvik__<folder>`. Do not rename existing Satvik 
 
 **Dipin injection:** from repo root, `python3 scripts/inject_dipin_overlay.py` patches any `CA-Mains-2027/*/notes.html` that lacks `user-overlay.js` (static path `../../CA-Satvik-Bhan/static/`).
 
-**Satvik (existing classes):** `python3 scripts/inject_satvik_overlay.py` patches `CA-Satvik-Bhan/*/notes.html` that lack the overlay (`../static/`). New classes from `pipe.py` `build_notes()` already include it.
+**Satvik (existing classes):** `python3 scripts/inject_satvik_overlay.py` patches `CA-Satvik-Bhan/*/notes.html` that lack the overlay (`../static/`).
+
+**Mains 2026 + Budget ES:** `python3 scripts/inject_mains2026_overlay.py` for `CA-Mains-2026/*/notes.html` and `Budget-and-Economic-Survey/FY2025-26_economic-survey/notes.html` (slug `mains2026__<folder>`).
+
+**Backfill everything (idempotent):** `python3 scripts/inject_all_overlays.py`. New YouTube/Satvik lectures: run `gen_sbN.py` — `build_notes()` injects overlay automatically; use the batch script only after hand-edited Dipin/Mains notes or to repair older HTML.
 
 Block `type` values: `text`, `image`, `audio`, `pdf`, `quiz` (`question`, `options[]`, `correctIndex`), `comic` (`imageUrl`, `caption`).
 
