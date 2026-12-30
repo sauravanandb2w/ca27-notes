@@ -220,8 +220,9 @@
   .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
 /*/ANCH-CSS*/
 </style>
+  <link rel="stylesheet" href="../../CA-Satvik-Bhan/static/user-overlay.css">
 </head>
-<body>
+<body data-class-slug="dipin__2026-11-03_class19-nobel-macro-rti">
 
 <div class="toolbar">
   <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
@@ -582,6 +583,13 @@
     </ul>
   </div>
 </section>
+
+<!--USER-OVERLAY-SEC--><section id="user-additions" class="user-additions">
+  <h2>My additions</h2>
+  <p class="uo-hint">Sign in via the toolbar to sync personal blocks across devices.</p>
+  <div id="user-additions-list"></div>
+</section>
+<!--/USER-OVERLAY-SEC-->
 
 <!--ANCH-SEC--><section id="note-index" class="my-notes-index">
   <h2>My notes</h2>
@@ -947,5 +955,6 @@
     .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
 })();
 </script><!--/ANCH-JS-->
+  <script type="module" src="../../CA-Satvik-Bhan/static/user-overlay.js"></script>
 </body>
 </html>

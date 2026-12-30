@@ -220,8 +220,9 @@
   .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
 /*/ANCH-CSS*/
 </style>
+  <link rel="stylesheet" href="../../CA-Satvik-Bhan/static/user-overlay.css">
 </head>
-<body>
+<body data-class-slug="dipin__2026-11-03_class18-afspa-csr">
 
 <div class="toolbar">
   <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
@@ -625,6 +626,13 @@
   </div>
 </section>
 
+<!--USER-OVERLAY-SEC--><section id="user-additions" class="user-additions">
+  <h2>My additions</h2>
+  <p class="uo-hint">Sign in via the toolbar to sync personal blocks across devices.</p>
+  <div id="user-additions-list"></div>
+</section>
+<!--/USER-OVERLAY-SEC-->
+
 <!--ANCH-SEC--><section id="note-index" class="my-notes-index">
   <h2>My notes</h2>
   <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
@@ -989,5 +997,6 @@
     .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
 })();
 </script><!--/ANCH-JS-->
+  <script type="module" src="../../CA-Satvik-Bhan/static/user-overlay.js"></script>
 </body>
 </html>

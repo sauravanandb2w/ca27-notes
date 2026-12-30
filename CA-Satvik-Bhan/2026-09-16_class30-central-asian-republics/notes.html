@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 30: Central Asian Republics</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 30 — Central Asian Republics (CARs): Importance for India, Major Powers and Way Forward (Satvik Bhan · Sept 2026)</h1>
+  <div class="meta">
+    <span>Sources (merged): YouTube lectures 47 &amp; 49 — "Central Asian Republics" (09-09-2026), "CAR Part 2" (16-09-2026); <a href="https://youtu.be/-QzxJ-viP6U">47</a> · <a href="https://youtu.be/RLJqvmyRalk">49</a></span> &middot;
+    <span>GS-2 IR / GS-1 Geography linkage · extended neighbourhood</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>PYQs</strong> and six-part answer framework; (2) <strong>five CARs</strong> — Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan; (3) <strong>importance for India</strong> (geo-political, geo-economic, geo-cultural, geo-strategic); (4) <strong>major powers</strong> in the region; (5) <strong>strengths and challenges</strong>; (6) <strong>steps taken</strong> (Connect Central Asia 2012 onward); (7) <strong>way forward</strong>; (8) <strong>2024 Mains PYQ</strong> dissection (lecture 49).</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#pyq">PYQs and keywords</a></li>
+    <li><a href="#five">Five CARs — profiles and mnemonics</a></li>
+    <li><a href="#geop">Geo-political importance</a></li>
+    <li><a href="#geoe">Geo-economic importance</a></li>
+    <li><a href="#geoc">Geo-cultural importance</a></li>
+    <li><a href="#geos">Geo-strategic / security</a></li>
+    <li><a href="#powers">Major powers and implications</a></li>
+    <li><a href="#strengths">Strengths and challenges</a></li>
+    <li><a href="#steps">Steps taken by India</a></li>
+    <li><a href="#institutions">Institutional architecture</a></li>
+    <li><a href="#pyq2024">2024 Mains — structure trap</a></li>
+    <li><a href="#resources">Resource &amp; security partnership</a></li>
+    <li><a href="#wayforward">Way forward</a></li>
+    <li><a href="#detail-countries">Country-by-country notes</a></li>
+    <li><a href="#connectivity-projects">Connectivity projects</a></li>
+    <li><a href="#strengths-india">Strengths of India–CAR relations</a></li>
+    <li><a href="#challenges-expanded">Challenges — expanded</a></li>
+    <li><a href="#steps-numbered">Steps — numbered chronology</a></li>
+    <li><a href="#pyq2024-template">2024 PYQ body checklist</a></li>
+    <li><a href="#small-concepts">Small concepts &amp; cross-links</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>CARs</strong> are India’s <strong>extended neighbourhood</strong> beyond Afghanistan — historically linked, today <strong>cut off</strong> by Pakistan/POK; policy aim is <strong>reconnection</strong> (<strong>Connect Central Asia 2012</strong>).</li>
+    <li><strong>Why they matter:</strong> energy and <strong>critical minerals</strong>, Eurasian market access, <strong>counter-terror</strong> and Afghanistan spillover, civilisational soft power, multipolar balancing against <strong>China-dominated BRI</strong>.</li>
+    <li><strong>Five states:</strong> resource-rich, <strong>landlocked</strong>, diversifying foreign policy; <strong>Turkmenistan neutral</strong> (non-SCO); <strong>Kyrgyzstan</strong> alone among CARs has <strong>no border with Afghanistan</strong> (KK mnemonic).</li>
+    <li><strong>Binding constraint:</strong> <strong>connectivity deficit</strong> (~$2 bn trade vs potential — verify); Pakistan denial; Afghanistan instability; sanctions on Iran route.</li>
+    <li><strong>Answer template:</strong> who they are → G-4 importance → powers in region → strengths/issues → India steps → way forward.</li>
+  </ul></div>
+</section>
+
+<section id="pyq">
+  <h2>PYQs and question craft <span class="timestamp">Lectures 47, 49</span></h2>
+  <ul>
+    <li><strong>2024 Mains:</strong> critically analyse India’s <strong>evolving</strong> diplomatic, economic and strategic relations with CARs; highlight their significance in <strong>regional and global geopolitics</strong>. Split: body 1 = critical evolution (positives + negatives, ~10 years); body 2 = significance of <strong>CARs as a region</strong>, not second “India significance” essay.</li>
+    <li><strong>2018:</strong> implications of <strong>Ashgabat Agreement</strong> and entrenchment of major powers in Central Asia.</li>
+    <li><strong>Keywords:</strong> <em>evolving</em> (timeline), <em>implications</em> (± balance), <em>critical analyse</em> (strengths + weaknesses), <em>strategic congruence</em>, <em>connectivity deficit</em>, <em>complementarity</em>.</li>
+    <li><strong>GS-1 parallel:</strong> trans-Atlantic vs trans-Pacific shift — same “region importance” logic as CAR/South Asia/Indo-Pacific framing (lecture 47).</li>
+  </ul>
+</section>
+
+<section id="five">
+  <h2>Five CARs — profiles and mnemonics <span class="timestamp">Lecture 47</span></h2>
+  <p><strong>Mnemonic — “KK singer”:</strong> <strong>K</strong>yrgyzstan = no <strong>K</strong>ashmir-style Afghan border (only CAR without Afghanistan border). Four others border Afghanistan.</p>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">FIVE CARs — MEMORY MAP</text><rect x="8" y="48" width="130" height="72" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="73.0" y="81.17999999999999" text-anchor="middle" font-size="8.8" fill="#0c447c" font-weight="bold">Kazakhstan</text><text x="73.0" y="92.97999999999999" text-anchor="middle" font-size="8.8" fill="#0c447c" font-weight="bold">largest; KAZIND</text><rect x="146" y="48" width="130" height="72" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="211.0" y="81.17999999999999" text-anchor="middle" font-size="8.8" fill="#1f4d37" font-weight="bold">Uzbekistan</text><text x="211.0" y="92.97999999999999" text-anchor="middle" font-size="8.8" fill="#1f4d37" font-weight="bold">Dostlik; CSP</text><rect x="284" y="48" width="130" height="72" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="349.0" y="81.17999999999999" text-anchor="middle" font-size="8.8" fill="#6b4f15" font-weight="bold">Turkmenistan</text><text x="349.0" y="92.97999999999999" text-anchor="middle" font-size="8.8" fill="#6b4f15" font-weight="bold">neutral; TAPI</text><rect x="422" y="48" width="130" height="72" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="487.0" y="81.17999999999999" text-anchor="middle" font-size="8.8" fill="#6b2a2a" font-weight="bold">Tajikistan</text><text x="487.0" y="92.97999999999999" text-anchor="middle" font-size="8.8" fill="#6b2a2a" font-weight="bold">Wakhan; Ayni</text><rect x="560" y="48" width="130" height="72" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="625.0" y="81.17999999999999" text-anchor="middle" font-size="8.8" fill="#0c447c" font-weight="bold">Kyrgyzstan</text><text x="625.0" y="92.97999999999999" text-anchor="middle" font-size="8.8" fill="#0c447c" font-weight="bold">KK: no AF border</text><text x="350" y="138" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">4 border Afghanistan; only Kyrgyzstan does not (KK mnemonic)</text><rect x="8" y="160" width="684" height="40" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="183.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">Caspian: KZ + TM | INSTC/Chabahar bypass Pakistan</text></svg><figcaption>Fig. 1 - Five Central Asian Republics</figcaption></figure>
+  <ul>
+    <li><strong>Kazakhstan:</strong> largest CAR by area; rich <strong>Caspian</strong> oil/gas; world-scale uranium; critical minerals potential; <strong>KAZIND</strong> army exercise; member of <strong>EAEU</strong>; borders both Russia and China — classic “balanced diplomacy” state.</li>
+    <li><strong>Uzbekistan:</strong> most populous CAR; political hub Tashkent; cultural centres Samarkand/Bukhara; <strong>Fergana</strong> valley links to Mughal genesis; gold, uranium, gas; <strong>Dostlik</strong> exercise; relations upgraded to <strong>comprehensive strategic partnership</strong>; UPI–QR, uranium supply frameworks, <strong>$5 bn bilateral trade by 2030</strong> targets (verify summit communiqus).</li>
+    <li><strong>Turkmenistan:</strong> massive gas reserves; <strong>TAPI</strong> origin; personality-era governance; formal <strong>neutrality</strong> → not SCO member; hosts <strong>Ashgabat Agreement</strong> logic; India needs gas diversification but project politics difficult.</li>
+    <li><strong>Kyrgyzstan:</strong> mountainous; Pamir–Tian Shan; hydropower potential; democratic churn historically; <strong>Khanjar</strong> exercise; Russia maintains <strong>Kant</strong> airbase; Indian remote sensing on glaciers/water; <strong>only CAR without Afghan border</strong>.</li>
+    <li><strong>Tajikistan:</strong> Persianate identity; poorest among CARs economically (generalisation — verify); hardest line vs Taliban; <strong>Wakhan</strong> corridor neighbours PoK; <strong>Ayni</strong> airbase (Indian strategic aviation access ended — verify timeline); high Russian security footprint.</li>
+    <li><strong>Landlocked grammar:</strong> all five lack sea access → pipelines, rails and Iran corridor dominate trade costs; lecturer stresses <strong>double-landlocked</strong> status for Uzbekistan in prelims drills.</li>
+  </ul>
+</section>
+
+<section id="geop">
+  <h2>Geo-political importance <span class="timestamp">Lecture 47</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 340" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">G-4 — WHY CARs MATTER (region significance)</text><rect x="8" y="48" width="336" height="100" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="176.0" y="95.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Geo-political</text><text x="176.0" y="108.0" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Eurasia hinge</text><rect x="356" y="48" width="336" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="524.0" y="95.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">Geo-economic</text><text x="524.0" y="108.0" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">energy + minerals</text><rect x="8" y="168" width="336" height="100" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="176.0" y="215.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Geo-cultural</text><text x="176.0" y="228.0" text-anchor="middle" font-size="10" fill="#6b4f15" font-weight="bold">Silk Route</text><rect x="356" y="168" width="336" height="100" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="524.0" y="215.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Geo-strategic</text><text x="524.0" y="228.0" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Afghan CT</text><rect x="8" y="288" width="684" height="40" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="311.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Body B of 2024 PYQ: significance of CARs as region — not India-importance repeat</text></svg><figcaption>Fig. 2 - G-4 regional significance</figcaption></figure>
+  <ul>
+    <li><strong>Extended neighbourhood</strong> and <strong>Heart of Asia / Eurasia</strong> hinge — Afghanistan at centre of regional security; without stable Afghanistan, CAR–South Asia corridor logic weakens.</li>
+    <li><strong>Reconnect policy</strong> after Partition/POK cut-off — not “first contact” but <strong>return to roots</strong>; Pakistan’s land denial is why “extended” not “immediate” neighbourhood in practice.</li>
+    <li><strong>Land bridge</strong> North (Russia)–South (Indian Ocean); gateway to Eurasian, Caspian, Turkic and Caucasus markets — same template as trans-Atlantic vs trans-Pacific “where is world power shifting?” (GS-1 society angle in lecture 47).</li>
+    <li><strong>Multipolar Asia:</strong> CARs <strong>diversify</strong> partners after Soviet collapse — India must engage to avoid <strong>strategic marginalisation</strong> and a China-only economic orbit.</li>
+    <li><strong>Relevance for India globally:</strong> lecturer’s parallel — after humanitarian/disaster role in Nepal, India’s <strong>stature as first responder</strong> in South Asia rose; CAR engagement similarly signals India as <strong>Eurasian stakeholder</strong>, not only South Asian power.</li>
+    <li><strong>Global governance:</strong> CAR backing for India’s UN reform claims; joint statements on sovereignty and multipolarity (verify summit language).</li>
+    <li><strong>Counter-narrative:</strong> rebut idea that India–CAR ties are only about Islam — civilisational depth (next section) is diplomatic ammunition vs Pakistan.</li>
+  </ul>
+</section>
+
+<section id="geoe">
+  <h2>Geo-economic importance <span class="timestamp">Lectures 47, 49</span></h2>
+  <ul>
+    <li>Keyword: <strong>complementarity</strong> — their energy/minerals vs India’s IT, pharma, DPI, agriculture, space services.</li>
+    <li><strong>Energy security:</strong> hydrocarbons, uranium, renewables inputs; reduce excessive dependence on single corridors.</li>
+    <li><strong>Trade ~$2 bn</strong> (lecturer — under potential); exports: health, education, engineering, autos, satellites.</li>
+    <li><strong>Connectivity:</strong> <strong>INSTC</strong>, <strong>Chabahar</strong>, <strong>Ashgabat Agreement</strong>, <strong>TAPI</strong> (stalled), air corridors for high-value goods.</li>
+  </ul>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 260" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">INDIA → CENTRAL ASIA CONNECTIVITY</text><rect x="8" y="50" width="120" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="68.0" y="83.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">India</text><rect x="150" y="50" width="120" height="60" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="210.0" y="77.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Chabahar</text><text x="210.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Iran</text><rect x="290" y="50" width="120" height="60" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="77.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Caspian /</text><text x="350.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Afghan</text><rect x="430" y="50" width="120" height="60" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="490.0" y="83.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">CARs</text><rect x="570" y="50" width="120" height="60" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="630.0" y="77.075" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Eurasia</text><text x="630.0" y="89.575" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">markets</text><rect x="8" y="130" width="684" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="155.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Block: Pakistan land denial; risk: Iran sanctions / West Asia war</text></svg><figcaption>Fig. 3 - Connectivity routes and chokepoints</figcaption></figure>
+</section>
+
+<section id="geoc">
+  <h2>Geo-cultural importance <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li><strong>Silk Route</strong> — Connect Central Asia 2012 spoke of <strong>“silken bonds”</strong>; caravan cities (Samarkand, Bukhara, Khiva) tie to Indian imagination of medieval trade.</li>
+    <li><strong>Buddhism:</strong> heritage sites in Uzbekistan (lecturer) — India as custodian of shared Buddhist past; cultural tourism and scholarly exchanges.</li>
+    <li><strong>Sufi / Persianate culture:</strong> Tajikistan and architecture; music, language — soft power without territorial claims.</li>
+    <li><strong>Mughal–Fergana link:</strong> Babur from Fergana valley — “we were there before empire moved south”; people-to-people comfort for Uzbekistan outreach.</li>
+    <li><strong>Soft power toolkit:</strong> Bollywood viewership, yoga, Indian universities, medical tourism, cuisine — high trust, low fear of “debt trap” optics unlike BRI mega-projects.</li>
+    <li><strong>Exam line:</strong> projection of soft power supports economic/strategic partnerships — not decoration.</li>
+  </ul>
+</section>
+
+<section id="geos">
+  <h2>Geo-strategic / security <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li>Afghanistan spillover: Taliban, <strong>ISKP</strong>, narcotics, extremism — four CARs border Afghanistan (not KG).</li>
+    <li>Defence ties: <strong>KAZIND, Khanjar, Dostlik</strong>; India as security partner not only trader.</li>
+    <li><strong>Xinjiang-adjacent</strong> CARs — China’s periphery; India engages without overt anti-China military bloc framing.</li>
+  </ul>
+</section>
+
+<section id="powers">
+  <h2>Major powers in Central Asia <span class="timestamp">Lecture 49</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">MAJOR POWERS IN CENTRAL ASIA</text><rect x="8" y="48" width="130" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="73.0" y="80.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Russia</text><text x="73.0" y="92.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">security</text><rect x="146" y="48" width="130" height="70" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="211.0" y="80.075" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">China</text><text x="211.0" y="92.575" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">BRI</text><rect x="284" y="48" width="130" height="70" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="349.0" y="80.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">Iran</text><text x="349.0" y="92.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">corridor</text><rect x="422" y="48" width="130" height="70" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="487.0" y="80.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">EU/US</text><text x="487.0" y="92.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Trans-Caspian</text><rect x="560" y="48" width="130" height="70" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="625.0" y="80.075" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">India</text><text x="625.0" y="92.575" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">complementarity</text><text x="350" y="140" text-anchor="middle" font-size="10" fill="#1f2328" font-weight="normal" font-style="italic">India strategy: diversify without anti-Russia / anti-China binaries</text></svg><figcaption>Fig. 4 - External powers and India angle</figcaption></figure>
+  <ul>
+    <li><strong>Russia:</strong> security provider, CSTO, EAEU, bases; partner for India — manage sensitivities.</li>
+    <li><strong>China:</strong> BRI, pipelines, digital infra — structural lead; CARs seek diversification.</li>
+    <li><strong>Iran:</strong> essential corridor; sanctions weaken Chabahar synergy.</li>
+    <li><strong>EU / US:</strong> Trans-Caspian, C5+1 — space for India–EU–CA minilaterals.</li>
+    <li><strong>Turkey:</strong> OTS, cultural competition — secondary for India’s unified CAR policy.</li>
+    <li><strong>Pakistan:</strong> connectivity veto — core chokepoint.</li>
+  </ul>
+</section>
+
+<section id="strengths">
+  <h2>Strengths and challenges <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li><strong>Strengths:</strong> strategic partnerships with all five; institutions (SCO minus TM, India–CA summit, FM dialogue, business council); complementarity; civilisational ties.</li>
+    <li><strong>Challenges:</strong> connectivity deficit; low trade; Chinese investment asymmetry; slow INSTC/TAPI/Chabahar implementation; sanctions; Afghanistan; Pakistan blockage; banking/payment frictions.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Steps taken by India <span class="timestamp">Lectures 47, 49</span></h2>
+  <ul>
+    <li><strong>Connect Central Asia Policy 2012</strong> — partnership and reconnection.</li>
+    <li><strong>2015:</strong> first PM visit to all five CARs in one trip.</li>
+    <li><strong>SCO 2017</strong> membership (contact intensified from 2015).</li>
+    <li><strong>Ashgabat Agreement 2018</strong> — multimodal corridor to Gulf/IOR.</li>
+    <li><strong>India–Central Asia Summit</strong> (first 2022 — verify); FM dialogues; business council.</li>
+    <li>Defence exercises; Chabahar/INSTC diplomacy; uranium and UPI frameworks with Uzbekistan (verify).</li>
+    <li><strong>MEA institutional push:</strong> separate division dedicated to Central Asia; officers deployed for sustained follow-through (lecturer — verify org chart).</li>
+    <li><strong>Air connectivity:</strong> direct flights to reduce time-cost for business and diaspora visits when political environment allows.</li>
+  </ul>
+</section>
+
+<section id="institutions">
+  <h2>Institutional architecture <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li><strong>India–Central Asia Summit</strong> (virtual/physical — verify years): leaders-level rhythm beyond bilateral trips.</li>
+    <li><strong>Foreign ministers’ dialogue</strong> and working groups on trade, energy, connectivity.</li>
+    <li><strong>India–Central Asia Business Council</strong> — private sector matchmaking; lecturer stresses implementation over summit declarations.</li>
+    <li><strong>SJC / joint commissions</strong> with individual CARs for sectoral projects (energy, IT parks, pharma).</li>
+    <li><strong>Sandbox with SCO:</strong> India uses SCO (minus Turkmenistan) for multilateral cover while pursuing <strong>bilateral</strong> depth with each CAR — don’t conflate SCO forum with full CAR policy.</li>
+  </ul>
+</section>
+
+<section id="pyq2024">
+  <h2>2024 Mains — structure trap (live class drill) <span class="timestamp">Lecture 49</span></h2>
+  <p><strong>Question (10-marker, practised as 15-marker / ~200 words):</strong> Critically analyse India’s <em>evolving</em> diplomatic, economic and strategic relations with CARs, highlighting <em>their</em> significance in regional and global geopolitics.</p>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">2024 MAINS — TWO-PART BODY</text><rect x="8" y="48" width="336" height="120" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="176.0" y="98.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Part A</text><text x="176.0" y="111.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Evolving India–CAR ties</text><text x="176.0" y="123.825" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">+ critical weaknesses</text><rect x="356" y="48" width="336" height="120" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="524.0" y="98.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Part B</text><text x="524.0" y="111.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Significance of CARs</text><text x="524.0" y="123.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">in regional/global geopolitics</text><rect x="8" y="180" width="684" height="32" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="199.5" text-anchor="middle" font-size="10" fill="#6b2a2a" font-weight="bold">Trap: writing India significance again in Part B</text></svg><figcaption>Fig. 5 - 2024 PYQ structure</figcaption></figure>
+  <div class="gap-box">
+    <h4>Two-part split (most students got part 1 only)</h4>
+    <ol>
+      <li><strong>Body A — Evolution + critical analysis:</strong> How India–CAR ties <strong>expanded</strong> (2012 policy → 2015 all-five PM visit → SCO 2017 → Ashgabat 2018 → summits/dialogues → defence/UPI/uranium steps) and what <strong>went wrong</strong> (connectivity deficit, low trade, China lead, Pakistan choke, slow projects, sanctions). “Critically” = positives <strong>and</strong> negatives on <strong>India’s relationship</strong>, not sugar-coated list.</li>
+      <li><strong>Body B — Significance of CARs as a region:</strong> G-4 importance of <strong>Central Asia</strong> in regional/global geopolitics (energy pivot, Russia–China–West competition, Afghan security, Eurasian connectivity). <strong>Do not</strong> repeat “importance for India” — that was the common error.</li>
+    </ol>
+  </div>
+  <ul>
+    <li><strong>Intro:</strong> recent high-level visit or connectivity headline — not bullet list of five countries.</li>
+    <li><strong>Conclusion:</strong> twin track — deepen implementation on India–CAR ties + leverage CARs’ rising weight in Eurasian order.</li>
+    <li><strong>Skills point:</strong> lecturer — keyword breaking beats memorising 150-word model answers; use AI for keywords after you understand the <strong>question frame</strong>.</li>
+  </ul>
+</section>
+
+<section id="resources">
+  <h2>Resource &amp; security partnership <span class="timestamp">Lecture 49</span></h2>
+  <p>Africa–China “pit-to-port” extraction vs local value-add lesson — apply to Central Asia so India is not seen as a <strong>resource burden</strong> importer only.</p>
+  <ul>
+    <li><strong>Develop resource partnership</strong> across chain: <strong>exploration → mining → processing → refining → manufacturing</strong> (especially <strong>critical minerals</strong>).</li>
+    <li><strong>KABIL</strong> (Khanij Bidesh India Ltd, PSU formed 2019 — lecturer; verify assets): overseas mineral blocks; lecturer notes slow investment cycles and cancelled mines in Africa/CAR — <strong>implementation pace</strong> is exam-worthy weakness.</li>
+    <li><strong>Promote security partnership</strong> (common CT concerns, Afghanistan, ISKP) and <strong>mini-laterals</strong>: India–EU–Central Asia; India–Japan–Central Asia; India–Gulf–Central Asia (connectivity + finance).</li>
+    <li>Prelims follow-up question flagged in class on related themes — tie to critical minerals static notes when published.</li>
+  </ul>
+</section>
+
+<section id="wayforward">
+  <h2>Way forward <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li>Energise <strong>INSTC + Chabahar + Ashgabat</strong>; air corridors; Trans-Caspian options.</li>
+    <li>Payment/local currency trade; export credit; private sector activation; <strong>$5 bn</strong> trade target.</li>
+    <li>Don’t copy BRI highways — pitch <strong>DPI, health, education, space, CT cooperation</strong>.</li>
+    <li><strong>Resource partnerships</strong> downstream (mining, processing); <strong>KABIL</strong> model for minerals.</li>
+    <li>Minilaterals: India–EU–CA, India–Japan–CA; sustained soft power.</li>
+  </ul>
+</section>
+
+<section id="detail-countries">
+  <h2>Country-by-country notes <span class="timestamp">Lectures 47, 49</span></h2>
+  <p class="gap-box" style="font-size:0.9em;">Small facts the lecturer dropped — skim or mine for examples; verify garbled dates.</p>
+  <h3>Kazakhstan</h3>
+  <ul>
+    <li>Oil, gas, rare earths, <strong>critical minerals</strong>, among world’s largest <strong>uranium</strong> producers.</li>
+    <li>Strong in combat sports at Asian Games (lecturer analogy with Uzbekistan).</li>
+    <li>Borders Russia &amp; China — classic swing state; <strong>KAZIND</strong> exercise.</li>
+  </ul>
+  <h3>Uzbekistan</h3>
+  <ul>
+    <li>Gold, uranium, natural gas; Samarkand/Bukhara tourism; Fergana–Mughal history.</li>
+    <li><strong>2026 uranium framework agreement</strong> (August — verify); UPI–QR cooperation flagged in visits.</li>
+    <li><strong>Dostlik</strong> exercise; comprehensive strategic partnership upgrade.</li>
+  </ul>
+  <h3>Turkmenistan</h3>
+  <ul>
+    <li>Natural gas giant; <strong>neutral</strong> foreign policy; non-SCO.</li>
+    <li><strong>TAPI</strong> origin; Indian terminal cited as <strong>Fazilka (Punjab)</strong> (verify).</li>
+    <li>Lecturer digression: marble capital buildings, authoritarian personality politics — not exam facts.</li>
+  </ul>
+  <h3>Tajikistan</h3>
+  <ul>
+    <li>Hydropower (HEP) potential; Persianate culture; harsh Taliban opposition.</li>
+    <li><strong>Wakhan corridor</strong> proximity; Russian security footprint.</li>
+  </ul>
+  <h3>Kyrgyzstan</h3>
+  <ul>
+    <li>HEP potential; Tian Shan/Pamir; <strong>Khanjar</strong>; Russian <strong>Kant</strong> airbase; only CAR without Afghan border.</li>
+  </ul>
+</section>
+
+<section id="connectivity-projects">
+  <h2>Connectivity projects — talking points <span class="timestamp">Lectures 47, 49</span></h2>
+  <ul>
+    <li><strong>INSTC</strong> — India–Iran–(Caspian/Russia) multimodal; lecturer signs agreement in class narrative — verify status.</li>
+    <li><strong>Chabahar</strong> — “greater use of Chabahar port” as repeated way-forward line; bypass Pakistan; complements Ashgabat corridor.</li>
+    <li><strong>Ashgabat Agreement (2018)</strong> — India accession; links Central Asia to <strong>Persian Gulf &amp; Indian Ocean</strong> via multimodal corridors (2018 Mains PYQ anchor).</li>
+    <li><strong>TAPI</strong> — stalled/security; still cite as aspirational gas line Turkmenistan→Afghanistan→Pakistan→India.</li>
+    <li><strong>Air corridors</strong> — high-value/low weight trade when land blocked.</li>
+    <li><strong>Trade deficit caution:</strong> lecturer warns — don’t confuse “low trade” with trade deficit keyword; different meanings.</li>
+    <li><strong>Lack of direct connectivity</strong> — standing weakness bullet (Pakistan denial, Iran sanctions, Afghanistan).</li>
+  </ul>
+</section>
+
+<section id="strengths-india">
+  <h2>Strengths of India–CAR relations (exam list) <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li><strong>Strategic balancing / equal distance</strong> — great-power competition may counterbalance excessive Russia–China influence (also can strengthen them — write balanced).</li>
+    <li><strong>Civilisational connect</strong> — Buddhism, Islam, Silk Route; soft power &amp; religious links.</li>
+    <li><strong>Absence of hegemonic baggage</strong> — unlike China (economic grip), Russia (big-brother), US (global reach); India not seen as seeking political-territorial dominance (lecturer framing).</li>
+    <li><strong>Energy agreements</strong> signed across republics.</li>
+    <li><strong>Gulf financing synergy</strong> — good UAE/Gulf ties help fund connectivity projects discussion.</li>
+    <li>Use <strong>strategic</strong> adjective cluster: depth, influence, connectivity, competition — examiner signalling.</li>
+  </ul>
+</section>
+
+<section id="challenges-expanded">
+  <h2>Challenges — expanded list <span class="timestamp">Lecture 49</span></h2>
+  <ul>
+    <li><strong>Great-power shadow</strong> — China BRI; Russia security role; US/EU Trans-Caspian interests.</li>
+    <li><strong>Internal diversity</strong> — regime types (Turkmenistan, Kazakhstan transitions — verify); not a unified CAR bloc.</li>
+    <li><strong>Low trade volume</strong> vs potential; private sector shy without corridors.</li>
+    <li><strong>Implementation lag</strong> on Chabahar/INSTC/Ashgabat vs summit rhetoric.</li>
+    <li><strong>Sanctions on Iran</strong> hurting Chabahar synergy.</li>
+    <li><strong>Afghanistan instability</strong> — terrorism, Taliban, ISKP spillover.</li>
+    <li><strong>Banking/payment frictions</strong> for traders.</li>
+    <li>CAR internal issues (lecturer trivia: Turkmenistan marble cities) — only if humanising intro, not data.</li>
+  </ul>
+</section>
+
+<section id="steps-numbered">
+  <h2>Steps by India — numbered chronology <span class="timestamp">Lecture 49</span></h2>
+  <ol>
+    <li><strong>Connect Central Asia Policy 2012</strong> — partnership &amp; combined development, not extractive optics.</li>
+    <li><strong>2015 PM visit — all five CARs in one tour</strong> (first PM ever); pre-dates peak Ladakh crisis; foundation of personal diplomacy.</li>
+    <li><strong>SCO membership 2017</strong> — institutionalised summit-level contact (“out of sight out of mind” problem solved).</li>
+    <li><strong>Ashgabat Agreement 2018</strong> — connectivity legal framework (also 2018 PYQ).</li>
+    <li><strong>Institutional architecture:</strong> India–Central Asia <strong>Summit</strong> (first 2022); <strong>FMs dialogue</strong>; <strong>Business Council</strong>.</li>
+    <li><strong>Connectivity projects</strong> — INSTC, Chabahar, air, digital/UPI pilots with Uzbekistan (verify).</li>
+    <li><strong>Security cooperation</strong> — drills (KAZIND, Khanjar, Dostlik); RATS/S CO adjacent CT info sharing; disaster relief diplomacy examples (Nepal 2015 contrast in lecture).</li>
+    <li><strong>Upgrade to CSP</strong> with Uzbekistan; <strong>SP → CSP</strong> language for exams.</li>
+    <li><strong>Annual trade target $5 billion</strong> (lecturer — verify year).</li>
+    <li><strong>MEA Central Asia division</strong> — bureaucratic capacity for follow-through.</li>
+  </ol>
+</section>
+
+<section id="pyq2024-template">
+  <h2>2024 PYQ — body paragraph checklist <span class="timestamp">Lecture 49</span></h2>
+  <p><strong>Part A — Evolution + critical:</strong></p>
+  <ul>
+    <li>Diplomatic evolution: 2012 policy → visits → summits → FMD → bilateral CSPs.</li>
+    <li>Economic evolution: trade, energy, minerals, connectivity projects, business council.</li>
+    <li>Strategic evolution: exercises, CT, airbase history (Ayni), dialogue on Afghanistan.</li>
+    <li>Critical leg: connectivity deficit, Pakistan choke, China lead, slow INSTC, sanctions, low investment.</li>
+  </ul>
+  <p><strong>Part B — Significance of CARs in regional/global geopolitics:</strong></p>
+  <ul>
+    <li>G-4 on the <strong>region</strong>: Eurasian hinge, energy plate, Russia–China–West intersection, Afghan security externality.</li>
+    <li>Global: multipolarity, Global South energy/minerals, stability of inner Asia affects IOR security.</li>
+    <li><strong>Do not</strong> rewrite “importance for India” here — common class mistake.</li>
+  </ul>
+  <p><strong>Intro/conclusion tips:</strong> recent Uzbek/Kazakh visit or connectivity headline; conclusion twin-track implementation + regional stability.</p>
+</section>
+
+<section id="small-concepts">
+  <h2>Small concepts &amp; cross-links <span class="timestamp">Lectures 47–49</span></h2>
+  <ul>
+    <li><strong>Complementarity</strong> — CAR resources vs India’s services/pharma/IT/DPI.</li>
+    <li><strong>Reconnect vs first contact</strong> — Partition/POK cut land bridge; “silken bonds” 2012 phrase.</li>
+    <li><strong>Trans-Atlantic vs trans-Pacific</strong> (L47) — same “which way is world trade tilting?” logic as CAR importance in GS-1 society questions.</li>
+    <li><strong>Dagestan/Khabib anecdote</strong> — Russian soft power with Muslim regions (optional illustration only).</li>
+    <li><strong>Mamallapuram / Mahabalipuram</strong> — prelims place-name trap (informal summit).</li>
+    <li><strong>Double-landlocked:</strong> Uzbekistan — prelims favourite.</li>
+    <li><strong>Link Class 29 SCO</strong> for multilateral + bilateral CAR engagement.</li>
+    <li><strong>Link Class 33 BRICS</strong> for Global South institutional comparison.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">Which Central Asian country is formally neutral and not an SCO member?</div>
+    <div class="options"><div class="option">A. Uzbekistan</div><div class="option correct">B. Turkmenistan</div><div class="option">C. Kazakhstan</div><div class="option">D. Tajikistan</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span></div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">Which CAR does NOT share a border with Afghanistan?</div>
+    <div class="options"><div class="option correct">A. Kyrgyzstan</div><div class="option">B. Tajikistan</div><div class="option">C. Uzbekistan</div><div class="option">D. Turkmenistan</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> KK mnemonic.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">Among the five CARs, which is double-landlocked (surrounded only by landlocked states)?</div>
+    <div class="options"><div class="option">A. Kazakhstan</div><div class="option correct">B. Uzbekistan</div><div class="option">C. Turkmenistan</div><div class="option">D. Kyrgyzstan</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Lecturer flagged; confirm with atlas.</div></div>
+  <div class="mcq-card"><div class="q-num">Q4</div><div class="q-text">Ashgabat Agreement primarily aims at:</div>
+    <div class="options"><div class="option">A. SAARC trade</div><div class="option correct">B. Multimodal transport linking Central Asia to the Persian Gulf and beyond</div><div class="option">C. NATO logistics</div><div class="option">D. Mekong connectivity</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span></div></div>
+  <div class="mcq-card"><div class="q-num">Q5</div><div class="q-text">Connect Central Asia policy was announced in:</div>
+    <div class="options"><div class="option">A. 2005</div><div class="option correct">B. 2012</div><div class="option">C. 2017</div><div class="option">D. 2022</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span></div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>CARs</dt><dd>Five post-1991 republics: KZ, KG, TJ, TM, UZ.</dd></div>
+    <div class="glossary-term"><dt>INSTC</dt><dd>International North–South Transport Corridor via Iran to Russia/Central Asia.</dd></div>
+    <div class="glossary-term"><dt>TAPI</dt><dd>Turkmenistan–Afghanistan–Pakistan–India gas pipeline.</dd></div>
+    <div class="glossary-term"><dt>Wakhan corridor</dt><dd>Narrow Afghan strip between Tajikistan and Pakistan.</dd></div>
+    <div class="glossary-term"><dt>Connect Central Asia</dt><dd>India’s 2012 regional engagement policy.</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice</h2>
+  <ul>
+    <li>One <strong>map</strong> + one <strong>G-4 table</strong> per answer; anchor <strong>2024 PYQ</strong> structure.</li>
+    <li>Pair this class with <strong>Class 29 SCO</strong> and <strong>static/car-static.html</strong>.</li>
+    <li>Contemplate PYQs the evening before class (lecturer method).</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><ul>
+    <li>Trade ~$2 bn; $5 bn by 2030 target; Ashgabat member list; uranium framework dates; India–CA Summit 2022; double-landlocked states list.</li>
+  </ul></div>
+</section>
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-09-09_class29-sco/notes.html">Class 29</a>. Static: <a href="../static/car-static.html">CARs</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>

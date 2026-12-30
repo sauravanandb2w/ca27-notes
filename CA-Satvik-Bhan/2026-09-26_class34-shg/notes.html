@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 34: SHG livelihoods</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 34 — Self Help Groups (SHGs): Microfinance, Livelihoods and Governance (Satvik Bhan · 26 Sep – 1 Oct 2026)</h1>
+  <div class="meta">
+    <span>Sources (merged): lectures 57–60 — SHG &amp; parts 2–4 (26-09, 30-09, 01-10-2026); <a href="https://youtu.be/NSCf1t-ZHnE">57</a> · <a href="https://youtu.be/_-PUxGwQ8gM">58</a> · <a href="https://youtu.be/Z9Vv2hXhLVs">59</a> · <a href="https://youtu.be/M3SraaVyQ0o">60</a></span> &middot;
+    <span>GS-2 Governance / Social Justice · women empowerment cluster</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p>(1) <strong>Development &amp; SDG</strong> framing; (2) <strong>PYQs</strong> — SHGs vs gender–poverty–malnutrition cycle; asset creation; promotion measures; SHG–bank linkage benefits; socio-cultural hurdles; scrutiny of microfinance/SHGs; (3) <strong>definition &amp; characteristics</strong>; (4) <strong>microfinance &amp; SHG–bank linkage (SBLP)</strong>; (5) <strong>DAY-NRLM / Jeevika</strong> and state models; (6) <strong>benefits</strong> (economic, social, political mobilisation); (7) <strong>issues</strong> — patriarchy, elite capture, loan decisions, market linkages; (8) <strong>government steps &amp; brands</strong>; (9) <strong>way forward</strong>.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#pyq">PYQs and answer frames</a></li>
+    <li><a href="#concept">Definition and characteristics</a></li>
+    <li><a href="#panchasutra">Panchasutra and low NPA</a></li>
+    <li><a href="#micro">Microfinance and SBLP</a></li>
+    <li><a href="#importance">Importance — six heads</a></li>
+    <li><a href="#nrlm">DAY-NRLM and state missions</a></li>
+    <li><a href="#benefits">Benefits — detailed economic chain</a></li>
+    <li><a href="#cases">Case studies and international interest</a></li>
+    <li><a href="#finance-challenges">Financial challenges (banks’ view)</a></li>
+    <li><a href="#issues">Governance &amp; market challenges</a></li>
+    <li><a href="#steps">Government steps — NRLM &amp; schemes</a></li>
+    <li><a href="#policy-shift">Policy shift — beyond formation</a></li>
+    <li><a href="#wayforward">Way forward</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li><strong>SHGs</strong> are small (<strong>~10–20</strong> members, often women) collectives practising <strong>regular savings + internal lending + collective guarantee</strong> before bank credit.</li>
+    <li><strong>Policy spine:</strong> <strong>SHG–Bank Linkage Programme (NABARD, from 1992)</strong> under broader <strong>DAY-NRLM</strong> (Deendayal Antyodaya Yojana — National Rural Livelihoods Mission).</li>
+    <li><strong>Exam cluster:</strong> SHGs break vicious cycles of <strong>gender inequality, poverty, male malnutrition neglect</strong>; create assets and income security; need <strong>scrutiny</strong> because husbands/elites hijack decisions and microfinance can over-indebt.</li>
+    <li><strong>Biggest lecturer emphasis:</strong> backward states (Bihar <strong>Jeevika</strong>, Rajasthan etc.) — <strong>political mobilisation</strong> of women (EC engagement story, liquor ban politics — verify claims).</li>
+    <li><strong>Forward agenda:</strong> SHG-led <strong>market linkages</strong>, e-commerce/onboarding (ONDC/OHO-style examples in L60), state <strong>SHG brands</strong>, federations (CLF/VO), not just credit.</li>
+  </ul></div>
+</section>
+
+<section id="pyq">
+  <h2>PYQs and answer frames <span class="timestamp">Lecture 57</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 220" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">PYQ CLUSTER (LECTURE 57)</text><rect x="8" y="48" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="76.8" text-anchor="middle" font-size="8" fill="#0c447c" font-weight="bold">Vicious cycle: gender, poverty, nutrition</text><rect x="236" y="48" width="220" height="52" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="346.0" y="76.8" text-anchor="middle" font-size="8" fill="#1f4d37" font-weight="bold">Assets &amp; income security</text><rect x="464" y="48" width="220" height="52" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="574.0" y="76.8" text-anchor="middle" font-size="8" fill="#6b4f15" font-weight="bold">Promotion measures</text><rect x="8" y="110" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="138.8" text-anchor="middle" font-size="8" fill="#0c447c" font-weight="bold">SBLP benefits</text><rect x="236" y="110" width="220" height="52" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="346.0" y="138.8" text-anchor="middle" font-size="8" fill="#1f4d37" font-weight="bold">Socio-cultural hurdles</text><rect x="464" y="110" width="220" height="52" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="574.0" y="138.8" text-anchor="middle" font-size="8" fill="#6b4f15" font-weight="bold">Scrutiny of microfinance</text></svg><figcaption>Fig. 1 - SHG PYQ angles</figcaption></figure>
+  <ul>
+    <li><strong>Women SHGs vs vicious cycle</strong> (gender equality, poverty, male nutrition) — argue SHGs give income + voice + nutrition awareness; cite NHM/ICDS convergence cautiously.</li>
+    <li><strong>Asset creation &amp; income security</strong> — livestock (Pashu Sakhi), micro-enterprise, landless livelihoods.</li>
+    <li><strong>Role &amp; measures for promotion</strong> — NRLM, interest subvention, training, bank targets, SHPI institutions.</li>
+    <li><strong>SHG–bank linkage benefits</strong> — collateral substitute, group discipline, lower transaction cost, financial inclusion (same benefits bucket as “benefits of SHGs”).</li>
+    <li><strong>Socio-cultural hurdles</strong> — mobility, caste, husband controlling loan; meetings clash with care work; answer must acknowledge then rebut with evidence.</li>
+    <li><strong>Scrutiny of microfinance &amp; SHGs</strong> — over-indebt, multiple membership, elite capture, ghost SHGs; reforms: grading, digitisation, social audit.</li>
+    <li><strong>Structure taught:</strong> intro (definition) → characteristics → microfinance/SBLP → SHG as development alternative → case studies → issues → steps → way forward.</li>
+  </ul>
+</section>
+
+<section id="concept">
+  <h2>Definition and characteristics <span class="timestamp">Lectures 57–58</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 240" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">SHG LADDER (NRLM)</text><rect x="8" y="48" width="220" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="118.0" y="66.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">SHG</text><text x="118.0" y="79.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">10–20 members</text><text x="118.0" y="91.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">savings + credit</text><rect x="240" y="48" width="220" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="73.075" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Village Org</text><text x="350.0" y="85.575" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">(VO)</text><rect x="472" y="48" width="220" height="56" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.0" y="73.075" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">CLF</text><text x="582.0" y="85.575" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">federation</text><rect x="8" y="120" width="684" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="145.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">Bank credit via SHG–Bank Linkage (NABARD)</text><rect x="8" y="176" width="684" height="44" rx="7" fill="#ffffff" stroke="#57606a" stroke-width="1.5"/><text x="350.0" y="201.325" text-anchor="middle" font-size="9.5" fill="#1f2328" font-weight="bold">Cadres: Pashu Sakhi / Bank Sakhi / Kisan Sakhi</text></svg><figcaption>Fig. 2 - SHG structure and linkage</figcaption></figure>
+  <ul>
+    <li><strong>Definition (exam):</strong> voluntary association for <strong>self-help and mutual help</strong> — pooled savings, internal lending, collective action on livelihoods/social issues.</li>
+    <li><strong>Size &amp; composition:</strong> commonly up to <strong>20</strong> members; homogeneity helps trust but can reinforce caste pockets — issue for scrutiny answers.</li>
+    <li><strong>Graduation ladder:</strong> SHG → <strong>Village Organisation (VO)</strong> → <strong>Cluster Level Federation (CLF)</strong> (NRLM architecture — verify acronyms in your notes).</li>
+    <li><strong>Promoted entities:</strong> SHPI (SHG promoting institutions) — NGOs, banks, community cadres; quality of promotion determines repayment culture.</li>
+    <li><strong>Not every women’s collective is SHG</strong> — lecturer: PM sometimes distinguishes formal SHG from other sakhi groups; precision matters in governance answers.</li>
+    <li>Historical roots: pilot SHGs in <strong>1970s</strong>; scale-up via NABARD linkage in <strong>1992</strong> (lecturer timeline — verify).</li>
+    <li><strong>Class flow:</strong> intro → characteristics → microfinance/SHG → SHG as <strong>alternative development model</strong> → case studies → importance → pitfalls → measures.</li>
+  </ul>
+</section>
+
+<section id="panchasutra">
+  <h2>Panchasutra and credit discipline <span class="timestamp">Lectures 57–58</span></h2>
+  <ul>
+    <li><strong>Panchasutra</strong> — five norms taught with SHG characteristics (regular meetings, savings discipline, rotation of leadership, etc. — match your class notes sheet).</li>
+    <li><strong>Low NPAs:</strong> lecturer cites SHG bank portfolio NPA around <strong>1.7%</strong> only (verify NABARD report) — use in “why scrutiny still needed” contrast.</li>
+    <li>Group liability + peer screening explains better repayment vs individual poor women without collateral history.</li>
+  </ul>
+</section>
+
+<section id="micro">
+  <h2>Microfinance and SHG–bank linkage <span class="timestamp">Lectures 57–58</span></h2>
+  <ul>
+    <li><strong>Logic:</strong> poor cannot borrow individually → group liability + peer pressure + savings discipline → bank lends to group account.</li>
+    <li><strong>NABARD</strong> anchors RBI-directed linkage; banks meet priority-sector and financial inclusion goals.</li>
+    <li><strong>Benefits:</strong> financial inclusion, productive credit (goats, sewing, food processing), consumption smoothing, reduced moneylender dependence.</li>
+    <li><strong>Risks (scrutiny PYQ):</strong> multiple loans across MFIs, interest burden, coercive recovery (historical microfinance crisis lessons); need dashboards and credit bureau discipline.</li>
+    <li><strong>Keyword:</strong> SHG–bank linkage benefits ≈ SHG benefits in UPSC framing (lecturer explicit).</li>
+  </ul>
+</section>
+
+<section id="nrlm">
+  <h2>DAY-NRLM and state missions <span class="timestamp">Lectures 57–59</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">DAY-NRLM SPINE</text><rect x="8" y="48" width="684" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="79.5" text-anchor="middle" font-size="10" fill="#1f4d37" font-weight="bold">MoRD → DAY-NRLM → SHG/VO/CLF → livelihoods + bank linkage + interest subvention</text><rect x="8" y="112" width="684" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="135.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">State missions: Jeevika (Bihar), others — case study in answers</text></svg><figcaption>Fig. 3 - NRLM architecture</figcaption></figure>
+  <ul>
+    <li><strong>DAY-NRLM</strong> — umbrella for rural livelihoods; SHGs are implementation units; interest subvention, capacity building, cadre (community resource persons).</li>
+    <li><strong>Bihar Jeevika</strong> — lecturer’s flagship case: scale, women's social capital, election mobilisation request by CEC (verify); model studied domestically and abroad.</li>
+    <li><strong>Telangana/Andhra SHG tradition</strong> — federation politics, rural credit history (lecturer references sakhi networks — verify state programmes).</li>
+    <li><strong>Urban angle (L58–60):</strong> DAY-NULM urban SHGs for street vendors, residual poverty pockets; Delhi govt SHG-run shops (ORN halwai shop example — verify).</li>
+    <li><strong>Livelihood intermediates:</strong> Pashu Sakhi, Kisan Sakhi, Bank Sakhi/BC Sakhi — last-mile service delivery via SHG members.</li>
+  </ul>
+</section>
+
+<section id="importance">
+  <h2>Importance — six examination heads <span class="timestamp">Lecture 58</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">IMPORTANCE — SIX HEADS (CLASS 58)</text><rect x="8" y="48" width="220" height="44" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="73.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Economic</text><rect x="236" y="48" width="220" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="346.0" y="73.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Social</text><rect x="464" y="48" width="220" height="44" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="574.0" y="73.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">Political</text><rect x="8" y="104" width="220" height="44" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="129.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">International</text><rect x="236" y="104" width="220" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="346.0" y="129.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Environmental</text><rect x="464" y="104" width="220" height="44" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="574.0" y="129.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">Disaster resilience</text></svg><figcaption>Fig. 4 - SHG importance framework</figcaption></figure>
+  <ol>
+    <li><strong>Economic</strong> (sequential chain below)</li>
+    <li><strong>Social empowerment</strong></li>
+    <li><strong>Political empowerment</strong></li>
+    <li><strong>International / development diplomacy</strong></li>
+    <li><strong>Environmental / climate</strong></li>
+    <li><strong>Disaster management / community resilience</strong> — keywords: <em>community-based resilience</em>, mainstreaming DRR; DM asks SHG map in floods (Bihar Bhoot-Koshi example — verify).</li>
+  </ol>
+</section>
+
+<section id="benefits">
+  <h2>Benefits — economic chain and beyond <span class="timestamp">Lectures 58–59</span></h2>
+  <p><strong>Economic impact sequence (exam diagram):</strong></p>
+  <ul>
+    <li><strong>Financial inclusion</strong> via <strong>savings/thrift</strong> → <strong>internal credit</strong> → <strong>credit culture</strong> → <strong>bank credit</strong> → shift from pure consumption to <strong>working capital &amp; micro-enterprise investment</strong> (not entrepreneurship day one).</li>
+    <li><strong>Risk pooling / institutionalised risk control</strong> — group absorbs shocks; reduces moneylender dependence.</li>
+    <li><strong>Inclusion, institutionalised risk control, moneylender replacement</strong> — three benefit bullets named in class (L58).</li>
+    <li><strong>Livelihoods:</strong> grocery shops, embroidery, pickles, solar, drones (Drone Didi), cattle (Pashu Sakhi) — tie to asset creation PYQ.</li>
+    <li><strong>Social:</strong> cohesion, literacy, confidence, health/nutrition behavioural change.</li>
+    <li><strong>Political:</strong> cohesion in society, visibility in panchayat processes, better scheme implementation on ground, <strong>political empowerment</strong> separate head (Har Ghar Tiranga-type participation examples — verify).</li>
+    <li><strong>Technological:</strong> SHG members on smartphones, digital payments — optional fourth “impact” column in advanced answers.</li>
+    <li><strong>International:</strong> Malawi/Rwanda/Uganda study tours; model as soft power.</li>
+    <li><strong>Climate:</strong> forestry, water harvesting SHG-led activities when question widens.</li>
+  </ul>
+</section>
+
+<section id="cases">
+  <h2>Case studies <span class="timestamp">Lectures 57, 60</span></h2>
+  <ul>
+    <li><strong>Jeevika (Bihar):</strong> election mobilisation, large membership, political economy effects — verify numbers.</li>
+    <li><strong>Rajasthan:</strong> backward-region mobilisation cited alongside Bihar.</li>
+    <li><strong>Market linkage (L60):</strong> onboarding SHG products on platforms; without demand, SHGs “exist only on paper”; need branding and logistics.</li>
+    <li><strong>State SHG brands:</strong> Maharashtra example (<strong>APLI</strong> / similar — lecturer asked class; verify official brand names per state).</li>
+    <li>Prepare <strong>one home-state</strong> SHG success + one failure story for interview/mains garnish.</li>
+  </ul>
+</section>
+
+<section id="finance-challenges">
+  <h2>Financial challenges — bank and member constraints <span class="timestamp">Lecture 59</span></h2>
+  <ul>
+    <li><strong>High transaction cost</strong> for banks on small SHG loans vs lending to established male-owned shops — monitoring/admin burden.</li>
+    <li><strong>Delayed disbursement</strong> — bureaucratic delay, heavy documentation/KYC when manager insists on perfect files.</li>
+    <li><strong>Poor repayment capacity</strong> — limited village income opportunities; not always SHG’s “fault” but caps outcomes.</li>
+    <li><strong>Low financial literacy</strong> → default or <strong>over-borrowing</strong> across MFIs/SHGs → NPA risk.</li>
+    <li><strong>Credit linkage gap:</strong> forming SHG is easy; <strong>linking</strong> to bank remains bottleneck (NITI study referenced — verify).</li>
+    <li><strong>Regional divide</strong> in SHG bank credit (lecturer — north-east vs others; verify data).</li>
+  </ul>
+</section>
+
+<section id="issues">
+  <h2>Governance, market and scrutiny themes <span class="timestamp">Lectures 57–60</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">BENEFITS VS ISSUES</text><rect x="8" y="48" width="336" height="100" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="176.0" y="88.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Benefits</text><text x="176.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">economic + social +</text><text x="176.0" y="113.825" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">political mobilisation</text><rect x="356" y="48" width="336" height="100" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="524.0" y="88.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Issues</text><text x="524.0" y="101.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">patriarchy, elite capture,</text><text x="524.0" y="113.825" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">market link failure</text><rect x="8" y="160" width="684" height="32" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="179.5" text-anchor="middle" font-size="10" fill="#0c447c" font-weight="bold">Forward: federations + branding + e-commerce offtake</text></svg><figcaption>Fig. 5 - Benefits and scrutiny themes</figcaption></figure>
+  <ul>
+    <li><strong>Patriarchy:</strong> husbands control loan use; women attend meetings irregularly due to care burden.</li>
+    <li><strong>Caste/geography:</strong> exclusion within village; elite capture of leadership posts.</li>
+    <li><strong>SHG decisions on loans</strong> — peer pressure, favouritism, political patronage (L60 SHG loan decision theme).</li>
+    <li><strong>Elite + local power</strong> capture federations; SHGs exist formally but dominated by contractors/panchayat elites.</li>
+    <li><strong>Market failures:</strong> no offtake for SHG products; weak packaging; dependence on melas/fairs.</li>
+    <li><strong>Urban mismatch:</strong> schemes not tailored to specific SHG member needs in cities (lecturer).</li>
+    <li><strong>Education divide:</strong> SHGs may not reach most marginal without targeted SHPI support (lecturer).</li>
+    <li><strong>SHG loan decisions</strong> — transparency, elite influence, disruption when leaders change (L60).</li>
+    <li><strong>Weak demand</strong> for SHG products; branding gap; local elites capture federations.</li>
+    <li><strong>Mobile phone dependency</strong> for digitised governance — access gaps.</li>
+    <li><strong>Need for scrutiny:</strong> mutual microfinance + SHG — fraud ghost groups, multiple membership, audit social performance.</li>
+    <li><strong>Functional vs structural challenges</strong> vocabulary from class (L58) — use in mains intros.</li>
+  </ul>
+</section>
+
+<section id="steps">
+  <h2>Government steps — DAY-NRLM umbrella &amp; schemes <span class="timestamp">Lecture 60</span></h2>
+  <p>Exam flow: lead with <strong>Deendayal Antyodaya Yojana — NRLM</strong> (flagship like NHM), then sub-schemes. Lecturer marks some lists <strong>“not to be used verbatim in exam”</strong> — use as memory buckets only.</p>
+  <ul>
+    <li><strong>Aspirational goal:</strong> <strong>₹1 lakh per annum income</strong> for SHG members (verify policy document).</li>
+    <li><strong>FLFPR link:</strong> Viksit Bharat narrative — raise female labour force participation (compare China ~60% vs India ~35–40% — verify).</li>
+    <li><strong>Startup Village Entrepreneurship Programme (SVVEP / SWEEP)</strong> — non-farm micro enterprise support.</li>
+    <li><strong>Micro Enterprise Development Programme</strong> — nano enterprises: finance, skill, <strong>market linkages</strong>.</li>
+    <li><strong>One-stop facility</strong> for growth-stage nano enterprises.</li>
+    <li><strong>Cluster Development Programme</strong> — artisan / sector-specific clusters.</li>
+    <li><strong>Aajeevika Grameen Express Yojana</strong> — SHG members operate vehicles (e-rickshaw rural transport model in lecture).</li>
+    <li><strong>Marketing:</strong> <strong>Saras</strong> collection (MoRD + GeM / government e-marketplace collaboration — verify); <strong>ONDC</strong> onboarding; state melas.</li>
+    <li><strong>Interest subvention</strong>; SHG-Bank Linkage via <strong>NABARD</strong>; Bank Sakhi/BC Sakhi; Pashu Sakhi.</li>
+    <li><strong>DAY-NULM</strong> for urban SHG / street vendors parallel track.</li>
+  </ul>
+</section>
+
+<section id="policy-shift">
+  <h2>Policy shift — from headcount to livelihoods <span class="timestamp">Lecture 60</span></h2>
+  <ul>
+    <li>Enough SHGs formed — shift to <strong>livelihood diversification</strong>, <strong>livelihood security</strong>, <strong>asset formation</strong>, market access.</li>
+    <li>Do not chase only <strong>SHG formation targets</strong>; quality, federation strength, and offtake matter.</li>
+    <li><strong>SHG brands</strong> by states (Maharashtra <strong>Apli</strong> etc. — verify) for product differentiation.</li>
+    <li>Next class topic flagged: <strong>NGOs</strong> (post-SHG governance module).</li>
+  </ul>
+</section>
+
+<section id="wayforward">
+  <h2>Way forward <span class="timestamp">Lectures 59–60</span></h2>
+  <ul>
+    <li>Move from <strong>credit-only</strong> to <strong>market-linked livelihoods</strong> (forward linkages, FPO convergence).</li>
+    <li>Strengthen <strong>federations</strong> with democratic rotation; social audit + geo-tagging of assets.</li>
+    <li>Gender-intentional design — childcare at meetings, male engagement where needed, legal awareness.</li>
+    <li>Integrate with <strong>nutrition, health, WASH</strong> missions (horizontal coordination frame from Class 32).</li>
+    <li>State <strong>SHG brands</strong> + quality certification; reduce local elite middlemen.</li>
+    <li>Responsible microfinance regulation; avoid duplicate lending across SHG/MFI/JLG.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">SHG–Bank Linkage Programme is primarily associated with:</div>
+    <div class="options"><div class="option correct">A. NABARD</div><div class="option">B. SIDBI only</div><div class="option">C. SEBI</div><div class="option">D. NITI Aayog alone</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> Banks lend; NABARD catalyses linkage.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">National Rural Livelihoods Mission is implemented under:</div>
+    <div class="options"><div class="option">A. Ministry of Agriculture</div><div class="option correct">B. Ministry of Rural Development (DAY-NRLM)</div><div class="option">C. Ministry of WCD only</div><div class="option">D. Ministry of Finance</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Verify current ministry nomenclature.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">Typical SHG size promoted under linkage norms is about:</div>
+    <div class="options"><div class="option">A. 5 members</div><div class="option correct">B. 10–20 members</div><div class="option">C. 50 members</div><div class="option">D. 100 members</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Verify NABARD norms.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>SBLP</dt><dd>SHG–Bank Linkage Programme.</dd></div>
+    <div class="glossary-term"><dt>DAY-NRLM</dt><dd>Deendayal Antyodaya Yojana — National Rural Livelihoods Mission.</dd></div>
+    <div class="glossary-term"><dt>SHPI</dt><dd>Self-help group promoting institution.</dd></div>
+    <div class="glossary-term"><dt>CLF</dt><dd>Cluster-level federation of SHGs.</dd></div>
+    <div class="glossary-term"><dt>Jeevika</dt><dd>Bihar state rural livelihoods mission (BRLPS).</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice</h2>
+  <ul>
+    <li>Memorise <strong>8 PYQ angles</strong> from lecture 57; practise one <strong>scrutiny</strong> and one <strong>benefits</strong> answer.</li>
+    <li>Draw <strong>SHG → VO → CLF → bank</strong> ladder once.</li>
+    <li>Pair with <strong>shg-static.html</strong>; read NRLM dashboard for your state.</li>
+    <li>NGO topic flagged as <strong>next class</strong> after SHG block (lecturer).</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><ul>
+    <li>SHG counts (14 lakh+ promoted — garbled in captions); interest subvention rate; Jeevika/EC anecdote; state brand names (APLI etc.).</li>
+    <li>Scheme names from Budget 2027 segment if class continues in recordings not yet transcribed.</li>
+    <li>Delhi ORN SHG shop policy details.</li>
+  </ul></div>
+</section>
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-09-24_class33-brics/notes.html">Class 33</a>. Static: <a href="../static/shg-static.html">SHG</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+</body>
+</html>
