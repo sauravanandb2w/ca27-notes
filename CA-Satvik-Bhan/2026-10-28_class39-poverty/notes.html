@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satvik Bhan CA — Class 39: Poverty</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #faf9f6;
+    color: #1f2328;
+    margin: 0;
+    padding: 0 0 80px;
+    line-height: 1.6;
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 2px solid #1d5b8b;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Arial, sans-serif;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #d8d2c6;
+    background: #fff;
+    cursor: pointer;
+    color: #1f2328;
+  }
+  .toolbar button:hover { background: #e6f1fb; border-color: #1d5b8b; }
+  .toolbar button.active { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .toolbar .save-btn { background: #2f6b4f; color: #fff; border-color: #2f6b4f; margin-left: auto; }
+  .toolbar .save-btn:hover { background: #24543e; }
+  .toolbar .status { font-size: 12px; color: #57606a; margin-left: auto; padding-right: 8px; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 30px 20px; }
+  header { border-bottom: 3px solid #1d5b8b; padding-bottom: 20px; margin-bottom: 30px; }
+  header h1 { font-size: 1.6em; margin: 0 0 6px; color: #1d5b8b; }
+  header .meta { color: #57606a; font-size: 0.95em; font-family: Arial, sans-serif; }
+  section { margin-bottom: 42px; }
+  h2 { font-size: 1.4em; color: #1d5b8b; border-left: 4px solid #1d5b8b; padding-left: 12px; margin-bottom: 14px; }
+  h3 { font-size: 1.12em; margin: 22px 0 8px; }
+  p { margin: 10px 0; }
+  .summary-box { background: #e6f1fb; border-radius: 8px; padding: 18px 22px; font-size: 0.98em; }
+  ul, ol.answers { padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .timestamp { font-family: 'Courier New', monospace; font-size: 0.78em; color: #57606a; background: #e2ddd4; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+  .quote-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 6px; padding: 14px 18px; margin: 14px 0; }
+  .quote-card .q { font-style: italic; font-size: 1.05em; }
+  .quote-card .attrib { font-family: Arial, sans-serif; font-size: 0.85em; color: #57606a; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.95em; background: #fff; }
+  th, td { border: 1px solid #e2ddd4; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #e6f1fb; font-family: Arial, sans-serif; font-size: 0.88em; }
+  .gap-box { background: #eef4f0; border: 1px solid #cfe3d6; border-radius: 8px; padding: 16px 20px; margin-top: 16px; font-size: 0.95em; }
+  .gap-box h4 { margin: 0 0 8px; color: #2f6b4f; font-family: Arial, sans-serif; font-size: 0.95em; }
+  .exam-tip { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 20px; margin: 14px 0; font-size: 0.95em; }
+  .exam-tip::before { content: "Exam strategy: "; font-weight: bold; font-family: Arial, sans-serif; }
+  .term-box { background: #fdf3f3; border: 1px solid #ecd4d4; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .term-box strong { color: #8b3a3a; }
+  .data-box { background: #f3f0fb; border: 1px solid #ddd6f0; border-radius: 8px; padding: 12px 16px; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 0.9em; }
+  footer { margin-top: 60px; border-top: 1px solid #e2ddd4; padding-top: 16px; color: #57606a; font-size: 0.82em; font-family: Arial, sans-serif; }
+  .toc {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 22px;
+    margin-bottom: 36px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+  }
+  .toc h2 { font-size: 1em; margin: 0 0 10px; border: none; padding: 0; color: #1d5b8b; text-transform: uppercase; letter-spacing: 0.04em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 20px; }
+  .toc a { color: #1f2328; text-decoration: none; }
+  .toc a:hover { color: #1d5b8b; text-decoration: underline; }
+  details.collapse-section {
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    background: #fff;
+    margin: 14px 0;
+    padding: 0;
+  }
+  details.collapse-section summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 0.92em;
+    color: #1d5b8b;
+    list-style: none;
+  }
+  details.collapse-section summary::-webkit-details-marker { display: none; }
+  details.collapse-section summary::before { content: "▸ "; }
+  details.collapse-section[open] summary::before { content: "▾ "; }
+  details.collapse-section .collapse-body { padding: 4px 16px 16px; }
+  .glossary-term {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .glossary-term:last-child { border-bottom: none; }
+  .glossary-term dt { font-weight: bold; color: #8b3a3a; min-width: 220px; flex-shrink: 0; font-family: Arial, sans-serif; font-size: 0.9em; }
+  .glossary-term dd { margin: 0; }
+
+  mark.user-highlight { background: #fff176; padding: 1px 2px; border-radius: 2px; }
+  u.user-underline { text-decoration: underline; text-decoration-color: #1d5b8b; text-decoration-thickness: 2px; }
+  .user-note {
+    background: #e6f1fb;
+    border: 1px solid #85b7eb;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #0c447c;
+    position: relative;
+  }
+  .user-note .note-label { font-weight: bold; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+  .user-note .del-note { position: absolute; top: 6px; right: 8px; cursor: pointer; border: none; background: none; color: #0c447c; font-size: 14px; font-family: Arial, sans-serif; }
+  #note-input-box {
+    position: fixed;
+    display: none;
+    background: #fff;
+    border: 2px solid #1d5b8b;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 100;
+    font-family: Arial, sans-serif;
+  }
+  #note-input-box textarea { width: 240px; height: 60px; font-family: Arial, sans-serif; font-size: 13px; border: 1px solid #d8d2c6; border-radius: 4px; padding: 6px; }
+  #note-input-box .note-actions { margin-top: 6px; display: flex; gap: 6px; justify-content: flex-end; }
+  #note-input-box button { font-size: 12px; padding: 5px 10px; border-radius: 4px; border: 1px solid #d8d2c6; background: #fff; cursor: pointer; }
+  #note-input-box button.primary { background: #1d5b8b; color: #fff; border-color: #1d5b8b; }
+  .content-target::selection { background: #ffe082; }
+  .board-caption { font-family: Arial, sans-serif; font-size: 0.82em; color: #57606a; margin-top: -8px; margin-bottom: 14px; }
+  .arcs-box {
+    background: #fff;
+    border: 1px solid #e2ddd4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .arcs-box h4 { margin: 0 0 10px; color: #1d5b8b; font-family: Arial, sans-serif; font-size: 0.98em; }
+  .recall-q { margin-bottom: 14px; }
+  .recall-q p.q-text { font-weight: bold; margin: 0 0 6px; }
+  .recall-q details { border: none; margin: 0; }
+  .recall-q summary { font-family: Arial, sans-serif; font-size: 0.82em; color: #1d5b8b; cursor: pointer; list-style: none; padding: 2px 0; }
+  .recall-q summary::-webkit-details-marker { display: none; }
+  .recall-q summary::before { content: "Show answer \25B8 "; }
+  .recall-q details[open] summary::before { content: "Hide answer \25BE "; }
+  .recall-q .ans { background: #eef4f0; border-radius: 6px; padding: 8px 12px; margin-top: 6px; font-size: 0.95em; }
+  .spacing-tracker { font-family: Arial, sans-serif; font-size: 0.92em; }
+  .spacing-tracker table { margin: 8px 0; }
+  .spacing-tracker input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  .mnemonic-box { background: #fff7e6; border: 1px solid #f0dba8; border-radius: 8px; padding: 14px 18px; margin: 10px 0; }
+  .mnemonic-box h4 { margin: 0 0 6px; color: #8b5a1d; font-family: Arial, sans-serif; font-size: 0.92em; }
+  .applic-table td.gs-tag { font-family: Arial, sans-serif; font-weight: bold; font-size: 0.85em; white-space: nowrap; }
+  .applic-table .prelims-badge, .applic-table .mains-badge {
+    display: inline-block; font-family: Arial, sans-serif; font-size: 0.72em; font-weight: bold;
+    padding: 2px 8px; border-radius: 10px; margin-right: 4px;
+  }
+  .prelims-badge { background: #eaf3de; color: #3b6d11; }
+  .mains-badge { background: #e6f1fb; color: #1d5b8b; }
+  #fallback-help {
+    position: fixed;
+    display: none;
+    top: 60px;
+    right: 20px;
+    max-width: 320px;
+    background: #fff;
+    border: 2px solid #993c1d;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    z-index: 200;
+  }
+  .mcq-card { background: #fff; border: 1px solid #e2ddd4; border-left: 4px solid #1d5b8b; border-radius: 8px; padding: 16px 20px; margin: 14px 0; }
+  .mcq-card .q-num { font-family: Arial, sans-serif; font-weight: bold; color: #1d5b8b; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .mcq-card .q-text { font-weight: bold; margin-bottom: 10px; }
+  .mcq-card .options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .mcq-card .option { font-family: Arial, sans-serif; font-size: 0.92em; padding: 6px 10px; border-radius: 6px; background: #faf9f6; border: 1px solid #e2ddd4; }
+  .mcq-card .option.correct { background: #eaf3de; border-color: #b9d79a; color: #3b6d11; font-weight: bold; }
+  .mcq-card .answer-box { font-family: Arial, sans-serif; font-size: 0.88em; background: #eef4f0; border-radius: 6px; padding: 8px 12px; }
+  .mcq-card .answer-label { font-weight: bold; color: #2f6b4f; }
+  figure.lecture-diagram { margin: 16px 0; background:#fff; border:1px solid #e2ddd4; border-radius:8px; padding:10px; }
+  figure.lecture-diagram figcaption { font-family: Arial, sans-serif; font-size:0.8em; color:#57606a; text-align:center; margin-top:6px; }
+/*ANCH-CSS*/
+  .note-anchor { background:#d9f2ee; border-bottom:2px solid #0f766e; cursor:pointer; border-radius:2px; }
+  .note-anchor:hover { background:#b7e0da; }
+  .anchored-note { background:#e3f5f2 !important; border:1px solid #7fc4ba !important; color:#0b4f49 !important; }
+  .anchored-note .note-label { color:#0f766e; }
+  .anchored-note .anch-btns { float:right; margin-left:8px; }
+  .anchored-note .anch-btns button { font-family:Arial,sans-serif; font-size:11px; border:1px solid #7fc4ba; background:#fff; color:#0f766e; border-radius:4px; padding:1px 6px; margin-left:3px; cursor:pointer; }
+  .anchored-note .anch-btns button:hover { background:#0f766e; color:#fff; }
+  .anch-flash { animation: anchflash 1.4s ease-out; }
+  @keyframes anchflash { 0% { background:#ffe066; box-shadow:0 0 0 4px #ffe066; } 100% { box-shadow:0 0 0 0 transparent; } }
+  #anch-btn { position:absolute; z-index:300; display:none; font-family:Arial,sans-serif; font-size:13px; background:#0f766e; color:#fff; border:none; border-radius:6px; padding:6px 12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+  #anch-pop { position:absolute; z-index:301; display:none; width:280px; background:#fff; border:2px solid #0f766e; border-radius:8px; padding:10px; box-shadow:0 4px 16px rgba(0,0,0,.25); font-family:Arial,sans-serif; }
+  #anch-pop .ap-quote { font-size:12px; color:#57606a; margin-bottom:6px; font-style:italic; }
+  #anch-pop textarea { width:100%; min-height:70px; font-size:13px; padding:6px; border:1px solid #d8d2c6; border-radius:4px; font-family:Arial,sans-serif; }
+  #anch-pop .ap-actions { text-align:right; margin-top:6px; }
+  #anch-pop .ap-actions button { font-size:12px; padding:5px 12px; border-radius:4px; border:1px solid #0f766e; background:#fff; color:#0f766e; cursor:pointer; margin-left:4px; }
+  #anch-pop .ap-actions .ap-add { background:#0f766e; color:#fff; }
+  .my-notes-index { margin-top:40px; border-top:3px solid #0f766e; padding-top:10px; }
+  .my-notes-index h2 { color:#0f766e; border-left-color:#0f766e; }
+  .my-notes-index .ni-item { padding:6px 0; border-bottom:1px solid #e2ddd4; font-size:0.95em; }
+  .my-notes-index .ni-link { color:#0f766e; font-weight:bold; text-decoration:none; }
+  .my-notes-index .ni-note { color:#1f2328; }
+  .my-notes-index .ni-empty { color:#57606a; font-size:0.9em; }
+/*/ANCH-CSS*/
+</style>
+  <link rel="stylesheet" href="../static/user-overlay.css">
+</head>
+<body data-class-slug="2026-10-17_class37-nobel-prizes">
+
+<div class="toolbar">
+  <button id="btn-highlight" title="Select text, then click to highlight it">Highlight</button>
+  <button id="btn-underline" title="Select text, then click to underline it">Underline</button>
+  <button id="btn-note" title="Click this, then click anywhere in the notes to drop a note">Add note</button>
+  <button id="btn-clear" title="Remove all your highlights, underlines, and notes">Clear my edits</button>
+  <span class="status" id="status-text">Not connected to file — click Save once to connect</span>
+  <button class="save-btn" id="btn-save">Save</button>
+</div>
+
+<div id="fallback-help">
+  <strong>Your browser can't save directly</strong>
+  <p style="margin:6px 0;">File System Access isn't supported here (common on Safari/Firefox). Use Chrome or Edge to enable direct-save, or use your browser's Save Page As (Ctrl/Cmd+S) to overwrite this file manually after editing.</p>
+  <button id="fallback-close" style="font-size: 12px; padding: 6px 12px; border-radius: 4px; border: 1px solid #993c1d; background: #993c1d; color: #fff; cursor: pointer;">Got it</button>
+</div>
+
+<div id="note-input-box">
+  <textarea id="note-text" placeholder="Type your note..."></textarea>
+  <div class="note-actions">
+    <button id="note-cancel">Cancel</button>
+    <button class="primary" id="note-add">Add</button>
+  </div>
+</div>
+
+<div class="wrap content-target" id="content-root">
+<header>
+  <h1>Class 39 — Poverty: Deprivation, Measurement, Programmes (Satvik Bhan · 28–31 Oct 2026)</h1>
+  <div class="meta">
+    <span>Sources (merged): lectures 77–82; <a href="https://youtu.be/dMk2ffUgq1w">77</a> · <a href="https://youtu.be/QViS2ZZlT1M">78</a> · <a href="https://youtu.be/T-7VLfYMJQc">79</a> · <a href="https://youtu.be/hzrHWeP63To">80</a> · <a href="https://youtu.be/f2E9JSAfhb4">81</a> · <a href="https://youtu.be/32xlsim2XZw">82</a></span> &middot;
+    <span>GS-1 society + GS-2 governance; hunger overlap</span>
+  </div>
+</header>
+
+<div class="gap-box">
+  <h4>What this class covers</h4>
+  <p><strong>Poverty</strong> as UPSC staple (≈11 PYQ strands cited: GS-1 + GS-2 + hunger links). Central frame: remove <strong>deprivations</strong> (economic, social, capability) — not only income. <strong>Measurement</strong> (PL, SECC, <strong>MPI</strong>, World Bank), <strong>causes/consequences</strong> vicious cycles, <strong>programmes</strong>, <strong>poverty–population</strong> debate, <strong>women</strong>, <strong>poverty vs hunger paradox</strong>, current <strong>WHO/FAO hunger</strong> vs falling headcount.</p>
+</div>
+
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#summary">Executive summary</a></li>
+    <li><a href="#pyq">PYQs and answer frames</a></li>
+    <li><a href="#definitions">Definitions and deprivation lens</a></li>
+    <li><a href="#measurement">Measurement — PL, MPI, data</a></li>
+    <li><a href="#causes">Causes as deprivations</a></li>
+    <li><a href="#consequences">Consequences — multi-dimensional</a></li>
+    <li><a href="#population">Poverty and population</a></li>
+    <li><a href="#programmes">Poverty alleviation programmes</a></li>
+    <li><a href="#women">Women and poverty</a></li>
+    <li><a href="#hunger">Poverty–hunger paradox</a></li>
+    <li><a href="#current">Current affairs hooks</a></li>
+    <li><a href="#drill">Exam drill</a></li>
+    <li><a href="#mcqs">Prelims trap MCQs</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#study">Study advice</a></li>
+    <li><a href="#verify">Claims to verify</a></li>
+  </ol>
+</nav>
+
+<section id="summary">
+  <h2>Executive summary</h2>
+  <div class="summary-box"><ul>
+    <li>Use <strong>deprivation</strong> vocabulary in mains: poverty persists because households lack assets, voice, health, education, stable livelihoods — not merely “low income”.</li>
+    <li><strong>PYQ types:</strong> critically analyse alleviation programmes; why poverty still exists; remove deprivation to remove poverty; poverty &amp; population (chicken–egg); paradox of falling poverty but persistent hunger.</li>
+    <li><strong>MPI</strong> (NITI Aayog) — 12 indicators, 3 equally weighted heads (health, education, living standard); complements income poverty lines.</li>
+    <li><strong>World Bank</strong> ~2–3% extreme poverty claim (2024–25 news) — use with methodology caution in answers.</li>
+    <li>Six lectures: framing → who is poor → consequences → causes → programmes &amp; paradox → hunger linkage capstone.</li>
+  </ul></div>
+</section>
+
+<section id="pyq">
+  <h2>PYQs and answer frames <span class="timestamp">Lecture 77</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">PYQ CLUSTER — POVERTY</text><rect x="8" y="48" width="220" height="52" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="118.0" y="71.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Programmes</text><text x="118.0" y="83.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">critique</text><rect x="240" y="48" width="220" height="52" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="71.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">Why poverty</text><text x="350.0" y="83.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">remains</text><rect x="472" y="48" width="220" height="52" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="582.0" y="71.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">Population &amp;</text><text x="582.0" y="83.15" text-anchor="middle" font-size="9" fill="#6b4f15" font-weight="bold">hunger</text></svg><figcaption>Fig. 1 - Poverty PYQ angles</figcaption></figure>
+  <ul>
+    <li><strong>Programme critique</strong> — design, targeting, leakage, exit, convergence (MDM, NFSA, MGNREGA, PM-JAY, cash transfers).</li>
+    <li><strong>Why poverty remains</strong> — structural deprivations + implementation gaps + shocks (climate, health expenditure).</li>
+    <li><strong>Deprivation removal</strong> — capability approach (Sen); asset + human capital + social inclusion.</li>
+    <li><strong>Poverty &amp; population</strong> — demographic dividend committee context; avoid simplistic Malthus in 2026 answers.</li>
+    <li><strong>Poverty &amp; hunger</strong> — separate SDG indicators; nutrition security vs calorie poverty.</li>
+    <li>Structure: define → measure → causes → consequences → govt + civil society → critique → way forward.</li>
+  </ul>
+</section>
+
+<section id="definitions">
+  <h2>Definitions and deprivation lens <span class="timestamp">Lectures 77–78</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">DEPRIVATION LENS</text><rect x="8" y="48" width="684" height="44" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="350.0" y="73.325" text-anchor="middle" font-size="9.5" fill="#1f4d37" font-weight="bold">Economic · Social · Capability — address deprivations, not income alone</text></svg><figcaption>Fig. 2 - Deprivation framework</figcaption></figure>
+  <ul>
+    <li><strong>Absolute vs relative poverty</strong> — fixed basket vs societal comparison; UPSC often wants both angles.</li>
+    <li><strong>Capability deprivation</strong> (Amartya Sen) — freedoms to lead valued life; link <strong>human development</strong>.</li>
+    <li><strong>Economic deprivation</strong> — income, employment quality, informal sector, landlessness.</li>
+    <li><strong>Social deprivation</strong> — caste, gender, region, disability, forest dwellers (PESA).</li>
+    <li><strong>Who is poor?</strong> — multidimensional profile beats single threshold; SECC 2011 socio-economic census for targeting (dated but still cited).</li>
+    <li><strong>Underconsumption vs underproduction</strong> — lecturer reframes “causes” as deprivations that block production and consumption.</li>
+  </ul>
+</section>
+
+<section id="measurement">
+  <h2>Measurement — poverty lines, MPI, surveys <span class="timestamp">Lectures 78–79, 81–82</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">MEASUREMENT</text><rect x="8" y="48" width="336" height="56" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="176.0" y="73.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Poverty lines</text><text x="176.0" y="85.15" text-anchor="middle" font-size="9" fill="#0c447c" font-weight="bold">Tendulkar / Rangarajan</text><rect x="356" y="48" width="336" height="56" rx="7" fill="#eef4f0" stroke="#2f6b4f" stroke-width="1.5"/><text x="524.0" y="73.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">MPI</text><text x="524.0" y="85.15" text-anchor="middle" font-size="9" fill="#1f4d37" font-weight="bold">12 indicators</text><rect x="8" y="112" width="684" height="40" rx="7" fill="#fff7e6" stroke="#c28a1a" stroke-width="1.5"/><text x="350.0" y="135.325" text-anchor="middle" font-size="9.5" fill="#6b4f15" font-weight="bold">PLFS · World Bank $2.15 · SECC targeting</text></svg><figcaption>Fig. 3 - Measurement tools</figcaption></figure>
+  <ul>
+    <li><strong>Planning Commission / NITI</strong> poverty lines — Tendulkar (2009) vs Rangarajan; per capita expenditure NSS/consumer expenditure lineage.</li>
+    <li><strong>PLFS</strong> — employment &amp; income context for poverty dynamics.</li>
+    <li><strong>MPI</strong> — NITI Aayog national &amp; state disaggregation; policy uses: identify intensity, not just headcount.</li>
+    <li><strong>World Bank $2.15/day</strong> (PPP) international line — India’s extreme poverty narratives in CA.</li>
+    <li><strong>Gini</strong> introduced ahead of inequality class — income inequality distinct from poverty headcount (preview L84).</li>
+    <li>Prelims traps: MPI indicators count; who releases; MPI vs HDI vs Gini.</li>
+  </ul>
+</section>
+
+<section id="causes">
+  <h2>Causes as deprivations <span class="timestamp">Lectures 79–80</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 160" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">VICIOUS CYCLE</text><rect x="8" y="48" width="684" height="44" rx="7" fill="#fdf3f3" stroke="#8b3a3a" stroke-width="1.5"/><text x="350.0" y="73.325" text-anchor="middle" font-size="9.5" fill="#6b2a2a" font-weight="bold">Low assets → poor health/education → low productivity → poverty persists</text></svg><figcaption>Fig. 4 - Poverty cycle</figcaption></figure>
+  <ul>
+    <li><strong>Historical</strong> — colonial drain, land tenure, insufficient industrial depth (lecturer narrative).</li>
+    <li><strong>Assetlessness</strong> — land, skills, credit; indebtedness &amp; informal credit traps.</li>
+    <li><strong>Low productivity agriculture</strong> — fragmented holdings, irrigation gaps, MSP debate peripheral.</li>
+    <li><strong>Social exclusion</strong> — SC/ST, women headed households, persons with disabilities.</li>
+    <li><strong>Governance</strong> — leakage, elite capture in local bodies, weak service delivery.</li>
+    <li><strong>Geography</strong> — drought/flood prone, LWE districts, hill &amp; coastal distress migration.</li>
+    <li><strong>Inequality feed-in</strong> — concentration of capital/skills raises entry barriers (bridge to Class 40).</li>
+  </ul>
+</section>
+
+<section id="consequences">
+  <h2>Consequences — multi-dimensional <span class="timestamp">Lecture 79</span></h2>
+  <ul>
+    <li><strong>Economic</strong> — low savings, credit exclusion, trap in informal low-wage work.</li>
+    <li><strong>Social</strong> — stigma, crime vulnerability, early marriage, bonded patterns (verify stats).</li>
+    <li><strong>Political</strong> — weak collective bargaining; clientelism in welfare access.</li>
+    <li><strong>Psychological</strong> — aspiration deficit, intergenerational trauma (lecturer emphasis).</li>
+    <li><strong>Environmental</strong> — commons degradation, unsafe habitats.</li>
+    <li><strong>Health &amp; education</strong> — malnutrition, school dropout — vicious cycle with Class 26/32.</li>
+    <li><strong>Intergenerational transmission</strong> — children inherit deprivations — break via early childhood + skilling.</li>
+  </ul>
+</section>
+
+<section id="population">
+  <h2>Poverty and population <span class="timestamp">Lecture 77</span></h2>
+  <ul>
+    <li>Classic debate: high fertility ↔ poverty — nuance with <strong>demographic transition</strong>, female education, labour force participation.</li>
+    <li>PM <strong>15 Aug 2024</strong> demographic transition committee — states’ contestation on questionnaire (secularism concerns in news).</li>
+    <li>Answer frame: population growth is <em>symptom and amplifier</em>, not sole cause; focus policy on women’s agency, health, jobs.</li>
+  </ul>
+</section>
+
+<section id="programmes">
+  <h2>Poverty alleviation programmes <span class="timestamp">Lectures 80–81</span></h2>
+  <ul>
+    <li><strong>Rights-based</strong> — MGNREGA, NFSA, RTE, legal services.</li>
+    <li><strong>Targeted schemes</strong> — PM-Awas, Jal Jeevan, Ujjwala, PMAY-G, PM-KISAN (non-poor inclusion debates).</li>
+    <li><strong>Social pensions</strong> — NSAP, state top-ups.</li>
+    <li><strong>Health financial risk</strong> — PM-JAY; OOP expenditure still high — cite NHA.</li>
+    <li><strong>Skill &amp; livelihood</strong> — DAY-NRLM linkage (Class 34); urban Deendayal Antyodaya.</li>
+    <li><strong>Critique template</strong> — identification, universal vs targeted, Aadhaar/DBT gains &amp; exclusion errors, federal fiscal space.</li>
+    <li><strong>Paradox of poverty reduction</strong> — headcount falls but MPI intensity or hunger may linger (see hunger section).</li>
+  </ul>
+</section>
+
+<section id="women">
+  <h2>Women and poverty <span class="timestamp">Lecture 78</span></h2>
+  <ul>
+    <li>Gendered poverty — unpaid care work, wage gap, property rights, widow vulnerability.</li>
+    <li>Separate strategy needed: SHGs, maternity benefits, crèches, land in women’s names (policy asks).</li>
+    <li>Link <strong>nutrition</strong> (Class 26) and <strong>health</strong> (Class 32) horizontal programmes.</li>
+  </ul>
+</section>
+
+<section id="hunger">
+  <h2>Poverty–hunger paradox <span class="timestamp">Lectures 81–82</span></h2>
+  <figure class="lecture-diagram"><svg viewBox="0 0 700 140" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker></defs><rect x="40" y="8" width="620" height="28" rx="7" fill="#1d5b8b" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="26.025" text-anchor="middle" font-size="11.5" fill="#ffffff" font-weight="bold">POVERTY VS HUNGER</text><rect x="8" y="48" width="684" height="40" rx="7" fill="#e6f1fb" stroke="#1d5b8b" stroke-width="1.5"/><text x="350.0" y="71.325" text-anchor="middle" font-size="9.5" fill="#0c447c" font-weight="bold">Headcount may fall while nutrition/hunger indicators lag — explain distribution &amp; diet</text></svg><figcaption>Fig. 5 - Paradox frame</figcaption></figure>
+  <ul>
+    <li><strong>Distinct concepts</strong> — poverty line ≠ dietary adequacy; FAO hunger vs India’s buffer stock narrative.</li>
+    <li>PYQ angle: poverty declining yet hunger/nutrition indicators lag — explain via distribution, diet diversity, sanitation, health absorption.</li>
+    <li><strong>SDG 2</strong> — zero hunger; India’s PDS/MDM/ICDS stack — implementation quality matters more than slogan.</li>
+    <li>WHO/FAO global hunger reports — use as CA hook; do not overstate single-year ranks.</li>
+    <li>Exam tip: when question says hunger, bring NFSA legal entitlement + POSHAN 2.0 + food fortification.</li>
+  </ul>
+</section>
+
+<section id="current">
+  <h2>Current affairs hooks <span class="timestamp">Lectures 77, 81</span></h2>
+  <ul>
+    <li>World Bank appreciation of India’s poverty reduction (2024–25).</li>
+    <li>MPI state rankings — use latest NITI report year cited in class (verify edition).</li>
+    <li>Global Multidimensional Poverty Index (UNDP) vs national MPI — do not conflate.</li>
+    <li>Prelims 2026: MPI-related question reported in class — revise indicator list.</li>
+  </ul>
+</section>
+
+<section id="drill">
+  <h2>Exam drill <span class="timestamp">Lectures 77–82</span></h2>
+  <ul>
+    <li>List 12 MPI indicators from memory.</li>
+    <li>Compare Tendulkar vs Rangarajan philosophy in 80 words.</li>
+    <li>Three reasons MGNREGA reduces poverty + two critiques.</li>
+    <li>Deprivation framework paragraph for “why poverty persists”.</li>
+    <li>Separate paragraphs for poverty vs inequality (preview Class 40).</li>
+    <li>Footnote one SC judgment on right to food (PUCL v Union of India lineage).</li>
+    <li>DBT advantages vs exclusion — balanced 150 words.</li>
+    <li>Interlink SDG 1 and SDG 2 in conclusion.</li>
+  </ul>
+</section>
+
+<section id="mcqs">
+  <h2>Prelims trap MCQs</h2>
+  <div class="mcq-card"><div class="q-num">Q1</div><div class="q-text">National MPI for India is published by:</div>
+    <div class="options"><div class="option">A. UNDP</div><div class="option correct">B. NITI Aayog</div><div class="option">C. RBI</div><div class="option">D. MOSPI only</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> UNDP publishes global MPI separately.</div></div>
+  <div class="mcq-card"><div class="q-num">Q2</div><div class="q-text">SECC was conducted for households in:</div>
+    <div class="options"><div class="option correct">A. 2011</div><div class="option">B. 2001</div><div class="option">C. 2021 Census</div><div class="option">D. 2015</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: A.</span> Socio Economic and Caste Census.</div></div>
+  <div class="mcq-card"><div class="q-num">Q3</div><div class="q-text">Right to food constitutional basis often cited via:</div>
+    <div class="options"><div class="option">A. Art 21 read with PUCL litigation</div><div class="option correct">B. Both A and NFSA 2013</div><div class="option">C. Art 370</div><div class="option">D. None</div></div>
+    <div class="answer-box"><span class="answer-label">Answer: B.</span> Judicial interpretation + statute.</div></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <div class="glossary-term"><dt>MPI</dt><dd>Multidimensional Poverty Index — deprivations across health, education, living standards.</dd></div>
+    <div class="glossary-term"><dt>SECC</dt><dd>2011 Socio-Economic and Caste Census — rural household data for targeting.</dd></div>
+    <div class="glossary-term"><dt>PLFS</dt><dd>Periodic Labour Force Survey.</dd></div>
+    <div class="glossary-term"><dt>Capability deprivation</dt><dd>Shortfall in freedoms/capabilities (Sen).</dd></div>
+  </dl>
+</section>
+
+<section id="study">
+  <h2>Study advice</h2>
+  <ul>
+    <li>One table: <strong>measurement tools</strong> (PL, MPI, Gini, HDI).</li>
+    <li>Pair <strong>poverty-static.html</strong>; memorise MPI indicators list.</li>
+    <li>Write one <strong>paradox</strong> answer linking hunger + poverty data.</li>
+  </ul>
+</section>
+
+<section id="verify">
+  <h2>Claims to verify</h2>
+  <div class="gap-box"><ul>
+    <li>Exact World Bank poverty % and month of report; latest MPI edition figures; Prelims 2026 MPI question wording; Gini values cited in lecture; demographic committee chair name.</li>
+  </ul></div>
+</section>
+<!--USER-OVERLAY-SEC--><section id="user-additions" class="user-additions">
+  <h2>My additions</h2>
+  <p class="uo-hint">Sign in via the toolbar to sync personal blocks across devices.</p>
+  <div id="user-additions-list"></div>
+</section>
+<!--/USER-OVERLAY-SEC-->
+
+<!--ANCH-SEC--><section id="note-index" class="my-notes-index">
+  <h2>My notes</h2>
+  <p style="font-size:0.85em;color:#57606a;">Select any text above and click <strong>Add note</strong>. Click the highlighted text to jump to its note; click <strong>&uarr; text</strong> on a note to jump back. Auto-saved in this browser; use Save (toolbar) to write into the file.</p>
+  <div id="note-index-list"></div>
+</section><!--/ANCH-SEC-->
+<footer>Notes compiled from the lecture transcript (auto-generated captions). Previous: <a href="../2026-10-21_class38-judiciary/notes.html">Class 38</a>. Static: <a href="../static/poverty-static.html">Poverty</a>. <a href="one-pager.html">One-pager</a> · <a href="../index.html">Series index</a></footer>
+
+</div>
+
+<script>
+(function() {
+  var mode = null;
+  var noteCounter = 0;
+
+  var btnHighlight = document.getElementById('btn-highlight');
+  var btnUnderline = document.getElementById('btn-underline');
+  var btnNote = document.getElementById('btn-note');
+  var btnClear = document.getElementById('btn-clear');
+  var btnSave = document.getElementById('btn-save');
+  var statusText = document.getElementById('status-text');
+  var contentRoot = document.getElementById('content-root');
+  var noteBox = document.getElementById('note-input-box');
+  var noteText = document.getElementById('note-text');
+  var pendingNoteTarget = null;
+
+  function setMode(newMode) {
+    mode = mode === newMode ? null : newMode;
+    btnHighlight.classList.toggle('active', mode === 'highlight');
+    btnUnderline.classList.toggle('active', mode === 'underline');
+    btnNote.classList.toggle('active', mode === 'note');
+  }
+
+  btnHighlight.addEventListener('click', function() { setMode('highlight'); });
+  btnUnderline.addEventListener('click', function() { setMode('underline'); });
+  btnNote.addEventListener('click', function() { setMode('note'); });
+
+  function markDirty() {
+    statusText.textContent = 'Unsaved changes';
+    statusText.style.color = '#993c1d';
+  }
+
+  document.addEventListener('mouseup', function(e) {
+    if (mode !== 'highlight' && mode !== 'underline') return;
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+    var range = sel.getRangeAt(0);
+    if (!contentRoot.contains(range.commonAncestorContainer)) return;
+
+    var wrapper = document.createElement(mode === 'highlight' ? 'mark' : 'u');
+    wrapper.className = mode === 'highlight' ? 'user-highlight' : 'user-underline';
+    try {
+      range.surroundContents(wrapper);
+    } catch (err) {
+      var frag = range.extractContents();
+      wrapper.appendChild(frag);
+      range.insertNode(wrapper);
+    }
+    sel.removeAllRanges();
+    markDirty();
+  });
+
+  contentRoot.addEventListener('click', function(e) {
+    if (mode !== 'note') return;
+    if (e.target.closest('.user-note')) return;
+    pendingNoteTarget = e.target;
+    noteBox.style.display = 'block';
+    var x = Math.min(e.clientX, window.innerWidth - 280);
+    var y = Math.min(e.clientY, window.innerHeight - 140);
+    noteBox.style.left = x + 'px';
+    noteBox.style.top = y + 'px';
+    noteText.value = '';
+    noteText.focus();
+  });
+
+  document.getElementById('note-cancel').addEventListener('click', function() {
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+  });
+
+  document.getElementById('note-add').addEventListener('click', function() {
+    var text = noteText.value.trim();
+    if (!text || !pendingNoteTarget) { noteBox.style.display = 'none'; return; }
+    noteCounter++;
+    var noteDiv = document.createElement('div');
+    noteDiv.className = 'user-note';
+    noteDiv.setAttribute('data-note-id', noteCounter);
+    noteDiv.innerHTML = '<span class="note-label">Your note</span>' +
+      '<button class="del-note" title="Remove note">&times;</button>' +
+      '<span class="note-body"></span>';
+    noteDiv.querySelector('.note-body').textContent = text;
+    noteDiv.querySelector('.del-note').addEventListener('click', function() {
+      noteDiv.remove();
+      markDirty();
+    });
+
+    var target = pendingNoteTarget.closest('li, p, td, div.quote-card, section') || contentRoot;
+    target.parentNode.insertBefore(noteDiv, target.nextSibling);
+
+    noteBox.style.display = 'none';
+    pendingNoteTarget = null;
+    markDirty();
+    setMode('note');
+  });
+
+  btnClear.addEventListener('click', function() {
+    if (!confirm('Remove all your highlights, underlines, and notes on this page?')) return;
+    contentRoot.querySelectorAll('.user-note').forEach(function(n) { n.remove(); });
+    contentRoot.querySelectorAll('mark.user-highlight').forEach(function(m) {
+      var parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    contentRoot.querySelectorAll('u.user-underline').forEach(function(u) {
+      var parent = u.parentNode;
+      while (u.firstChild) parent.insertBefore(u.firstChild, u);
+      parent.removeChild(u);
+    });
+    markDirty();
+  });
+
+  var fallbackHelp = document.getElementById('fallback-help');
+  document.getElementById('fallback-close').addEventListener('click', function() {
+    fallbackHelp.style.display = 'none';
+  });
+
+  var fileHandle = null;
+  var fsaSupported = 'showSaveFilePicker' in window;
+  var THIS_FILENAME = 'notes.html';
+
+  function buildFullHtml() {
+    var doc = document.documentElement.cloneNode(true);
+    var liveContentRoot = doc.querySelector('#content-root');
+    if (liveContentRoot) liveContentRoot.innerHTML = contentRoot.innerHTML;
+    return '<!DOCTYPE html>\n' + doc.outerHTML;
+  }
+
+  async function writeToFile() {
+    var writable = await fileHandle.createWritable();
+    await writable.write(buildFullHtml());
+    await writable.close();
+  }
+
+  btnSave.addEventListener('click', async function() {
+    statusText.textContent = 'Saving…';
+    statusText.style.color = '#57606a';
+    if (!fsaSupported) {
+      fallbackHelp.style.display = 'block';
+      statusText.textContent = 'Direct save not supported in this browser';
+      statusText.style.color = '#993c1d';
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: THIS_FILENAME,
+          types: [{ description: 'HTML file', accept: { 'text/html': ['.html'] } }]
+        });
+      }
+      var perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm !== 'granted') {
+        perm = await fileHandle.requestPermission({ mode: 'readwrite' });
+      }
+      if (perm !== 'granted') {
+        statusText.textContent = 'File permission denied — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+        return;
+      }
+      await writeToFile();
+      statusText.textContent = 'Saved to file just now';
+      statusText.style.color = '#3b6d11';
+    } catch (err) {
+      console.error('SAVE_ERROR', err.name, err.message, err);
+      if (err.name === 'AbortError') {
+        statusText.textContent = 'Save cancelled';
+        statusText.style.color = '#57606a';
+      } else {
+        statusText.textContent = 'Save failed: ' + err.name + ' — click Save to retry';
+        statusText.style.color = '#993c1d';
+        fileHandle = null;
+      }
+    }
+  });
+
+  contentRoot.querySelectorAll('.user-note .del-note').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      btn.closest('.user-note').remove();
+      markDirty();
+    });
+  });
+
+  contentRoot.querySelectorAll('.spacing-tracker input[type="checkbox"]').forEach(function(cb) {
+    cb.addEventListener('change', function() {
+      if (cb.checked) { cb.setAttribute('checked', 'checked'); }
+      else { cb.removeAttribute('checked'); }
+      markDirty();
+    });
+  });
+})();
+</script>
+<!--ANCH-JS--><script>
+(function(){
+  var root=document.getElementById('content-root'); if(!root) return;
+  var KEY='anchnotes:'+location.pathname;
+  var BLOCK='p,li,td,th,h2,h3,h4,dd,figcaption';
+  var statusEl=document.getElementById('status-text');
+  function dirty(){ if(statusEl){ statusEl.textContent='Unsaved changes (also kept in this browser)'; statusEl.style.color='#993c1d'; } }
+  function blocks(){ return Array.prototype.filter.call(root.querySelectorAll(BLOCK),function(b){ return !b.closest('.user-note,#note-index,.toc'); }); }
+  function textNodes(b){
+    var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ return (n.parentElement&&n.parentElement.closest('.user-note'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT; }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function fullText(b){ return textNodes(b).map(function(n){return n.data;}).join(''); }
+  function offsetIn(b,c,o){
+    var r=document.createRange(); r.setStart(b,0); r.setEnd(c,o);
+    var tot=0, tn=textNodes(b);
+    for(var i=0;i<tn.length;i++){ var t=tn[i];
+      if(r.comparePoint(t,t.length)<=0){ tot+=t.length; continue; }
+      if(r.comparePoint(t,0)>0) break;
+      if(t===c) tot+=o; break; }
+    return tot;
+  }
+  function captureSel(){
+    var sel=window.getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return null;
+    var r=sel.getRangeAt(0);
+    if(!root.contains(r.commonAncestorContainer)) return null;
+    var sc=r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement;
+    if(!sc||sc.closest('.user-note,#note-index,.toolbar,.toc')) return null;
+    var b=sc.closest(BLOCK); if(!b||!root.contains(b)) return null;
+    var bi=blocks().indexOf(b); if(bi<0) return null;
+    var end=r.endContainer, eo=r.endOffset;
+    if(!b.contains(end)){ var tn=textNodes(b); if(!tn.length) return null; end=tn[tn.length-1]; eo=end.length; }
+    var s=offsetIn(b,r.startContainer,r.startOffset), e=offsetIn(b,end,eo);
+    if(e<=s) return null;
+    var t=fullText(b).slice(s,e); if(!t.trim()) return null;
+    return {bi:bi,s:s,e:e,t:t};
+  }
+  function wrap(b,s,e,id,note){
+    var pos=0, tn=textNodes(b);
+    tn.forEach(function(t){
+      var len=t.length, a=Math.max(s-pos,0), z=Math.min(e-pos,len); pos+=len;
+      if(z<=a) return;
+      var mid=t; if(a>0) mid=t.splitText(a); if(z-a<mid.length) mid.splitText(z-a);
+      var sp=document.createElement('span'); sp.className='note-anchor'; sp.setAttribute('data-nid',id); sp.title=note;
+      mid.parentNode.insertBefore(sp,mid); sp.appendChild(mid);
+    });
+  }
+  function short(t){ t=t.replace(/\s+/g,' ').trim(); return t.length>70?t.slice(0,67)+'…':t; }
+  function makeNote(id,t,note,bi,s,e){
+    var d=document.createElement('div'); d.className='user-note anchored-note'; d.id='note-'+id;
+    d.setAttribute('data-nid',id); d.setAttribute('data-b',bi); d.setAttribute('data-s',s); d.setAttribute('data-e',e); d.setAttribute('data-t',t);
+    d.innerHTML='<span class="anch-btns"><button class="anch-up" title="Go to the text">↑ text</button><button class="anch-edit" title="Edit note">✎</button><button class="anch-del" title="Delete note">×</button></span><span class="note-label"></span><span class="note-body"></span>';
+    d.querySelector('.note-label').textContent='Note on “'+short(t)+'”';
+    d.querySelector('.note-body').textContent=note;
+    return d;
+  }
+  function place(b,d){
+    if(/^(P|H2|H3|H4|FIGCAPTION)$/.test(b.tagName)){
+      var ref=b.nextSibling; while(ref&&ref.classList&&ref.classList.contains('anchored-note')) ref=ref.nextSibling;
+      b.parentNode.insertBefore(d,ref);
+    } else b.appendChild(d);
+  }
+  function snapshot(){
+    return Array.prototype.map.call(root.querySelectorAll('.anchored-note'),function(d){
+      return {id:d.getAttribute('data-nid'),b:+d.getAttribute('data-b'),s:+d.getAttribute('data-s'),e:+d.getAttribute('data-e'),t:d.getAttribute('data-t'),n:d.querySelector('.note-body').textContent};
+    });
+  }
+  function persist(){
+    var data=JSON.stringify(snapshot());
+    try{ localStorage.setItem(KEY,data); }catch(x){}
+    try{ fetch('/__save?p='+encodeURIComponent(location.pathname),{method:'POST',body:data}).then(function(r){
+      if(r.ok&&statusEl){ statusEl.textContent='Notes saved to file (my-notes.json)'; statusEl.style.color='#0f766e'; } }).catch(function(){}); }catch(x){}
+  }
+  function addNote(sel,note){
+    var b=blocks()[sel.bi]; if(!b) return;
+    var id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    wrap(b,sel.s,sel.e,id,note); place(b,makeNote(id,sel.t,note,sel.bi,sel.s,sel.e));
+    persist(); buildIndex(); dirty();
+  }
+  function restore(side){
+    var st=[]; try{ st=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(x){}
+    var seen={}; st.forEach(function(i){seen[i.id]=1;});
+    (side||[]).forEach(function(i){ if(!seen[i.id]) st.push(i); });
+    st.forEach(function(it){
+      if(root.querySelector('.anchored-note[data-nid="'+it.id+'"]')) return;
+      var b=blocks()[it.b]; if(!b) return;
+      var full=fullText(b), s=it.s, e=it.e;
+      if(full.slice(s,e)!==it.t){ var k=full.indexOf(it.t); if(k<0) return; s=k; e=k+it.t.length; }
+      wrap(b,s,e,it.id,it.n); place(b,makeNote(it.id,it.t,it.n,it.b,s,e));
+    });
+  }
+  function anchorsOf(id){ return root.querySelectorAll('.note-anchor[data-nid="'+id+'"]'); }
+  function flash(els){ Array.prototype.forEach.call(els.length!==undefined?els:[els],function(el){ el.classList.remove('anch-flash'); void el.offsetWidth; el.classList.add('anch-flash'); }); }
+  function jumpNote(id){ var n=document.getElementById('note-'+id); if(!n) return; n.scrollIntoView({block:'center',behavior:'smooth'}); flash(n); }
+  function jumpText(id){ var a=anchorsOf(id); if(!a.length) return; a[0].scrollIntoView({block:'center',behavior:'smooth'}); flash(a); }
+  function unwrap(id){ Array.prototype.forEach.call(anchorsOf(id),function(sp){ var p=sp.parentNode; while(sp.firstChild) p.insertBefore(sp.firstChild,sp); p.removeChild(sp); p.normalize(); }); }
+  function buildIndex(){
+    var box=document.getElementById('note-index-list'); if(!box) return;
+    var notes=root.querySelectorAll('.anchored-note'); box.innerHTML='';
+    if(!notes.length){ var p=document.createElement('p'); p.className='ni-empty'; p.textContent='No notes yet. Select any text above, click “Add note”. Click the highlighted text any time to jump to its note.'; box.appendChild(p); return; }
+    Array.prototype.forEach.call(notes,function(d,i){
+      var it=document.createElement('div'); it.className='ni-item';
+      var a=document.createElement('a'); a.href='#'; a.className='ni-link'; a.setAttribute('data-nid',d.getAttribute('data-nid')); a.textContent=(i+1)+'. “'+short(d.getAttribute('data-t'))+'”';
+      var sp=document.createElement('span'); sp.className='ni-note'; sp.textContent=' — '+d.querySelector('.note-body').textContent;
+      it.appendChild(a); it.appendChild(sp); box.appendChild(it);
+    });
+  }
+  root.addEventListener('click',function(ev){
+    var t=ev.target, a;
+    if((a=t.closest('.ni-link'))){ ev.preventDefault(); jumpText(a.getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-up'))){ jumpText(a.closest('.anchored-note').getAttribute('data-nid')); return; }
+    if((a=t.closest('.anch-del'))){
+      var d=a.closest('.anchored-note'); if(!confirm('Delete this note?')) return;
+      unwrap(d.getAttribute('data-nid')); d.remove(); persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.anch-edit'))){
+      var n=a.closest('.anchored-note'), body=n.querySelector('.note-body'), v=prompt('Edit note',body.textContent);
+      if(v===null||!v.trim()) return; body.textContent=v.trim();
+      Array.prototype.forEach.call(anchorsOf(n.getAttribute('data-nid')),function(sp){ sp.title=v.trim(); });
+      persist(); buildIndex(); dirty(); return; }
+    if((a=t.closest('.note-anchor'))){
+      var s=window.getSelection(); if(s&&!s.isCollapsed) return;
+      jumpNote(a.getAttribute('data-nid')); }
+  });
+  var clr=document.getElementById('btn-clear');
+  if(clr) clr.addEventListener('click',function(){ setTimeout(function(){
+    if(root.querySelector('.anchored-note')) return;
+    var ids={}; Array.prototype.forEach.call(root.querySelectorAll('.note-anchor'),function(sp){ ids[sp.getAttribute('data-nid')]=1; });
+    Object.keys(ids).forEach(unwrap); persist(); buildIndex();
+  },60); });
+
+  var btn=document.getElementById('anch-btn'), pop=document.getElementById('anch-pop');
+  if(!btn){ btn=document.createElement('button'); btn.id='anch-btn'; btn.type='button'; btn.textContent='📝 Add note'; document.body.appendChild(btn); }
+  if(!pop){ pop=document.createElement('div'); pop.id='anch-pop'; pop.innerHTML='<div class="ap-quote"></div><textarea placeholder="Type your note…"></textarea><div class="ap-actions"><button type="button" class="ap-cancel">Cancel</button><button type="button" class="ap-add">Add</button></div>'; document.body.appendChild(pop); }
+  btn.style.display='none'; pop.style.display='none';
+  var cur=null, tm=null, popOpen=false;
+  function update(){
+    if(popOpen) return;
+    var h=document.getElementById('btn-highlight'), u=document.getElementById('btn-underline');
+    if((h&&h.classList.contains('active'))||(u&&u.classList.contains('active'))){ btn.style.display='none'; return; }
+    var c=captureSel(); if(!c){ btn.style.display='none'; return; }
+    cur=c; var r=window.getSelection().getRangeAt(0).getBoundingClientRect();
+    btn.style.left=Math.max(8,Math.min(window.scrollX+r.left,window.scrollX+window.innerWidth-130))+'px';
+    btn.style.top=(window.scrollY+r.bottom+6)+'px'; btn.style.display='block';
+  }
+  document.addEventListener('selectionchange',function(){ clearTimeout(tm); tm=setTimeout(update,180); });
+  btn.addEventListener('mousedown',function(e){ e.preventDefault(); });
+  btn.addEventListener('click',function(){
+    if(!cur) return; popOpen=true;
+    pop.querySelector('.ap-quote').textContent='“'+short(cur.t)+'”';
+    pop.style.left=btn.style.left; pop.style.top=btn.style.top; pop.style.display='block'; btn.style.display='none';
+    var ta=pop.querySelector('textarea'); ta.value=''; setTimeout(function(){ ta.focus(); },0);
+  });
+  function closePop(){ popOpen=false; pop.style.display='none'; cur=null; }
+  pop.querySelector('.ap-cancel').addEventListener('click',closePop);
+  pop.querySelector('.ap-add').addEventListener('click',function(){
+    var v=pop.querySelector('textarea').value.trim();
+    if(v&&cur) addNote(cur,v);
+    var s=window.getSelection(); if(s) s.removeAllRanges(); closePop();
+  });
+  fetch('my-notes.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).catch(function(){return [];})
+    .then(function(side){ restore(Array.isArray(side)?side:[]); buildIndex(); persist(); });
+})();
+</script><!--/ANCH-JS-->
+  <script type="module" src="../static/user-overlay.js"></script>
+</body>
+</html>
