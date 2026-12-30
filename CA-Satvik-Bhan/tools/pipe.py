@@ -50,9 +50,17 @@ def inject_user_overlay(
     return html
 
 
+def _expand_deep(body: str) -> str:
+    def repl(m):
+        p = OUT / m.group(1).strip()
+        return p.read_text(encoding="utf-8") if p.is_file() else m.group(0)
+
+    return re.sub(r"<!--DEEP:([^>]+)-->", repl, body)
+
+
 def build_notes(n, folder, prev, short, bodyfile, F, static_rel, static_name):
     os.makedirs(BASE / folder, exist_ok=True)
-    body = (OUT / bodyfile).read_text(encoding="utf-8")
+    body = _expand_deep((OUT / bodyfile).read_text(encoding="utf-8"))
     for k, v in F.items():
         body = body.replace("<!--FIG:%s-->" % k, v)
     assert "<!--FIG" not in body, re.findall(r"<!--FIG:\w+-->", body)
