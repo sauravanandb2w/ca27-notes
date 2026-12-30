@@ -190,9 +190,30 @@
   body.theme-satvik .track-group > summary { background:#0f766e; }
   body.theme-satvik .track-group { border-color:#b7e0da; }
 
-  .programme-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; font-family:Arial,sans-serif; font-size:.88em; }
-  .programme-nav a { padding:8px 14px; border-radius:8px; border:1px solid #d8d2c6; background:#fff; color:#2f2f6b; text-decoration:none; font-weight:600; }
-  .programme-nav a:hover { background:#eef0fb; }
+  .index-overview { margin:0 0 28px; font-family:Arial,sans-serif; }
+  .quick-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:18px; }
+  .quick-link { display:block; padding:12px 14px; border-radius:10px; border:2px solid #d8d2c6; background:#fff; color:#1f2328; text-decoration:none; font-weight:700; font-size:.92em; line-height:1.35; }
+  .quick-link small { display:block; font-weight:500; font-size:.78em; color:#57606a; margin-top:4px; }
+  .quick-link:hover { border-color:#2f2f6b; background:#eef0fb; }
+  .quick-link--satvik { border-color:#0f766e; }
+  .quick-link--satvik:hover { background:#e3f5f2; border-color:#0f766e; }
+  .quick-link--yt { border-color:#c28a1a; background:#fffdf8; }
+  .series-table-wrap { overflow-x:auto; border:1px solid #e2ddd4; border-radius:10px; background:#fff; }
+  .series-table { width:100%; border-collapse:collapse; font-size:.88em; min-width:520px; }
+  .series-table th, .series-table td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee9df; }
+  .series-table th { background:#f3f1ea; color:#57606a; font-size:.78em; text-transform:uppercase; letter-spacing:.04em; }
+  .series-table tr:last-child td { border-bottom:none; }
+  .series-table a { color:#2f2f6b; font-weight:600; text-decoration:none; }
+  .series-table a:hover { text-decoration:underline; }
+  .series-table .cnt { font-variant-numeric:tabular-nums; font-weight:700; color:#2f2f6b; }
+  .overview-hint { margin:12px 4px 0; font-size:.82em; color:#57606a; }
+  .browse-tools { margin-bottom:20px; padding:14px 16px; border:1px solid #e2ddd4; border-radius:10px; background:#fff; }
+  .browse-tools .search-box { margin-bottom:10px; }
+  @media (max-width:600px) {
+    .stats { flex-direction:column; }
+    .stat-card { flex:none; }
+    header h1 { font-size:1.55em; }
+  }
   .year-group { margin-bottom:32px; border:2px solid #c5c9e8; border-radius:12px; background:#fff; overflow:hidden; }
   .year-group > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; background:linear-gradient(135deg,#2f2f6b,#3d3d8f); color:#fff; padding:16px 20px; font-size:1.45em; font-weight:bold; }
   .year-group > summary::-webkit-details-marker { display:none; }
@@ -221,13 +242,26 @@
   <div class="meta">UPSC CA lecture notes by programme year — Satvik Bhan, Dipin Sir, Budget &amp; Economic Survey, updated as classes are added. &middot; <a href="data-points.html" style="color:#2f2f6b; font-weight:bold;">Lecture data points →</a> &middot; <a href="gs-datapoints.html" style="color:#2f2f6b; font-weight:bold;">GS1-4 data points (PIB/govt sources) →</a></div>
 </header>
 
-<nav class="programme-nav" aria-label="Programme sections">
-  <a href="#ca2027">CA 2027</a>
-  <a href="#ca2026">CA 2026</a>
-  <a href="#budget-es">Budget &amp; ES</a>
-  <a href="CA-Satvik-Bhan/index.html">Satvik series index</a>
-  <a href="CA-Satvik-Bhan/lecture-index.html">YouTube # map</a>
-</nav>
+<section class="index-overview" aria-label="Series overview">
+  <div class="quick-links">
+    <a class="quick-link quick-link--satvik" href="CA-Satvik-Bhan/index.html">Satvik Bhan — series index<small>Per-class notes, 1-pagers, static pages, YouTube links</small></a>
+    <a class="quick-link quick-link--yt" href="CA-Satvik-Bhan/lecture-index.html">YouTube lecture map<small>Class # ↔ video URLs (Satvik CA)</small></a>
+    <a class="quick-link" href="CA-Mains-2027/">Dipin — CAVA27 folder<small>CA-Mains-2027 notes on disk</small></a>
+    <a class="quick-link" href="CA-Mains-2026/">Dipin — CAVA26 folder<small>CA-Mains-2026 notes on disk</small></a>
+  </div>
+  <div class="series-table-wrap">
+    <table class="series-table">
+      <thead><tr><th>Programme</th><th>Series</th><th>Classes</th><th>Jump</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#ca2027">CA 2027</a></td><td>Satvik Bhan — Current Affairs</td><td class="cnt" data-series="track-satvik">—</td><td><a href="#track-satvik">Open series</a> · <a href="CA-Satvik-Bhan/index.html">Index</a></td></tr>
+        <tr><td><a href="#ca2027">CA 2027</a></td><td>Dipin Sir — CA Mains (CAVA27)</td><td class="cnt" data-series="track-dipin-2027">—</td><td><a href="#track-dipin-2027">Open series</a> · <a href="CA-Mains-2027/">Folder</a></td></tr>
+        <tr><td><a href="#ca2026">CA 2026</a></td><td>Dipin Sir — CA Mains (CAVA26)</td><td class="cnt" data-series="track-dipin-2026">—</td><td><a href="#track-dipin-2026">Open series</a> · <a href="CA-Mains-2026/">Folder</a></td></tr>
+        <tr><td><a href="#budget-es">Budget &amp; ES</a></td><td>Economic Survey / Budget notes</td><td class="cnt" data-series="track-budget-es">—</td><td><a href="#track-budget-es">Open series</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="overview-hint">Programme sections below start collapsed — use the table or quick links, then expand a series. Search opens matching tracks automatically.</p>
+</section>
 
 <div class="stats">
   <div class="stat-card"><div class="num" id="stat-total">34</div><div class="label">Lectures logged</div></div>
@@ -235,19 +269,21 @@
   <div class="stat-card"><div class="num" id="stat-subjects">4</div><div class="label">Tracks</div></div>
 </div>
 
-<input type="search" class="search-box" id="search" placeholder="Search topics or titles…">
-<div class="filter-bar" id="filter-bar">
-  <button class="filter-btn active" data-filter="all">All</button>
-  <button class="filter-btn" data-filter="ethics">Ethics / Philosophy</button>
-  <button class="filter-btn" data-filter="ca">Current Affairs</button>
-  <button class="filter-btn" data-filter="polity">Polity</button>
-  <button class="filter-btn" data-filter="economy">Economy</button>
+<div class="browse-tools">
+  <input type="search" class="search-box" id="search" placeholder="Search topics or titles…" aria-label="Search lectures">
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="ethics">Ethics / Philosophy</button>
+    <button class="filter-btn" data-filter="ca">Current Affairs</button>
+    <button class="filter-btn" data-filter="polity">Polity</button>
+    <button class="filter-btn" data-filter="economy">Economy</button>
+  </div>
 </div>
 
-<details class="year-group" id="ca2027" open>
+<details class="year-group" id="ca2027">
   <summary><span class="year-name">CA Programme 2027</span><small>Satvik Bhan CA + Dipin CA Mains</small></summary>
   <div class="year-body">
-<details class="track-group" data-track="satvik" open>
+<details class="track-group" data-track="satvik" id="track-satvik">
   <summary><span class="track-name">Satvik Bhan — Current Affairs <small>(<a href="CA-Satvik-Bhan/index.html" style="color:inherit;">series index</a>)</small></span><span class="track-meta">41 classes &middot; <span class="prog"></span></span></summary>
   <div class="track-body">
     <div class="lecture-card" data-subject="ca">
@@ -852,7 +888,7 @@
   </div>
 </details>
 
-<details class="track-group" data-track="2027" open>
+<details class="track-group" data-track="2027" id="track-dipin-2027">
   <summary><span class="track-name">Dipin Sir — CA Mains 2027 <small>(CAVA27)</small></span><span class="track-meta">21 classes &middot; <span class="prog"></span></span></summary>
   <div class="track-body">
     <div class="lecture-card" data-subject="ca">
@@ -1119,7 +1155,7 @@
 <details class="year-group" id="ca2026">
   <summary><span class="year-name">CA Programme 2026</span><small>Dipin CA Mains (CAVA26)</small></summary>
   <div class="year-body">
-<details class="track-group" data-track="2026" open>
+<details class="track-group" data-track="2026" id="track-dipin-2026">
   <summary><span class="track-name">Dipin Sir — CA Mains 2026 <small>(CAVA26)</small></span><span class="track-meta">12 classes &middot; <span class="prog"></span></span></summary>
   <div class="track-body">
     <div class="lecture-card" data-subject="ca">
@@ -1293,7 +1329,7 @@
 <section class="year-group year-group--flat" id="budget-es">
   <h2 class="year-heading">Budget &amp; Economic Survey</h2>
   <div class="year-body">
-<details class="track-group" data-track="budget-es" open>
+<details class="track-group" data-track="budget-es" id="track-budget-es">
   <summary><span class="track-name">Budget &amp; Economic Survey <small>(per financial year)</small></span><span class="track-meta">1 note &middot; <span class="prog"></span></span></summary>
   <div class="track-body">
     <div class="lecture-card" data-subject="economy">
@@ -1379,15 +1415,35 @@
     });
   }
   document.addEventListener('change', function(e){ if (e.target.matches('.card-topics input')) prog(); });
+  function openAncestorDetails(el) {
+    var p = el && el.parentElement;
+    while (p) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      p = p.parentElement;
+    }
+  }
   function jumpHash() {
     var h = location.hash.replace('#', '');
-    if (h === 'satvik') { location.hash = 'ca2027'; h = 'ca2027'; }
+    if (h === 'satvik') { location.hash = 'track-satvik'; h = 'track-satvik'; }
     if (!h) return;
     var el = document.getElementById(h);
-    if (el && el.tagName === 'DETAILS') el.open = true;
+    if (!el) return;
+    openAncestorDetails(el);
+    if (el.tagName === 'DETAILS') el.open = true;
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function updateSeriesCounts() {
+    document.querySelectorAll('[data-series]').forEach(function(td) {
+      var id = td.getAttribute('data-series');
+      var g = document.getElementById(id);
+      if (!g) return;
+      var n = g.querySelectorAll('.lecture-card').length;
+      td.textContent = n;
+    });
   }
   jumpHash();
   window.addEventListener('hashchange', jumpHash);
+  updateSeriesCounts();
   prog();
   var s = document.getElementById('search');
   s.addEventListener('input', function() {
