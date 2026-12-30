@@ -187,6 +187,20 @@
   body.theme-satvik .filter-btn.active { background:#0f766e; border-color:#0f766e; }
   body.theme-satvik .track-group > summary { background:#0f766e; }
   body.theme-satvik .track-group { border-color:#b7e0da; }
+
+  .programme-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; font-family:Arial,sans-serif; font-size:.88em; }
+  .programme-nav a { padding:8px 14px; border-radius:8px; border:1px solid #d8d2c6; background:#fff; color:#2f2f6b; text-decoration:none; font-weight:600; }
+  .programme-nav a:hover { background:#eef0fb; }
+  .year-group { margin-bottom:32px; border:2px solid #c5c9e8; border-radius:12px; background:#fff; overflow:hidden; }
+  .year-group > summary { list-style:none; cursor:pointer; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; background:linear-gradient(135deg,#2f2f6b,#3d3d8f); color:#fff; padding:16px 20px; font-size:1.45em; font-weight:bold; }
+  .year-group > summary::-webkit-details-marker { display:none; }
+  .year-group > summary::before { content:"\25B8"; transition:transform .15s; }
+  .year-group[open] > summary::before { transform:rotate(90deg); }
+  .year-group > summary small { font-weight:normal; font-size:.5em; opacity:.9; }
+  .year-body { padding:12px 14px 4px; }
+  .year-body .track-group { margin-bottom:16px; }
+  .year-group--flat { border:none; background:transparent; }
+  .year-heading { font-size:1.35em; color:#2f2f6b; margin:0 0 12px; padding:0 4px; border-bottom:2px solid #e2ddd4; padding-bottom:8px; }
 </style>
 </head>
 <body>
@@ -201,19 +215,22 @@
 <div class="wrap">
 
 <header>
-  <h1>CA27 — Lecture Notes Index</h1>
-  <div class="meta">UPSC 2027 prep — all lecture notes, one place, updated as classes are added. &middot; <a href="data-points.html" style="color:#2f2f6b; font-weight:bold;">Lecture data points →</a> &middot; <a href="gs-datapoints.html" style="color:#2f2f6b; font-weight:bold;">GS1-4 data points (PIB/govt sources) →</a></div>
+  <h1>CA27 — Master Lecture Index</h1>
+  <div class="meta">UPSC CA lecture notes by programme year — Satvik Bhan, Dipin Sir, Budget &amp; Economic Survey, updated as classes are added. &middot; <a href="data-points.html" style="color:#2f2f6b; font-weight:bold;">Lecture data points →</a> &middot; <a href="gs-datapoints.html" style="color:#2f2f6b; font-weight:bold;">GS1-4 data points (PIB/govt sources) →</a></div>
 </header>
 
-<div class="teacher-tabs" id="teacher-tabs">
-  <button class="teacher-tab active" data-tab="dipin">Dipin Sir<small>CA Mains 2026 · 2027 · Budget &amp; Survey</small></button>
-  <button class="teacher-tab" data-tab="satvik">Satvik Bhan<small>Current Affairs · own list</small></button>
-</div>
+<nav class="programme-nav" aria-label="Programme sections">
+  <a href="#ca2027">CA 2027</a>
+  <a href="#ca2026">CA 2026</a>
+  <a href="#budget-es">Budget &amp; ES</a>
+  <a href="CA-Satvik-Bhan/index.html">Satvik series index</a>
+  <a href="CA-Satvik-Bhan/lecture-index.html">YouTube # map</a>
+</nav>
 
 <div class="stats">
   <div class="stat-card"><div class="num" id="stat-total">34</div><div class="label">Lectures logged</div></div>
   <div class="stat-card"><div class="num" id="stat-topics">0/0</div><div class="label">Topics done</div></div>
-  <div class="stat-card"><div class="num" id="stat-subjects">3</div><div class="label">Series</div></div>
+  <div class="stat-card"><div class="num" id="stat-subjects">4</div><div class="label">Tracks</div></div>
 </div>
 
 <input type="search" class="search-box" id="search" placeholder="Search topics or titles…">
@@ -225,477 +242,11 @@
   <button class="filter-btn" data-filter="economy">Economy</button>
 </div>
 
-<div class="tab-panel active" id="panel-dipin" data-tab="dipin">
-<details class="track-group" data-track="2026" open>
-  <summary><span class="track-name">CA Mains 2026 <small>(CAVA26)</small></span><span class="track-meta">12 classes &middot; <span class="prog"></span></span></summary>
-  <div class="track-body">
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/">01</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/notes.html">Gender Politics of the Constitution, Constitutional Morality &amp; Bail Jurisprudence</a> <a href="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-1"> Gender Politics of the Constitution</label></li>
-          <li><label><input type="checkbox" id="topic-2"> Constitutional Morality</label></li>
-          <li><label><input type="checkbox" id="topic-3"> Bail Jurisprudence</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 11</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/">02</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/notes.html">Freebies vs. Welfare, Stray Dogs &amp; Public Safety, Right to be Forgotten, DNA Testing</a> <a href="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-4"> Freebies vs. Welfare</label></li>
-          <li><label><input type="checkbox" id="topic-5"> Stray Dogs &amp; Public Safety</label></li>
-          <li><label><input type="checkbox" id="topic-6"> Right to be Forgotten</label></li>
-          <li><label><input type="checkbox" id="topic-7"> DNA Testing</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 11</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/">03</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/notes.html">Menstrual Leave &amp; Substantive Equality, AI in Courts, Committee on Government Assurances</a> <a href="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-8"> Menstrual Leave &amp; Substantive Equality</label></li>
-          <li><label><input type="checkbox" id="topic-9"> AI in Courts</label></li>
-          <li><label><input type="checkbox" id="topic-10"> Committee on Government Assurances</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 12</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/">04</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/notes.html">Parliamentary Privileges, the 16th Finance Commission &amp; Fiscal Federalism, City Governance &amp; Empowered Mayors</a> <a href="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-78"> Parliamentary Privileges</label></li>
-          <li><label><input type="checkbox" id="topic-79"> 16th Finance Commission &amp; Fiscal Federalism</label></li>
-          <li><label><input type="checkbox" id="topic-80"> City Governance &amp; Empowered Mayors</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/">05</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/notes.html">Delimitation Debate, Anti-Defection Law &amp; Trade Unions in the Platform Economy</a> <a href="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-47"> Delimitation Debate</label></li>
-          <li><label><input type="checkbox" id="topic-48"> Anti-Defection Law</label></li>
-          <li><label><input type="checkbox" id="topic-49"> Trade Unions &amp; Platform Economy</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 8</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/">06</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/notes.html">Defence Indigenisation, Defence Acquisition Procedure &amp; Modern Warfare Systems (Fifth-Gen Fighters, Drones)</a> <a href="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-50"> Defence Indigenisation</label></li>
-          <li><label><input type="checkbox" id="topic-51"> Defence Acquisition Procedure (DAP 2020 / draft 2026)</label></li>
-          <li><label><input type="checkbox" id="topic-52"> Fifth-Gen Fighters</label></li>
-          <li><label><input type="checkbox" id="topic-53"> Drones &amp; Drone Swarms</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/">07</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/notes.html">PESA &amp; Tribal Self-Governance, Charities/NGOs &amp; FCRA Amendment Bill 2026, Section 17A of the PCA</a> <a href="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-54"> PESA &amp; Tribal Self-Governance</label></li>
-          <li><label><input type="checkbox" id="topic-55"> Charities, Donors &amp; NGOs</label></li>
-          <li><label><input type="checkbox" id="topic-56"> FCRA Amendment Bill 2026</label></li>
-          <li><label><input type="checkbox" id="topic-57"> Section 17A, Prevention of Corruption Act</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/">08</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/notes.html">Disability Rights, Ageing Population, PVTGs &amp; Great Nicobar, Valuing Unpaid Domestic Work</a> <a href="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-58"> Disability Rights (RPwD Act)</label></li>
-          <li><label><input type="checkbox" id="topic-59"> Ageing Population</label></li>
-          <li><label><input type="checkbox" id="topic-60"> PVTGs &amp; Great Nicobar Project</label></li>
-          <li><label><input type="checkbox" id="topic-61"> Unpaid Domestic Work &amp; Care Economy</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/">09</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/notes.html">MGNREGA to VB-G RAM G, Skill Development, Exam Integrity (NEET &amp; Public Examinations Act), VBSA Bill 2025</a> <a href="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-62"> MGNREGA vs. VB-G RAM G</label></li>
-          <li><label><input type="checkbox" id="topic-63"> Skill Development</label></li>
-          <li><label><input type="checkbox" id="topic-64"> Exam Integrity &amp; NTA</label></li>
-          <li><label><input type="checkbox" id="topic-65"> Viksit Bharat Shiksha Adhishthan Bill</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/">10</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/notes.html">Directed-Energy Weapons, Jet Engines, Submarines, BMD &amp; Nuclear Energy (SHANTI Act, PFBR)</a> <a href="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-66"> Directed-Energy Weapons</label></li>
-          <li><label><input type="checkbox" id="topic-67"> Jet Engines &amp; Submarines</label></li>
-          <li><label><input type="checkbox" id="topic-68"> Ballistic Missile Defence</label></li>
-          <li><label><input type="checkbox" id="topic-69"> Nuclear Energy &amp; SHANTI Act</label></li>
-          <li><label><input type="checkbox" id="topic-70"> PFBR &amp; Three-Stage Programme</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/">11</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/notes.html">School Education (NITI Report), Double Burden of Malnutrition, Modern Behavioural Health Threats</a> <a href="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-71"> School Education &amp; FLN</label></li>
-          <li><label><input type="checkbox" id="topic-72"> Double Burden of Malnutrition</label></li>
-          <li><label><input type="checkbox" id="topic-73"> Modern Behavioural Health Threats</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/">12</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/notes.html">Census 2027, Edible Oil Security, PDS &amp; SARTHAK-PDS, Agricultural Marketing &amp; e-NAM</a> <a href="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-74"> Census 2027</label></li>
-          <li><label><input type="checkbox" id="topic-75"> Edible Oil Security</label></li>
-          <li><label><input type="checkbox" id="topic-76"> PDS &amp; SARTHAK-PDS</label></li>
-          <li><label><input type="checkbox" id="topic-77"> Agricultural Marketing &amp; e-NAM</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span></span>
-      </span>
-    </div>
-  </div>
-</details>
-
-<details class="track-group" data-track="2027" open>
-  <summary><span class="track-name">CA Mains 2027</span><span class="track-meta">21 classes &middot; <span class="prog"></span></span></summary>
-  <div class="track-body">
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/">01</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/notes.html">Strait of Hormuz Crisis: Geopolitics, Doctrines &amp; India's Vulnerabilities</a> <a href="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-11"> Strait of Hormuz Crisis</label></li>
-          <li><label><input type="checkbox" id="topic-12"> Geopolitics &amp; Doctrines</label></li>
-          <li><label><input type="checkbox" id="topic-13"> India's Vulnerabilities</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 10</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/">02</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/notes.html">Care Economy &amp; Unpaid Domestic Work, Agricultural Marketing</a> <a href="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-14"> Care Economy &amp; Unpaid Domestic Work</label></li>
-          <li><label><input type="checkbox" id="topic-15"> Agricultural Marketing</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 13</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/">03</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/notes.html">Artificial Intelligence in Judiciary &amp; Public Distribution System (SARTHAK-PDS)</a> <a href="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-16"> Artificial Intelligence in Judiciary</label></li>
-          <li><label><input type="checkbox" id="topic-17"> Public Distribution System (SARTHAK-PDS)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 14</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-20_class04-public-exams-msme/">04</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-20_class04-public-exams-msme/notes.html">Public Examinations (Prevention of Unfair Means) Amendment Act 2026 &amp; MSME Sector</a> <a href="CA-Mains-2027/2026-08-20_class04-public-exams-msme/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-18"> Public Examinations (Prevention of Unfair Means) Amendment Act 2026</label></li>
-          <li><label><input type="checkbox" id="topic-19"> MSME Sector</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 20</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/">05</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/notes.html">MSME Sector (contd.) &amp; the Mecca Joint Defense Agreement 2026</a> <a href="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-20"> MSME Sector (contd.)</label></li>
-          <li><label><input type="checkbox" id="topic-21"> Mecca Joint Defense Agreement 2026</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 26</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-08-26_class06-freebies-msp/">06</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-08-26_class06-freebies-msp/notes.html">Freebies vs. Welfare (Answer Writing) &amp; Minimum Support Price (MSP)</a> <a href="CA-Mains-2027/2026-08-26_class06-freebies-msp/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-22"> Freebies vs. Welfare (Answer Writing)</label></li>
-          <li><label><input type="checkbox" id="topic-23"> Minimum Support Price (MSP)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 26</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-06_class07-right-to-protest/">07</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-06_class07-right-to-protest/notes.html">Right to Protest, Section 17A of the Prevention of Corruption Act &amp; Judicial Appointments (Collegium)</a> <a href="CA-Mains-2027/2026-09-06_class07-right-to-protest/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-24"> Right to Protest</label></li>
-          <li><label><input type="checkbox" id="topic-25"> Section 17A of the Prevention of Corruption Act</label></li>
-          <li><label><input type="checkbox" id="topic-26"> Judicial Appointments (Collegium — intro)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 6</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/">08</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/notes.html">Judicial Appointments Continued (UK/USA Models), Tribunal Reforms Act 2026 &amp; PM-AASHA</a> <a href="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-27"> Judicial Appointments Continued (UK/USA Models)</label></li>
-          <li><label><input type="checkbox" id="topic-28"> Tribunal Reforms Act 2026</label></li>
-          <li><label><input type="checkbox" id="topic-29"> PM-AASHA (intro)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 8</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/">09</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/notes.html">Registered Unrecognised Political Parties (RUPPs) &amp; VB-G RAM G (MGNREGA Replacement)</a> <a href="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-30"> Registered Unrecognised Political Parties (RUPPs)</label></li>
-          <li><label><input type="checkbox" id="topic-31"> VB-G RAM G (MGNREGA Replacement)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 10</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-17_class10-mmdr-sco/">10</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-17_class10-mmdr-sco/notes.html">MMDR Amendment Act 2026 (Mineral Fiscal Federalism) &amp; Shanghai Cooperation Organisation — 25 Years</a> <a href="CA-Mains-2027/2026-09-17_class10-mmdr-sco/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-32"> MMDR Amendment Act 2026 (Mineral Fiscal Federalism)</label></li>
-          <li><label><input type="checkbox" id="topic-33"> Shanghai Cooperation Organisation — 25 Years</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 17</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/">10-A</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/notes.html">BBNJ/High Seas Treaty, RBI Priority Sector Lending Norms, DRDO Scramjet &amp; Critical Minerals (Coking Coal), Greenland Geopolitics</a> <a href="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-34"> BBNJ / High Seas Treaty</label></li>
-          <li><label><input type="checkbox" id="topic-35"> RBI Priority Sector Lending Norms</label></li>
-          <li><label><input type="checkbox" id="topic-36"> DRDO Scramjet</label></li>
-          <li><label><input type="checkbox" id="topic-37"> Critical Minerals (Coking Coal)</label></li>
-          <li><label><input type="checkbox" id="topic-38"> Greenland Geopolitics</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 18</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/">11</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/notes.html">Interstate River Water Disputes, Integrated Industrial Corridor Development (DFC) &amp; Education in the Concurrent List</a> <a href="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-39"> Interstate River Water Disputes</label></li>
-          <li><label><input type="checkbox" id="topic-40"> Integrated Industrial Corridor Development (DFC)</label></li>
-          <li><label><input type="checkbox" id="topic-41"> Education in the Concurrent List</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 22</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/">12</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/notes.html">Feminization of Agriculture, Mayor-in-Council Urban Governance &amp; Census Towns</a> <a href="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-42"> Feminization of Agriculture</label></li>
-          <li><label><input type="checkbox" id="topic-43"> Mayor-in-Council Urban Governance</label></li>
-          <li><label><input type="checkbox" id="topic-44"> Census Towns</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 1</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/">13</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/notes.html">Self-Help Groups &amp; PRI-SHG Convergence, BRICS New Delhi Declaration 2026</a> <a href="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-45"> Self-Help Groups &amp; PRI-SHG Convergence</label></li>
-          <li><label><input type="checkbox" id="topic-46"> BRICS New Delhi Declaration 2026</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 3</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/">16</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/notes.html">Article 371K for Ladakh &amp; Asymmetric Federalism, Blue Economy &amp; Fisheries</a> <a href="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-98"> Article 371K &amp; Asymmetric Federalism</label></li>
-          <li><label><input type="checkbox" id="topic-99"> Blue Economy &amp; Fisheries</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span><span class="tag tag-date">Classes 14–15: handouts</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/">17</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/notes.html">Definition of "Industry" (Labour Jurisprudence) &amp; Left-Wing Extremism post-2026</a> <a href="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-100"> Definition of "Industry" &amp; Triple Test</label></li>
-          <li><label><input type="checkbox" id="topic-101"> Left-Wing Extremism post-2026</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 18</span></span>
-      </span>
-    </div>
-
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-11-03_class18-afspa-csr/">18</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-11-03_class18-afspa-csr/notes.html">AFSPA: Security vs. Constitutional Guarantees &amp; Corporate Social Responsibility</a> <a href="CA-Mains-2027/2026-11-03_class18-afspa-csr/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-102"> AFSPA &amp; Northeast roll-backs</label></li>
-          <li><label><input type="checkbox" id="topic-103"> CSR &amp; Development Financing (s.135, SSE)</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Nov 3</span></span>
-      </span>
-    </div>
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/">19</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/notes.html">Micro Foundations of Macro Stabilisation (2026 Nobel) &amp; RTI Act Amendments</a> <a href="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-104"> Hall &amp; Woodford: New Keynesian macro stabilisation</label></li>
-          <li><label><input type="checkbox" id="topic-105"> RTI Act: 2019 &amp; 2023 amendments</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Nov 3</span></span>
-      </span>
-    </div>
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/">28</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/notes.html">Delimitation &amp; 132nd Constitution Amendment Bill 2026 · Manila vs. Shenzhen: Multipolar or Tripolar?</a> <a href="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-106"> Delimitation &amp; 132nd Amendment Bill 2026</label></li>
-          <li><label><input type="checkbox" id="topic-107"> Manila vs. Shenzhen: global order &amp; India</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 22</span></span>
-      </span>
-    </div>
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/">29</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/notes.html">Article 22 Arrest &amp; Detention (Sujit Das) · Corporate Investment &amp; Trickle-Down · Judicial Pendency &amp; National Court of Appeal</a> <a href="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-108"> Article 22 arrest &amp; the 24-hour clock (Sujit Das)</label></li>
-          <li><label><input type="checkbox" id="topic-109"> Corporate profits, wages &amp; trickle-down</label></li>
-          <li><label><input type="checkbox" id="topic-110"> Judicial pendency &amp; National Court of Appeal</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 22</span></span>
-      </span>
-    </div>
-    <div class="lecture-card" data-subject="ca">
-      <span class="class-no" title="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/">30</span>
-      <span class="lecture-title">
-        <a href="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/notes.html">ICJ Genocide Judgment (Gambia v. Myanmar) &amp; Rohingya · Rice Economy, Virtual Water &amp; Agricultural Distortions</a> <a href="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/one-pager.html" class="onepager-link">1-pager</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-111"> ICJ genocide judgment &amp; Rohingya; India's dilemma</label></li>
-          <li><label><input type="checkbox" id="topic-112"> Rice economy, virtual water &amp; procurement distortions</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 23</span></span>
-      </span>
-    </div>
-  </div>
-</details>
-
-
-
-<details class="track-group" data-track="budget-es" open>
-  <summary><span class="track-name">Budget &amp; Economic Survey <small>(per financial year)</small></span><span class="track-meta">1 note &middot; <span class="prog"></span></span></summary>
-  <div class="track-body">
-    <div class="lecture-card" data-subject="economy">
-      <span class="class-no" title="Budget-and-Economic-Survey/FY2025-26_economic-survey/">ES<br>25-26</span>
-      <span class="lecture-title">
-        <a href="Budget-and-Economic-Survey/FY2025-26_economic-survey/notes.html">Economic Survey 2025-26 — Chapter-wise Notes: lectures 01–04 (Ch 1–15) + official Survey data</a>
-        <ul class="card-topics">
-          <li><label><input type="checkbox" id="topic-81"> Ch 1 — State of the economy</label></li>
-          <li><label><input type="checkbox" id="topic-82"> Ch 2 — Fiscal developments</label></li>
-          <li><label><input type="checkbox" id="topic-83"> Ch 3 — Monetary &amp; financial intermediation</label></li>
-          <li><label><input type="checkbox" id="topic-84"> Ch 4 — External sector</label></li>
-          <li><label><input type="checkbox" id="topic-85"> Ch 5 — Inflation</label></li>
-          <li><label><input type="checkbox" id="topic-86"> Ch 6 — Agriculture</label></li>
-          <li><label><input type="checkbox" id="topic-87"> Ch 7 — Services</label></li>
-          <li><label><input type="checkbox" id="topic-88"> Ch 8 — Industry</label></li>
-          <li><label><input type="checkbox" id="topic-89"> Ch 9 — Investment &amp; infrastructure</label></li>
-          <li><label><input type="checkbox" id="topic-90"> Ch 10 — Climate &amp; environment</label></li>
-          <li><label><input type="checkbox" id="topic-91"> Ch 11 — Education &amp; health</label></li>
-          <li><label><input type="checkbox" id="topic-92"> Ch 12 — Employment &amp; skilling</label></li>
-          <li><label><input type="checkbox" id="topic-93"> Ch 13 — Rural development &amp; social progress</label></li>
-          <li><label><input type="checkbox" id="topic-94"> Social security (official)</label></li>
-          <li><label><input type="checkbox" id="topic-95"> Ch 15 — Urbanisation</label></li>
-          <li><label><input type="checkbox" id="topic-96"> Ch 14 — Artificial intelligence</label></li>
-          <li><label><input type="checkbox" id="topic-97"> Ch 16–17 — Disciplined Swadeshi</label></li>
-        </ul>
-        <span class="chips"><span class="tag tag-economy">Economy</span><span class="tag tag-date">FY 2025-26</span><span class="tag tag-date">Uploaded Oct 12</span></span>
-      </span>
-    </div>
-  </div>
-</details>
-
-</div>
-
-<div class="tab-panel" id="panel-satvik" data-tab="satvik">
+<details class="year-group" id="ca2027" open>
+  <summary><span class="year-name">CA Programme 2027</span><small>Satvik Bhan CA + Dipin CA Mains</small></summary>
+  <div class="year-body">
 <details class="track-group" data-track="satvik" open>
-  <summary><span class="track-name">Satvik Bhan CA <small>(<a href="CA-Satvik-Bhan/index.html" style="color:inherit;">series index</a>)</small></span><span class="track-meta">41 classes &middot; <span class="prog"></span></span></summary>
+  <summary><span class="track-name">Satvik Bhan — Current Affairs <small>(<a href="CA-Satvik-Bhan/index.html" style="color:inherit;">series index</a>)</small></span><span class="track-meta">41 classes &middot; <span class="prog"></span></span></summary>
   <div class="track-body">
     <div class="lecture-card" data-subject="ca">
       <span class="class-no" title="CA-Satvik-Bhan/2026-07-02_class01-mythos-cyber-security/">1</span>
@@ -1297,7 +848,483 @@
 
   </div>
 </details>
-</div>
+
+<details class="track-group" data-track="2027" open>
+  <summary><span class="track-name">Dipin Sir — CA Mains 2027 <small>(CAVA27)</small></span><span class="track-meta">21 classes &middot; <span class="prog"></span></span></summary>
+  <div class="track-body">
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/">01</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/notes.html">Strait of Hormuz Crisis: Geopolitics, Doctrines &amp; India's Vulnerabilities</a> <a href="CA-Mains-2027/2026-08-10_class01-strait-of-hormuz/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-11"> Strait of Hormuz Crisis</label></li>
+          <li><label><input type="checkbox" id="topic-12"> Geopolitics &amp; Doctrines</label></li>
+          <li><label><input type="checkbox" id="topic-13"> India's Vulnerabilities</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 10</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/">02</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/notes.html">Care Economy &amp; Unpaid Domestic Work, Agricultural Marketing</a> <a href="CA-Mains-2027/2026-08-13_class02-care-economy-agri-marketing/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-14"> Care Economy &amp; Unpaid Domestic Work</label></li>
+          <li><label><input type="checkbox" id="topic-15"> Agricultural Marketing</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 13</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/">03</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/notes.html">Artificial Intelligence in Judiciary &amp; Public Distribution System (SARTHAK-PDS)</a> <a href="CA-Mains-2027/2026-08-14_class03-ai-judiciary-pds/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-16"> Artificial Intelligence in Judiciary</label></li>
+          <li><label><input type="checkbox" id="topic-17"> Public Distribution System (SARTHAK-PDS)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 14</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-20_class04-public-exams-msme/">04</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-20_class04-public-exams-msme/notes.html">Public Examinations (Prevention of Unfair Means) Amendment Act 2026 &amp; MSME Sector</a> <a href="CA-Mains-2027/2026-08-20_class04-public-exams-msme/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-18"> Public Examinations (Prevention of Unfair Means) Amendment Act 2026</label></li>
+          <li><label><input type="checkbox" id="topic-19"> MSME Sector</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 20</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/">05</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/notes.html">MSME Sector (contd.) &amp; the Mecca Joint Defense Agreement 2026</a> <a href="CA-Mains-2027/2026-08-26_class05-msme-mecca-pact/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-20"> MSME Sector (contd.)</label></li>
+          <li><label><input type="checkbox" id="topic-21"> Mecca Joint Defense Agreement 2026</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 26</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-08-26_class06-freebies-msp/">06</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-08-26_class06-freebies-msp/notes.html">Freebies vs. Welfare (Answer Writing) &amp; Minimum Support Price (MSP)</a> <a href="CA-Mains-2027/2026-08-26_class06-freebies-msp/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-22"> Freebies vs. Welfare (Answer Writing)</label></li>
+          <li><label><input type="checkbox" id="topic-23"> Minimum Support Price (MSP)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 26</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-06_class07-right-to-protest/">07</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-06_class07-right-to-protest/notes.html">Right to Protest, Section 17A of the Prevention of Corruption Act &amp; Judicial Appointments (Collegium)</a> <a href="CA-Mains-2027/2026-09-06_class07-right-to-protest/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-24"> Right to Protest</label></li>
+          <li><label><input type="checkbox" id="topic-25"> Section 17A of the Prevention of Corruption Act</label></li>
+          <li><label><input type="checkbox" id="topic-26"> Judicial Appointments (Collegium — intro)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 6</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/">08</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/notes.html">Judicial Appointments Continued (UK/USA Models), Tribunal Reforms Act 2026 &amp; PM-AASHA</a> <a href="CA-Mains-2027/2026-09-08_class08-judicial-tribunals-pmaasha/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-27"> Judicial Appointments Continued (UK/USA Models)</label></li>
+          <li><label><input type="checkbox" id="topic-28"> Tribunal Reforms Act 2026</label></li>
+          <li><label><input type="checkbox" id="topic-29"> PM-AASHA (intro)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 8</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/">09</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/notes.html">Registered Unrecognised Political Parties (RUPPs) &amp; VB-G RAM G (MGNREGA Replacement)</a> <a href="CA-Mains-2027/2026-09-10_class09-rupps-vbgramg/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-30"> Registered Unrecognised Political Parties (RUPPs)</label></li>
+          <li><label><input type="checkbox" id="topic-31"> VB-G RAM G (MGNREGA Replacement)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 10</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-17_class10-mmdr-sco/">10</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-17_class10-mmdr-sco/notes.html">MMDR Amendment Act 2026 (Mineral Fiscal Federalism) &amp; Shanghai Cooperation Organisation — 25 Years</a> <a href="CA-Mains-2027/2026-09-17_class10-mmdr-sco/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-32"> MMDR Amendment Act 2026 (Mineral Fiscal Federalism)</label></li>
+          <li><label><input type="checkbox" id="topic-33"> Shanghai Cooperation Organisation — 25 Years</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 17</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/">10-A</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/notes.html">BBNJ/High Seas Treaty, RBI Priority Sector Lending Norms, DRDO Scramjet &amp; Critical Minerals (Coking Coal), Greenland Geopolitics</a> <a href="CA-Mains-2027/2026-09-18_class10a-bbnj-psl-critminerals/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-34"> BBNJ / High Seas Treaty</label></li>
+          <li><label><input type="checkbox" id="topic-35"> RBI Priority Sector Lending Norms</label></li>
+          <li><label><input type="checkbox" id="topic-36"> DRDO Scramjet</label></li>
+          <li><label><input type="checkbox" id="topic-37"> Critical Minerals (Coking Coal)</label></li>
+          <li><label><input type="checkbox" id="topic-38"> Greenland Geopolitics</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 18</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/">11</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/notes.html">Interstate River Water Disputes, Integrated Industrial Corridor Development (DFC) &amp; Education in the Concurrent List</a> <a href="CA-Mains-2027/2026-09-22_class11-riverwater-corridors-education/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-39"> Interstate River Water Disputes</label></li>
+          <li><label><input type="checkbox" id="topic-40"> Integrated Industrial Corridor Development (DFC)</label></li>
+          <li><label><input type="checkbox" id="topic-41"> Education in the Concurrent List</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Sep 22</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/">12</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/notes.html">Feminization of Agriculture, Mayor-in-Council Urban Governance &amp; Census Towns</a> <a href="CA-Mains-2027/2026-10-01_class12-women-farmers-mayor-council-census-towns/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-42"> Feminization of Agriculture</label></li>
+          <li><label><input type="checkbox" id="topic-43"> Mayor-in-Council Urban Governance</label></li>
+          <li><label><input type="checkbox" id="topic-44"> Census Towns</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 1</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/">13</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/notes.html">Self-Help Groups &amp; PRI-SHG Convergence, BRICS New Delhi Declaration 2026</a> <a href="CA-Mains-2027/2026-10-03_class13-self-help-groups-brics-summit/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-45"> Self-Help Groups &amp; PRI-SHG Convergence</label></li>
+          <li><label><input type="checkbox" id="topic-46"> BRICS New Delhi Declaration 2026</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 3</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/">16</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/notes.html">Article 371K for Ladakh &amp; Asymmetric Federalism, Blue Economy &amp; Fisheries</a> <a href="CA-Mains-2027/2026-10-12_class16-article371k-ladakh-blue-economy/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-98"> Article 371K &amp; Asymmetric Federalism</label></li>
+          <li><label><input type="checkbox" id="topic-99"> Blue Economy &amp; Fisheries</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span><span class="tag tag-date">Classes 14–15: handouts</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/">17</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/notes.html">Definition of "Industry" (Labour Jurisprudence) &amp; Left-Wing Extremism post-2026</a> <a href="CA-Mains-2027/2026-10-18_class17-industry-definition-lwe/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-100"> Definition of "Industry" &amp; Triple Test</label></li>
+          <li><label><input type="checkbox" id="topic-101"> Left-Wing Extremism post-2026</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 18</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-11-03_class18-afspa-csr/">18</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-11-03_class18-afspa-csr/notes.html">AFSPA: Security vs. Constitutional Guarantees &amp; Corporate Social Responsibility</a> <a href="CA-Mains-2027/2026-11-03_class18-afspa-csr/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-102"> AFSPA &amp; Northeast roll-backs</label></li>
+          <li><label><input type="checkbox" id="topic-103"> CSR &amp; Development Financing (s.135, SSE)</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Nov 3</span></span>
+      </span>
+    </div>
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/">19</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/notes.html">Micro Foundations of Macro Stabilisation (2026 Nobel) &amp; RTI Act Amendments</a> <a href="CA-Mains-2027/2026-11-03_class19-nobel-macro-rti/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-104"> Hall &amp; Woodford: New Keynesian macro stabilisation</label></li>
+          <li><label><input type="checkbox" id="topic-105"> RTI Act: 2019 &amp; 2023 amendments</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Nov 3</span></span>
+      </span>
+    </div>
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/">28</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/notes.html">Delimitation &amp; 132nd Constitution Amendment Bill 2026 · Manila vs. Shenzhen: Multipolar or Tripolar?</a> <a href="CA-Mains-2027/2026-12-22_class28-delimitation-132-manila-shenzhen/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-106"> Delimitation &amp; 132nd Amendment Bill 2026</label></li>
+          <li><label><input type="checkbox" id="topic-107"> Manila vs. Shenzhen: global order &amp; India</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 22</span></span>
+      </span>
+    </div>
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/">29</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/notes.html">Article 22 Arrest &amp; Detention (Sujit Das) · Corporate Investment &amp; Trickle-Down · Judicial Pendency &amp; National Court of Appeal</a> <a href="CA-Mains-2027/2026-12-22_class29-arrest-corporate-judiciary/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-108"> Article 22 arrest &amp; the 24-hour clock (Sujit Das)</label></li>
+          <li><label><input type="checkbox" id="topic-109"> Corporate profits, wages &amp; trickle-down</label></li>
+          <li><label><input type="checkbox" id="topic-110"> Judicial pendency &amp; National Court of Appeal</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 22</span></span>
+      </span>
+    </div>
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/">30</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/notes.html">ICJ Genocide Judgment (Gambia v. Myanmar) &amp; Rohingya · Rice Economy, Virtual Water &amp; Agricultural Distortions</a> <a href="CA-Mains-2027/2026-12-23_class30-icj-rohingya-rice-virtual-water/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-111"> ICJ genocide judgment &amp; Rohingya; India's dilemma</label></li>
+          <li><label><input type="checkbox" id="topic-112"> Rice economy, virtual water &amp; procurement distortions</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Dec 23</span></span>
+      </span>
+    </div>
+  </div>
+</details>
+  </div>
+</details>
+
+<details class="year-group" id="ca2026">
+  <summary><span class="year-name">CA Programme 2026</span><small>Dipin CA Mains (CAVA26)</small></summary>
+  <div class="year-body">
+<details class="track-group" data-track="2026" open>
+  <summary><span class="track-name">Dipin Sir — CA Mains 2026 <small>(CAVA26)</small></span><span class="track-meta">12 classes &middot; <span class="prog"></span></span></summary>
+  <div class="track-body">
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/">01</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/notes.html">Gender Politics of the Constitution, Constitutional Morality &amp; Bail Jurisprudence</a> <a href="CA-Mains-2026/2026-08-11_class01-gender-morality-bail/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-1"> Gender Politics of the Constitution</label></li>
+          <li><label><input type="checkbox" id="topic-2"> Constitutional Morality</label></li>
+          <li><label><input type="checkbox" id="topic-3"> Bail Jurisprudence</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 11</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/">02</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/notes.html">Freebies vs. Welfare, Stray Dogs &amp; Public Safety, Right to be Forgotten, DNA Testing</a> <a href="CA-Mains-2026/2026-08-11_class02-freebies-strays-privacy-dna/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-4"> Freebies vs. Welfare</label></li>
+          <li><label><input type="checkbox" id="topic-5"> Stray Dogs &amp; Public Safety</label></li>
+          <li><label><input type="checkbox" id="topic-6"> Right to be Forgotten</label></li>
+          <li><label><input type="checkbox" id="topic-7"> DNA Testing</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 11</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/">03</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/notes.html">Menstrual Leave &amp; Substantive Equality, AI in Courts, Committee on Government Assurances</a> <a href="CA-Mains-2026/2026-08-12_class03-menstrual-ai-judiciary-govt-assurances/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-8"> Menstrual Leave &amp; Substantive Equality</label></li>
+          <li><label><input type="checkbox" id="topic-9"> AI in Courts</label></li>
+          <li><label><input type="checkbox" id="topic-10"> Committee on Government Assurances</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Aug 12</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/">04</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/notes.html">Parliamentary Privileges, the 16th Finance Commission &amp; Fiscal Federalism, City Governance &amp; Empowered Mayors</a> <a href="CA-Mains-2026/2026-10-12_class04-privileges-finance-commission-mayors/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-78"> Parliamentary Privileges</label></li>
+          <li><label><input type="checkbox" id="topic-79"> 16th Finance Commission &amp; Fiscal Federalism</label></li>
+          <li><label><input type="checkbox" id="topic-80"> City Governance &amp; Empowered Mayors</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/">05</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/notes.html">Delimitation Debate, Anti-Defection Law &amp; Trade Unions in the Platform Economy</a> <a href="CA-Mains-2026/2026-10-08_class05-delimitation-antidefection-trade-unions/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-47"> Delimitation Debate</label></li>
+          <li><label><input type="checkbox" id="topic-48"> Anti-Defection Law</label></li>
+          <li><label><input type="checkbox" id="topic-49"> Trade Unions &amp; Platform Economy</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 8</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/">06</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/notes.html">Defence Indigenisation, Defence Acquisition Procedure &amp; Modern Warfare Systems (Fifth-Gen Fighters, Drones)</a> <a href="CA-Mains-2026/2026-10-10_class06-defence-indigenisation-dap-fighters-drones/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-50"> Defence Indigenisation</label></li>
+          <li><label><input type="checkbox" id="topic-51"> Defence Acquisition Procedure (DAP 2020 / draft 2026)</label></li>
+          <li><label><input type="checkbox" id="topic-52"> Fifth-Gen Fighters</label></li>
+          <li><label><input type="checkbox" id="topic-53"> Drones &amp; Drone Swarms</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/">07</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/notes.html">PESA &amp; Tribal Self-Governance, Charities/NGOs &amp; FCRA Amendment Bill 2026, Section 17A of the PCA</a> <a href="CA-Mains-2026/2026-10-10_class07-pesa-charities-fcra-pca17a/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-54"> PESA &amp; Tribal Self-Governance</label></li>
+          <li><label><input type="checkbox" id="topic-55"> Charities, Donors &amp; NGOs</label></li>
+          <li><label><input type="checkbox" id="topic-56"> FCRA Amendment Bill 2026</label></li>
+          <li><label><input type="checkbox" id="topic-57"> Section 17A, Prevention of Corruption Act</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/">08</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/notes.html">Disability Rights, Ageing Population, PVTGs &amp; Great Nicobar, Valuing Unpaid Domestic Work</a> <a href="CA-Mains-2026/2026-10-10_class08-disability-ageing-pvtg-unpaid-work/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-58"> Disability Rights (RPwD Act)</label></li>
+          <li><label><input type="checkbox" id="topic-59"> Ageing Population</label></li>
+          <li><label><input type="checkbox" id="topic-60"> PVTGs &amp; Great Nicobar Project</label></li>
+          <li><label><input type="checkbox" id="topic-61"> Unpaid Domestic Work &amp; Care Economy</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 10</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/">09</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/notes.html">MGNREGA to VB-G RAM G, Skill Development, Exam Integrity (NEET &amp; Public Examinations Act), VBSA Bill 2025</a> <a href="CA-Mains-2026/2026-10-11_class09-vbgramg-skilling-exams-vbsa/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-62"> MGNREGA vs. VB-G RAM G</label></li>
+          <li><label><input type="checkbox" id="topic-63"> Skill Development</label></li>
+          <li><label><input type="checkbox" id="topic-64"> Exam Integrity &amp; NTA</label></li>
+          <li><label><input type="checkbox" id="topic-65"> Viksit Bharat Shiksha Adhishthan Bill</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/">10</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/notes.html">Directed-Energy Weapons, Jet Engines, Submarines, BMD &amp; Nuclear Energy (SHANTI Act, PFBR)</a> <a href="CA-Mains-2026/2026-10-11_class10-dew-bmd-nuclear-shanti-pfbr/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-66"> Directed-Energy Weapons</label></li>
+          <li><label><input type="checkbox" id="topic-67"> Jet Engines &amp; Submarines</label></li>
+          <li><label><input type="checkbox" id="topic-68"> Ballistic Missile Defence</label></li>
+          <li><label><input type="checkbox" id="topic-69"> Nuclear Energy &amp; SHANTI Act</label></li>
+          <li><label><input type="checkbox" id="topic-70"> PFBR &amp; Three-Stage Programme</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/">11</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/notes.html">School Education (NITI Report), Double Burden of Malnutrition, Modern Behavioural Health Threats</a> <a href="CA-Mains-2026/2026-10-11_class11-school-education-malnutrition-behavioural-health/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-71"> School Education &amp; FLN</label></li>
+          <li><label><input type="checkbox" id="topic-72"> Double Burden of Malnutrition</label></li>
+          <li><label><input type="checkbox" id="topic-73"> Modern Behavioural Health Threats</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 11</span></span>
+      </span>
+    </div>
+
+    <div class="lecture-card" data-subject="ca">
+      <span class="class-no" title="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/">12</span>
+      <span class="lecture-title">
+        <a href="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/notes.html">Census 2027, Edible Oil Security, PDS &amp; SARTHAK-PDS, Agricultural Marketing &amp; e-NAM</a> <a href="CA-Mains-2026/2026-10-12_class12-census-edible-oil-pds-agri-marketing/one-pager.html" class="onepager-link">1-pager</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-74"> Census 2027</label></li>
+          <li><label><input type="checkbox" id="topic-75"> Edible Oil Security</label></li>
+          <li><label><input type="checkbox" id="topic-76"> PDS &amp; SARTHAK-PDS</label></li>
+          <li><label><input type="checkbox" id="topic-77"> Agricultural Marketing &amp; e-NAM</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-ca">Current Affairs</span><span class="tag tag-date">Uploaded Oct 12</span></span>
+      </span>
+    </div>
+  </div>
+</details>
+  </div>
+</details>
+
+<section class="year-group year-group--flat" id="budget-es">
+  <h2 class="year-heading">Budget &amp; Economic Survey</h2>
+  <div class="year-body">
+<details class="track-group" data-track="budget-es" open>
+  <summary><span class="track-name">Budget &amp; Economic Survey <small>(per financial year)</small></span><span class="track-meta">1 note &middot; <span class="prog"></span></span></summary>
+  <div class="track-body">
+    <div class="lecture-card" data-subject="economy">
+      <span class="class-no" title="Budget-and-Economic-Survey/FY2025-26_economic-survey/">ES<br>25-26</span>
+      <span class="lecture-title">
+        <a href="Budget-and-Economic-Survey/FY2025-26_economic-survey/notes.html">Economic Survey 2025-26 — Chapter-wise Notes: lectures 01–04 (Ch 1–15) + official Survey data</a>
+        <ul class="card-topics">
+          <li><label><input type="checkbox" id="topic-81"> Ch 1 — State of the economy</label></li>
+          <li><label><input type="checkbox" id="topic-82"> Ch 2 — Fiscal developments</label></li>
+          <li><label><input type="checkbox" id="topic-83"> Ch 3 — Monetary &amp; financial intermediation</label></li>
+          <li><label><input type="checkbox" id="topic-84"> Ch 4 — External sector</label></li>
+          <li><label><input type="checkbox" id="topic-85"> Ch 5 — Inflation</label></li>
+          <li><label><input type="checkbox" id="topic-86"> Ch 6 — Agriculture</label></li>
+          <li><label><input type="checkbox" id="topic-87"> Ch 7 — Services</label></li>
+          <li><label><input type="checkbox" id="topic-88"> Ch 8 — Industry</label></li>
+          <li><label><input type="checkbox" id="topic-89"> Ch 9 — Investment &amp; infrastructure</label></li>
+          <li><label><input type="checkbox" id="topic-90"> Ch 10 — Climate &amp; environment</label></li>
+          <li><label><input type="checkbox" id="topic-91"> Ch 11 — Education &amp; health</label></li>
+          <li><label><input type="checkbox" id="topic-92"> Ch 12 — Employment &amp; skilling</label></li>
+          <li><label><input type="checkbox" id="topic-93"> Ch 13 — Rural development &amp; social progress</label></li>
+          <li><label><input type="checkbox" id="topic-94"> Social security (official)</label></li>
+          <li><label><input type="checkbox" id="topic-95"> Ch 15 — Urbanisation</label></li>
+          <li><label><input type="checkbox" id="topic-96"> Ch 14 — Artificial intelligence</label></li>
+          <li><label><input type="checkbox" id="topic-97"> Ch 16–17 — Disciplined Swadeshi</label></li>
+        </ul>
+        <span class="chips"><span class="tag tag-economy">Economy</span><span class="tag tag-date">FY 2025-26</span><span class="tag tag-date">Uploaded Oct 12</span></span>
+      </span>
+    </div>
+  </div>
+</details>
+  </div>
+</section>
+
+
 
 <footer>
   Each lecture folder contains: <code>notes.html</code> (editable notes with highlight/underline/note tools), plus any teacher PDFs, handwritten note scans, or maps you add. Open any notes.html directly in Chrome or Edge to view and edit; click Save inside a notes file to connect it to disk for direct saving.
@@ -1336,14 +1363,11 @@
 
 (function() {
   function prog() {
-    var all = document.querySelectorAll('.card-topics input[type="checkbox"]'), done = 0;
-    all.forEach(function(c){ if (c.checked) done++; });
-    var ap = document.querySelector('.tab-panel.active');
-    var cnt = 0, tdone = 0, tall = 0;
-    ap.querySelectorAll('.card-topics input[type="checkbox"]').forEach(function(c){ tall++; if (c.checked) tdone++; });
-    cnt = ap.querySelectorAll('.lecture-card').length;
+    var cnt = document.querySelectorAll('.lecture-card').length;
+    var tdone = 0, tall = 0;
+    document.querySelectorAll('.card-topics input[type="checkbox"]').forEach(function(c){ tall++; if (c.checked) tdone++; });
     document.getElementById('stat-total').textContent = cnt;
-    document.getElementById('stat-subjects').textContent = ap.querySelectorAll('.track-group').length;
+    document.getElementById('stat-subjects').textContent = document.querySelectorAll('.track-group').length;
     document.getElementById('stat-topics').textContent = tdone + '/' + tall;
     document.querySelectorAll('.track-group').forEach(function(g) {
       var b = g.querySelectorAll('.card-topics input'), d = 0;
@@ -1352,16 +1376,16 @@
     });
   }
   document.addEventListener('change', function(e){ if (e.target.matches('.card-topics input')) prog(); });
-  function showTab(t) {
-    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-tab') === t); });
-    document.querySelectorAll('.teacher-tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === t); });
-    document.body.classList.toggle('theme-satvik', t === 'satvik');
-    prog();
+  function jumpHash() {
+    var h = location.hash.replace('#', '');
+    if (h === 'satvik') { location.hash = 'ca2027'; h = 'ca2027'; }
+    if (!h) return;
+    var el = document.getElementById(h);
+    if (el && el.tagName === 'DETAILS') el.open = true;
   }
-  document.querySelectorAll('.teacher-tab').forEach(function(b){
-    b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); history.replaceState(null, '', '#' + b.getAttribute('data-tab')); });
-  });
-  showTab(location.hash === '#satvik' ? 'satvik' : 'dipin');
+  jumpHash();
+  window.addEventListener('hashchange', jumpHash);
+  prog();
   var s = document.getElementById('search');
   s.addEventListener('input', function() {
     var q = s.value.trim().toLowerCase();
@@ -1373,6 +1397,12 @@
       g.querySelectorAll('.lecture-card').forEach(function(c){ if (c.style.display !== 'none') any = true; });
       g.style.display = any ? '' : 'none';
       if (q && any) g.open = true;
+    });
+    document.querySelectorAll('.year-group').forEach(function(yg) {
+      if (yg.tagName !== 'DETAILS') return;
+      var any = false;
+      yg.querySelectorAll('.lecture-card').forEach(function(c){ if (c.style.display !== 'none') any = true; });
+      if (q && any) yg.open = true;
     });
   });
 })();
