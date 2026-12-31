@@ -12,12 +12,16 @@ SERIES = (
     (
         "CA-Mains-2027",
         "Dipin Sir — CA Mains 2027 (CAVA27)",
-        "../index.html#ca-2027-dipin",
+        "2027",
+        "ca-2027",
+        "ca-2027-dipin",
     ),
     (
         "CA-Mains-2026",
         "Dipin Sir — CA Mains 2026 (CAVA26)",
-        "../index.html#ca-2026-dipin",
+        "2026",
+        "ca-2026",
+        "ca-2026-dipin",
     ),
 )
 
@@ -44,7 +48,7 @@ HEAD = """<!DOCTYPE html>
 <body>
 <div class="wrap">
 <h1>{h1}</h1>
-<div class="meta">Lecture-wise notes and one-pagers. <a href="{master_href}">← CA27 master index</a></div>
+<div class="meta">Lecture-wise notes and one-pagers. <a href="../index.html#ca">CA27</a> → <a href="../index.html#{year_id}">{year_label}</a> → <strong>Dipin Mains</strong> · <a href="../index.html#{series_id}">master index</a></div>
 <h2>Lectures</h2>
 """
 
@@ -79,7 +83,7 @@ def date_from_folder(folder: str) -> str:
     return f"{d}-{mo}-{y}"
 
 
-def build_series(rel: str, h1: str, master_href: str) -> int:
+def build_series(rel: str, h1: str, year_label: str, year_id: str, series_id: str) -> int:
     series_dir = ROOT / rel
     folders = sorted(
         p.name
@@ -105,14 +109,20 @@ def build_series(rel: str, h1: str, master_href: str) -> int:
             f'  <div class="sub">{html.escape(sub)}</div>\n'
             f"</div></div>"
         )
-    page = HEAD.format(page_title=h1, h1=h1, master_href=master_href) + "\n".join(cards) + FOOT
+    page = HEAD.format(
+        page_title=h1,
+        h1=h1,
+        year_label=year_label,
+        year_id=year_id,
+        series_id=series_id,
+    ) + "\n".join(cards) + FOOT
     (series_dir / "index.html").write_text(page, encoding="utf-8")
     return len(folders)
 
 
 def main() -> None:
-    for rel, h1, master in SERIES:
-        n = build_series(rel, h1, master)
+    for rel, h1, year_label, year_id, series_id in SERIES:
+        n = build_series(rel, h1, year_label, year_id, series_id)
         print(f"wrote {rel}/index.html ({n} classes)")
 
 
