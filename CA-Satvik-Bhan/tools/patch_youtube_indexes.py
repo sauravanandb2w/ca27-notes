@@ -12,6 +12,7 @@ SATVIK = ROOT / "CA-Satvik-Bhan"
 
 sys.path.insert(0, str(TOOLS))
 from lecture_youtube import (  # noqa: E402
+    CLASS_LECTURES,
     LECTURE_INDEX_ROWS,
     fmt_index_yt_links,
     load_map,
@@ -51,6 +52,10 @@ def strip_master_index_watch() -> None:
 
 
 def write_lecture_index(m: dict[int, str]) -> None:
+    n_rows = len(LECTURE_INDEX_ROWS)
+    n_classes = max(CLASS_LECTURES.keys())
+    n_yt = len(m)
+    yt_span = f"L{min(m)}–L{max(m)}" if m else "—"
     rows = []
     for lec, dt, title, cls, folder in LECTURE_INDEX_ROWS:
         yt = fmt_index_yt_links(lec, m)
@@ -77,7 +82,7 @@ th {{ background:#eef0fb; font-family:Arial,sans-serif; }}
 a {{ color:#2f2f6b; }}
 </style></head><body><div class="wrap">
 <h1>YouTube lecture number → Class notes</h1>
-<p class="meta">Lecture numbers are the titles on Satvik Bhan’s YouTube uploads. One <strong>class</strong> folder may merge several lectures. <a href="index.html">← Series index</a> · <a href="../index.html#ca-2027-satvik">Master index</a></p>
+<p class="meta">Lecture numbers are the titles on Satvik Bhan’s YouTube uploads. One <strong>class</strong> folder may merge several lectures. <strong>{n_classes} class folders</strong> · <strong>{n_rows} grouped rows</strong> (covers YouTube L01–L86) · <strong>{n_yt} YouTube links</strong> in this table ({yt_span}; L01–L40 have no <code>youtu.be</code> ids in <code>lecture_youtube.json</code> yet). <a href="index.html">← Series index</a> · <a href="../index.html#ca-2027-satvik">Master index</a></p>
 <table>
 <tr><th>Lec #</th><th>Date(s)</th><th>Topic</th><th>Class</th><th>Links</th></tr>
 {"".join(rows)}

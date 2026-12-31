@@ -283,9 +283,9 @@
 </div>
 
 <div class="stats">
-  <div class="stat-card"><div class="num" id="stat-total">34</div><div class="label">Lectures logged</div></div>
+  <div class="stat-card" title="Notes cards on this page (all CA batches: Satvik, Dipin, Economic Survey, Budget). Not the same as YouTube lecture numbers."><div class="num" id="stat-total">76</div><div class="label">CA session cards</div></div>
   <div class="stat-card"><div class="num" id="stat-topics">0/0</div><div class="label">Topics done</div></div>
-  <div class="stat-card"><div class="num" id="stat-subjects">4</div><div class="label">Tracks</div></div>
+  <div class="stat-card"><div class="num" id="stat-subjects">5</div><div class="label">CA tracks</div></div>
 </div>
 
 <div class="browse-tools">
@@ -1434,11 +1434,12 @@
 
 (function() {
   function prog() {
-    var cnt = document.querySelectorAll('.lecture-card').length;
+    var caRoot = document.getElementById('ca');
+    var cnt = caRoot ? caRoot.querySelectorAll('.lecture-card').length : document.querySelectorAll('.lecture-card').length;
     var tdone = 0, tall = 0;
     document.querySelectorAll('.card-topics input[type="checkbox"]').forEach(function(c){ tall++; if (c.checked) tdone++; });
     document.getElementById('stat-total').textContent = cnt;
-    document.getElementById('stat-subjects').textContent = document.querySelectorAll('.track-group').length;
+    document.getElementById('stat-subjects').textContent = caRoot ? caRoot.querySelectorAll('.track-group').length : document.querySelectorAll('.track-group').length;
     document.getElementById('stat-topics').textContent = tdone + '/' + tall;
     document.querySelectorAll('.track-group').forEach(function(g) {
       var b = g.querySelectorAll('.card-topics input'), d = 0;
@@ -1538,8 +1539,7 @@
   }
 
   function buildExportHtml() {
-    return '<!DOCTYPE html>
-' + document.documentElement.cloneNode(true).outerHTML;
+    return '<!DOCTYPE html>\n' + document.documentElement.cloneNode(true).outerHTML;
   }
 
   function downloadExport() {
