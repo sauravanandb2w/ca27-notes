@@ -77,7 +77,7 @@ th {{ background:#eef0fb; font-family:Arial,sans-serif; }}
 a {{ color:#2f2f6b; }}
 </style></head><body><div class="wrap">
 <h1>YouTube lecture number → Class notes</h1>
-<p class="meta">Lecture numbers are the titles on Satvik Bhan’s YouTube uploads. One <strong>class</strong> folder may merge several lectures. <a href="index.html">← Series index</a> · <a href="../index.html#ca2027">Master index</a></p>
+<p class="meta">Lecture numbers are the titles on Satvik Bhan’s YouTube uploads. One <strong>class</strong> folder may merge several lectures. <a href="index.html">← Series index</a> · <a href="../index.html#ca-2027-satvik">Master index</a></p>
 <table>
 <tr><th>Lec #</th><th>Date(s)</th><th>Topic</th><th>Class</th><th>Links</th></tr>
 {"".join(rows)}

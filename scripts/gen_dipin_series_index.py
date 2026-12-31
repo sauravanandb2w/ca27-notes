@@ -12,12 +12,12 @@ SERIES = (
     (
         "CA-Mains-2027",
         "Dipin Sir — CA Mains 2027 (CAVA27)",
-        "../index.html#track-dipin-2027",
+        "../index.html#ca-2027-dipin",
     ),
     (
         "CA-Mains-2026",
         "Dipin Sir — CA Mains 2026 (CAVA26)",
-        "../index.html#track-dipin-2026",
+        "../index.html#ca-2026-dipin",
     ),
 )
 
